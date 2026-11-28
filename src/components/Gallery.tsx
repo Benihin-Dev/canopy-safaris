@@ -49,7 +49,7 @@ const files = [
 
 const images = [...files]
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-  .map((f) => `/images/gallery/safari/${f}`);
+  .map((f) => `/images/gallery/${f}`);
 
 /* ---------- tweak the look here ---------- */
 const SPEED = 60;        // px per second (left to right)
