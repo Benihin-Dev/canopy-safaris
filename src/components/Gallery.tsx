@@ -177,7 +177,7 @@ export default function Gallery() {
           {/* always visible, just above the crossbar */}
           <span
             aria-hidden="true"
-            className={`${bebas.className} absolute left-[86px] top-[69.5px] whitespace-nowrap text-[34px] uppercase leading-[23.8px] tracking-[.04em] text-gray-400`}
+            className={`${bebas.className} absolute left-[86px] top-[69.5px] whitespace-nowrap text-[34px] uppercase leading-[23.8px] tracking-[.04em] text-gray-300`}
           >
             National parks
           </span>
