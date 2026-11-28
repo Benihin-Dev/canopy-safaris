@@ -13,7 +13,7 @@ export default function RentalsPage() {
         eyebrow="Rentals"
         title="Scooter rentals"
         sub="Explore the coast and countryside at your own pace."
-        img="/images/rentals/hero.jpg"
+        img="/images/rental/rentalhero.jpg"
       />
 
       <section className="bg-[#f0eee5] py-20">
