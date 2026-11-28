@@ -146,7 +146,7 @@ export default function Gallery() {
         {/* "4 National parks explored": yellow outline 4 that fills with scroll
             (same effect as before) and "Explored" slides out of its crossbar.
             --k goes 0 to 1 while scrolling down and back to 0 scrolling up. */}
-        <div className="relative hidden h-[140px] w-[280px] sm:block">
+        <div className="relative hidden h-[140px] w-[300px] sm:block">
           <span className="sr-only">4 National parks explored</span>
 
           {[false, true].map((filled) => (
@@ -177,7 +177,7 @@ export default function Gallery() {
           {/* always visible, just above the crossbar */}
           <span
             aria-hidden="true"
-            className={`${bebas.className} absolute left-[86px] top-[73px] whitespace-nowrap text-[28.6px] uppercase leading-[20px] tracking-[.04em] text-gray-400`}
+            className={`${bebas.className} absolute left-[86px] top-[69.5px] whitespace-nowrap text-[34px] uppercase leading-[23.8px] tracking-[.04em] text-gray-400`}
           >
             National parks
           </span>
