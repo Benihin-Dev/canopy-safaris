@@ -2,6 +2,7 @@
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { Bebas_Neue } from "next/font/google";
+import { useScrollProgress } from "./useScrollProgress";
 import {
   FaWhatsapp,
   FaMapMarkerAlt,
@@ -51,7 +52,9 @@ const css = `
 
 export default function ScrollBanner() {
   const ref = useRef(null);
+  const headRef = useRef(null);
   const [shown, setShown] = useState(false);
+  useScrollProgress(headRef);
 
   /* play the animation once, when the section is seen */
   useEffect(() => {
@@ -93,14 +96,17 @@ export default function ScrollBanner() {
           </span>
 
           <h2
-            className={`${bebas.className} mt-3 text-5xl uppercase leading-[0.98] tracking-wide text-white [text-shadow:0_2px_16px_rgba(0,0,0,.6)] lg:text-6xl xl:text-7xl`}
+            ref={headRef}
+            className={`sh ${bebas.className} mt-3 text-5xl uppercase leading-[0.98] tracking-wide text-white [text-shadow:0_2px_16px_rgba(0,0,0,.6)] lg:text-6xl xl:text-7xl`}
           >
             {words.map((w, k) =>
               w === "br" ? (
                 <br key={k} />
               ) : (
                 <span key={k} className="sb-w">
-                  <span style={{ "--i": wi++ }}>{w}</span>
+                  <span style={{ "--i": wi++ }}>
+                    {w === "wild" ? <span className="sh-fill sh-hl">{w}</span> : w}
+                  </span>
                 </span>
               )
             )}
