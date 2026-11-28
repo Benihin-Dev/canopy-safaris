@@ -1,10 +1,12 @@
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import GalleryExplorer from "@/components/GalleryExplorer";
+import { getGalleryItems } from "@/lib/galleryScan";
 
 export const metadata = { title: "Gallery — Canopy Safaris" };
 
 export default function GalleryPage() {
+  const items = getGalleryItems();
   return (
     <>
       <PageHero
@@ -17,7 +19,7 @@ export default function GalleryPage() {
       <section className="bg-[#f0eee5] py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-12">
           <Reveal>
-            <GalleryExplorer />
+            <GalleryExplorer items={items} />
           </Reveal>
         </div>
       </section>
