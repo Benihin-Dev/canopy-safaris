@@ -176,7 +176,7 @@ export const rentals: Rental[] = [
     title: "Arugam Bay to Whisky Point",
     sub: "Easy Rides Between Two Destinations",
     desc: "Travel comfortably between Arugam Bay and Whisky Point with our convenient tuk-tuk service.",
-    img: "/images/rental/tuktuk4.jpg",
+    img: "/images/rental/tuktuk3.jpg",
     price: "$8",
     priceLkr: 2000,
     priceUnit: "trip",
