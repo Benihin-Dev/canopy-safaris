@@ -14,6 +14,9 @@ import {
 import { rentals, getRental } from "@/data/rentals";
 import RentalBookingCard from "@/components/RentalBookingCard";
 
+/* ONE hero picture shared by every rental page */
+const RENTAL_HERO = "/images/rental/rentalhero.jpg";
+
 type Props = { params: Promise<{ slug: string }> };
 
 /* picks an icon for each spec by its label (Engine, Seats, Fuel...) */
@@ -53,7 +56,7 @@ export default async function RentalPage({ params }: Props) {
       {/* hero */}
       <section className="relative h-[70vh] min-h-[460px] w-full overflow-hidden bg-[#6a5238]">
         <Image
-          src={rental.img}
+          src={RENTAL_HERO}
           alt={rental.title}
           fill
           priority
