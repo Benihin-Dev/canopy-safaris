@@ -1,5 +1,5 @@
 export type ParkSlug = "kumana" | "yala" | "wilpattu" | "udawalawe";
-export type Category = "Wildlife" | "Landscapes" | "Night" | "Rentals" | "Guests";
+export type Category = "Wildlife" | "Landscapes" | "Guests";
 
 export type Park = {
   slug: ParkSlug;
@@ -15,7 +15,6 @@ export type GalleryItem = {
   alt: string;
   park: ParkSlug;
   category: Category;
-  ratio: number; // width / height, e.g. 4/3, 3/4, 1
 };
 
 /* ---------- the parks on the map ---------- */
@@ -27,40 +26,16 @@ export const parks: Park[] = [
 ];
 
 /* order the sections appear in, and the heading shown for each */
-export const categoryOrder: Category[] = [
-  "Wildlife",
-  "Landscapes",
-  "Night",
-  "Rentals",
-  "Guests",
-];
+export const categoryOrder: Category[] = ["Wildlife", "Landscapes", "Guests"];
 export const categoryLabels: Record<Category, string> = {
   Wildlife: "Wildlife",
   Landscapes: "Landscapes",
-  Night: "Night safari",
-  Rentals: "Rentals",
   Guests: "Guests",
 };
 
-/* ---------- THE PHOTOS: add a line here and it appears on the page ----------
-   park     = kumana | yala | wilpattu | udawalawe
-   category = Wildlife | Landscapes | Night | Rentals | Guests
-   A park or category with no photos is hidden automatically. */
-export const galleryItems: GalleryItem[] = [
-  { src: "/images/gallery/1.jpg", alt: "Leopard resting on a branch", park: "kumana", category: "Wildlife", ratio: 3 / 4 },
-  { src: "/images/gallery/2.jpg", alt: "Elephants at the waterhole", park: "kumana", category: "Wildlife", ratio: 4 / 3 },
-  { src: "/images/gallery/7.jpg", alt: "Crocodile by the lagoon", park: "kumana", category: "Wildlife", ratio: 4 / 3 },
-  { src: "/images/gallery/12.jpg", alt: "Peacock displaying", park: "kumana", category: "Wildlife", ratio: 16 / 10 },
-  { src: "/images/gallery/3.jpg", alt: "Sunset over Kumana", park: "kumana", category: "Landscapes", ratio: 16 / 10 },
-  { src: "/images/gallery/8.jpg", alt: "Misty morning plains", park: "kumana", category: "Landscapes", ratio: 3 / 4 },
-  { src: "/images/gallery/4.jpg", alt: "Night drive spotlight", park: "kumana", category: "Night", ratio: 3 / 4 },
-  { src: "/images/gallery/9.jpg", alt: "Owl at dusk", park: "kumana", category: "Night", ratio: 1 },
-  { src: "/images/gallery/11.jpg", alt: "Bonfire dinner", park: "kumana", category: "Night", ratio: 3 / 4 },
-  { src: "/images/gallery/5.jpg", alt: "Scooter on the coast road", park: "kumana", category: "Rentals", ratio: 1 },
-  { src: "/images/gallery/10.jpg", alt: "Tuk-tuk adventure", park: "kumana", category: "Rentals", ratio: 4 / 3 },
-  { src: "/images/gallery/6.jpg", alt: "Guests in the jeep", park: "kumana", category: "Guests", ratio: 4 / 3 },
-
-  /* example for another park (remove the comment marks when you have the photo):
-  { src: "/images/gallery/yala-1.jpg", alt: "Leopard in Yala", park: "yala", category: "Wildlife", ratio: 4 / 3 },
-  */
-];
+/* folder names inside each park folder (any capital letters are fine) */
+export const categoryFolders: Record<Category, string[]> = {
+  Wildlife: ["wildlife", "willide"],
+  Landscapes: ["landscape", "landscapes", "ladsgap"],
+  Guests: ["guest", "guests"],
+};
