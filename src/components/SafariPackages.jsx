@@ -92,7 +92,7 @@ const css = `
 }
 /* "Choose your wild adventure": pile in the middle, then spread (scroll-linked) */
 .sp-wild{--k:calc(var(--p,0)/100)}
-.sp-wild-row{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;padding:6px 0 10px}
+.sp-wild-row{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;padding:6px 0 0}
 .sp-wild-half{display:inline-block;white-space:nowrap;opacity:calc(var(--k)*1.6)}
 .sp-wild-half:first-child{transform:translateX(calc((1 - var(--k))*55%)) scale(calc(1 + (1 - var(--k))*.9))}
 .sp-wild-half:last-child{transform:translateX(calc((1 - var(--k))*-55%)) scale(calc(1 + (1 - var(--k))*.9))}
@@ -418,7 +418,7 @@ export default function SafariPackages() {
           </h2>
 
           {/* italic line */}
-          <span className="sp-ln mt-3">
+          <span className="sp-ln mt-0">
             <span style={{ animationDelay: ".3s" }}>
               <span
                 className={`${playfair.className} text-xl italic leading-[1.4] text-[#a15f21] sm:text-2xl xl:text-3xl`}
