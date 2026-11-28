@@ -193,7 +193,7 @@ export default function PeekShowcase() {
           </p>
 
           <ul className="hidden md:flex flex-col gap-3 pt-5">
-            {["Flexible Rentals", "Easy Paperwork", "24/7 Support"].map((h) => (
+            {["24/7 Support", "Flexible Rentals", "Easy Paperwork"].map((h) => (
               <li
                 key={h}
                 className="flex items-center gap-2 font-poppins text-sm text-[#5b4733]"
