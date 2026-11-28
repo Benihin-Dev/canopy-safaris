@@ -143,55 +143,41 @@ export default function Gallery() {
           <div className="sh-rule" aria-hidden="true" />
         </div>
 
-        {/* "4 National parks explored": the 4 is filled with your photo and
-            "Explored" slides out of its crossbar as you scroll (--k is 0 to 1,
-            set by useScrollProgress; scrolling up slides it back in).
-            YOUR PHOTO GOES HERE: public/images/gallery/four-bg.jpg */}
-        <div className="relative hidden h-[110px] w-[215px] sm:block">
+        {/* "4 National parks explored": yellow outline 4 that fills with scroll
+            (same effect as before) and "Explored" slides out of its crossbar.
+            --k goes 0 to 1 while scrolling down and back to 0 scrolling up. */}
+        <div className="relative hidden h-[140px] w-[280px] sm:block">
           <span className="sr-only">4 National parks explored</span>
 
-          <svg
-            aria-hidden="true"
-            className="absolute left-0 top-0"
-            width="58.46"
-            height="110"
-            viewBox="15 0 372 700"
-          >
-            <defs>
-              <clipPath id="four-clip">
-                <path
-                  transform="translate(0,700) scale(1,-1)"
-                  d="M225 127H15V227L215 700H335V227H387V127H335V0H225ZM225 227V500H223L115 227Z"
-                />
-              </clipPath>
-              <linearGradient id="four-fallback" x1="0.3" y1="0" x2="0.7" y2="1">
-                <stop offset="0" stopColor="#f6c15a" />
-                <stop offset="0.45" stopColor="#d98a2b" />
-                <stop offset="1" stopColor="#3b2a17" />
-              </linearGradient>
-            </defs>
-            {/* gold fallback, shown if the photo is missing */}
-            <path
-              transform="translate(0,700) scale(1,-1)"
-              fill="url(#four-fallback)"
-              d="M225 127H15V227L215 700H335V227H387V127H335V0H225ZM225 227V500H223L115 227Z"
-            />
-            {/* the photo inside the 4 */}
-            <image
-              href="/images/gallery/four-bg.jpg"
-              x="15"
-              y="0"
-              width="372"
-              height="700"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#four-clip)"
-            />
-          </svg>
+          {[false, true].map((filled) => (
+            <svg
+              key={String(filled)}
+              aria-hidden="true"
+              className="absolute left-0 top-0 overflow-visible"
+              width="74.4"
+              height="140"
+              viewBox="15 0 372 700"
+              style={
+                filled
+                  ? { clipPath: "inset(0 calc((1 - var(--k)) * 100%) 0 0)" }
+                  : undefined
+              }
+            >
+              <path
+                transform="translate(0,700) scale(1,-1)"
+                d="M225 127H15V227L215 700H335V227H387V127H335V0H225ZM225 227V500H223L115 227Z"
+                fill={filled ? "#f59e0b" : "none"}
+                stroke="#f59e0b"
+                strokeWidth="1.5"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
+          ))}
 
-          {/* always visible, sits just above the crossbar */}
+          {/* always visible, just above the crossbar */}
           <span
             aria-hidden="true"
-            className={`${bebas.className} absolute left-[67.5px] top-[57.2px] whitespace-nowrap text-[22.4px] uppercase leading-[15.7px] tracking-[.04em] text-gray-400`}
+            className={`${bebas.className} absolute left-[86px] top-[73px] whitespace-nowrap text-[28.6px] uppercase leading-[20px] tracking-[.04em] text-gray-400`}
           >
             National parks
           </span>
@@ -199,11 +185,11 @@ export default function Gallery() {
           {/* slot = the crossbar arm of the 4; the word slides out of it */}
           <div
             aria-hidden="true"
-            className="absolute left-[58.5px] top-[74.3px] h-[15.7px] w-[156px] overflow-hidden"
+            className="absolute left-[74.4px] top-[94.6px] h-[20px] w-[205px] overflow-hidden"
           >
             <span
-              className={`${bebas.className} absolute left-[9px] top-[1.1px] whitespace-nowrap text-[22.4px] uppercase leading-[15.7px] tracking-[.04em] text-gray-400`}
-              style={{ transform: "translateX(calc((1 - var(--k)) * -170px))" }}
+              className={`${bebas.className} absolute left-[12px] top-[1.4px] whitespace-nowrap text-[28.6px] uppercase leading-[20px] tracking-[.04em] text-gray-400`}
+              style={{ transform: "translateX(calc((1 - var(--k)) * -150px))" }}
             >
               Explored
             </span>
