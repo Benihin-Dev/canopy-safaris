@@ -68,7 +68,11 @@ const whiteCard =
 const inputErr = "border-[#b42318]! bg-[#fff5f3]!";
 
 /* entry: reads ?service=&type= and restarts the form when they change */
-export default function BookingFlow() {
+export default function BookingFlow({
+  onServiceChange,
+}: {
+  onServiceChange?: (s: ServiceKey) => void;
+}) {
   const sp = useSearchParams();
   const s = sp.get("service");
   const t = sp.get("type");
@@ -77,6 +81,7 @@ export default function BookingFlow() {
       key={`${s ?? ""}|${t ?? ""}`}
       paramService={isService(s) ? s : null}
       paramType={t}
+      onServiceChange={onServiceChange}
     />
   );
 }
@@ -84,9 +89,11 @@ export default function BookingFlow() {
 function Flow({
   paramService,
   paramType,
+  onServiceChange,
 }: {
   paramService: ServiceKey | null;
   paramType: string | null;
+  onServiceChange?: (s: ServiceKey) => void;
 }) {
   const locked = !!paramService && hasType(paramService, paramType);
 
@@ -168,6 +175,7 @@ function Flow({
   /* ---------------------------- handlers ---------------------------- */
   const pickService = (k: ServiceKey) => {
     setService(k);
+    onServiceChange?.(k);
     setType(services[k].types.length === 1 ? services[k].types[0].slug : null);
     setExtras({});
     setGuests(2);
