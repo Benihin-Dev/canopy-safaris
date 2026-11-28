@@ -4,7 +4,7 @@ export default function PageHero({
   eyebrow,
   title,
   sub,
-  img = "/images/SafariPackages/safarihero.jpg",
+  img = "/images/safari/safarihero.jpg",
 }: {
   eyebrow: string;
   title: string;
