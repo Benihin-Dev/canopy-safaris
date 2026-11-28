@@ -13,7 +13,6 @@ import {
 import {
   categoryLabels,
   categoryOrder,
-  galleryItems,
   parks,
   type Category,
   type GalleryItem,
@@ -27,11 +26,11 @@ type Filter = "All" | Category;
 const chip =
   "cursor-pointer rounded-full border px-4 py-1.5 font-inter text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21]";
 
-export default function GalleryExplorer() {
+export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
   /* only parks that have at least one photo are shown */
   const liveParks = useMemo(
-    () => parks.filter((p) => galleryItems.some((g) => g.park === p.slug)),
-    [],
+    () => parks.filter((p) => items.some((g) => g.park === p.slug)),
+    [items],
   );
 
   const [parkSlug, setParkSlug] = useState<ParkSlug | undefined>(
@@ -43,8 +42,8 @@ export default function GalleryExplorer() {
   const park = liveParks.find((p) => p.slug === parkSlug) ?? liveParks[0];
 
   const parkItems = useMemo(
-    () => galleryItems.filter((g) => g.park === park?.slug),
-    [park],
+    () => items.filter((g) => g.park === park?.slug),
+    [items, park],
   );
 
   /* only categories that have photos in this park */
@@ -341,12 +340,8 @@ export default function GalleryExplorer() {
                 })()
               ) : (
                 /* one category selected: every photo */
-                <div className="columns-2 gap-3 lg:columns-3">
-                  {g.items.map((item) =>
-                    tile(item, "mb-3 break-inside-avoid", {
-                      aspectRatio: item.ratio,
-                    }),
-                  )}
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+                  {g.items.map((item) => tile(item, "aspect-4/3"))}
                 </div>
               )}
             </section>
