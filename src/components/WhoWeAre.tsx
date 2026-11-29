@@ -16,7 +16,7 @@ const PORTFOLIO_LABEL = "My Portfolio";
 
 const photos = [
   {
-    src: "/images/WhoWeAre/collage-1.jpg",
+    src: "/images/WhoWeAre/jeep.jpg",
     alt: "Safari jeep in Kumana National Park",
     left: 7.9,
     top: 11.1,
@@ -28,7 +28,7 @@ const photos = [
     delay: "0s",
   },
   {
-    src: "/images/WhoWeAre/collage-2.jpg",
+    src: "/images/WhoWeAre/edward.jpg",
     alt: "Leopard in the wild",
     left: 39.1,
     top: 30.2,
@@ -40,7 +40,7 @@ const photos = [
     delay: "-2s",
   },
   {
-    src: "/images/WhoWeAre/collage-3.jpg",
+    src: "/images/WhoWeAre/jastan.jpg",
     alt: "Our safari guide",
     left: 11.2,
     top: 59.5,
@@ -57,10 +57,10 @@ const photos = [
 
 /* ----- the numbers row (change the words / numbers here) ----- */
 const stats = [
-  { value: "18k+", label: "Travellers" },
-  { value: "4", label: "National Parks" },
+  { value: "05k+", label: "Safaris" },
+  { value: "4", label: "Parks" },
   { value: "24/7", label: "Support" },
-  { value: "10+", label: "Years" }, // <- replace with your real number
+  { value: "05+", label: "Years" },
 ];
 
 export default function WhoWeAre() {
