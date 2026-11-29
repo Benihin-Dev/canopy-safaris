@@ -331,14 +331,14 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
 
           {/* park chips: switch park (phones only) */}
           {liveParks.length > 1 && (
-            <div className="mt-10 flex flex-wrap gap-2 lg:hidden">
+            <div className="mt-10 flex justify-between gap-1.5 sm:flex-wrap sm:justify-start sm:gap-2 lg:hidden">
               {liveParks.map((p) => (
                 <button
                   key={p.slug}
                   type="button"
                   onClick={() => pickPark(p.slug)}
                   aria-pressed={p.slug === park.slug}
-                  className={`${chip} ${
+                  className={`cursor-pointer whitespace-nowrap rounded-full border px-2.5 py-1.5 font-inter text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] sm:px-4 sm:text-sm ${
                     p.slug === park.slug
                       ? "border-[#a15f21] bg-[#a15f21] text-white"
                       : "border-[#c9a36a] text-[#5b4733]"
@@ -351,8 +351,6 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
           )}
         </div>
       </div>
-
-      {/* ================= Lightbox ================= */}
 
       {/* ================= Lightbox ================= */}
       {current && open !== null && (
