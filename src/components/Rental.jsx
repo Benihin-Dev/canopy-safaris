@@ -203,7 +203,7 @@ export default function PeekShowcase() {
             </span>
             <span
               aria-hidden="true"
-              className={`${dancing.className} -mt-1 block text-center text-[44px] leading-[1] text-[#a15f21] md:-mt-2 md:text-[54px]`}
+              className={`${dancing.className} -mt-1 block text-center text-[44px] leading-[1] text-[#a15f21] [-webkit-text-stroke:0.6px_#a15f21] md:-mt-2 md:text-[54px]`}
             >
               for Every Journey
             </span>
