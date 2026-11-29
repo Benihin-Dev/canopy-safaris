@@ -217,7 +217,7 @@ export default function Hero() {
             <p
               className={`${dmSans.className} mx-auto mt-4 max-w-xl text-[15px] font-normal leading-[1.7] text-[#D5DCD4] sm:text-[17px] md:mx-0`}
             >
-              Book your jeep safari, rental, or campsite in minutes.
+              Book a jeep safari, rental or campsite in minutes.
             </p>
 
             {/* ---------- tabs ---------- */}
