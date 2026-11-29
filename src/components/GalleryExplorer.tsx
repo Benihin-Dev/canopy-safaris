@@ -331,7 +331,7 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
 
           {/* park chips: switch park (phones only) */}
           {liveParks.length > 1 && (
-            <div className="mt-10 flex justify-between gap-1.5 sm:flex-wrap sm:justify-start sm:gap-2 lg:hidden">
+            <div className="mt-10 flex gap-2 sm:flex-wrap lg:hidden">
               {liveParks.map((p) => (
                 <button
                   key={p.slug}
