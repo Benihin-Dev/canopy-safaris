@@ -1,7 +1,3 @@
-/* DRAFT camping page content. Edit the words here, the page reads them.
-   Put this file at: src/data/camping.ts
-   Prices for the booking come from src/data/booking.ts (camping section). */
-
 export type Camping = {
   slug: string; // used in /book?service=camping&type=<slug>
   badge: string;
@@ -27,12 +23,14 @@ export const camping: Camping = {
   tagline: "Sleep under the wild sky",
   img: "/images/tent/tenthero.jpg",
   duration: "1+ nights",
-  groupSize: "Up to 10 guests",
-  bestTime: "May to October",
+  groupSize: "Up to 4 guests",
+  bestTime: "March to April",
   price: "$25",
   overview:
-    "Spend a night **inside the wild** near Kumana National Park, away from the crowds. Your tent is set up with beds and bedding, dinner is shared by the campfire, and the morning starts with birdsong and a guided sunrise walk. A simple, comfortable way to feel the park at its quietest.",
+    "Spend a night **under the stars** in a comfortable tent. Your tent is set up with beds and bedding, dinner is shared by the campfire, and a safari takes you into Kumana National Park. A simple, comfortable way to feel the park at its quietest.",
   highlights: [
+    "Night safari (Kumana)",
+    "Adventure (Arugambay)",
     "Tent with beds and bedding",
     "Campfire dinner",
     "Sunrise birdwatching walk",
@@ -54,11 +52,11 @@ export const camping: Camping = {
     "DRAFT text. Menu, timings and what is provided can be changed to match the real camp.",
   ],
   schedule: [
-    { time: "03:00 PM", title: "Arrive at camp", text: "Meet your host, settle into your tent and relax." },
-    { time: "05:30 PM", title: "Sunset at the camp", text: "Enjoy the evening light and the first sounds of the night." },
+    { time: "05:00 PM", title: "Arrive at camp", text: "Meet your host, settle into your tent and relax." },
+    { time: "06:00 PM", title: "Sunset at the camp", text: "Enjoy the evening light and the first sounds of the night." },
     { time: "07:30 PM", title: "Campfire dinner", text: "Share dinner by the fire under the stars." },
     { time: "09:30 PM", title: "Rest", text: "Fall asleep to the sounds of the wild." },
-    { time: "05:30 AM", title: "Sunrise walk", text: "Wake up to birdsong and walk with a guide to see the birds." },
-    { time: "08:00 AM", title: "Breakfast and check-out", text: "Have breakfast, pack up and head back." },
+    { time: "05:30 AM", title: "Sunrise safari", text: "Wake up to birdsong and walk with a guide to see the birds." },
+    { time: "11:30 AM", title: "Check-out", text: "Have breakfast, pack up and head back." },
   ],
 };
