@@ -12,7 +12,7 @@ import { rentals as items } from "@/data/rentals";
 import { useScrollProgress } from "./useScrollProgress";
 import { useFitWords } from "./useFitWords";
 
-const dancing = Dancing_Script({ subsets: ["latin"], weight: "600" });
+const dancing = Dancing_Script({ subsets: ["latin"], weight: "700" });
 const libertinus = Libertinus_Serif({ subsets: ["latin"], weight: "600" });
 const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400" });
 
@@ -203,7 +203,7 @@ export default function PeekShowcase() {
             </span>
             <span
               aria-hidden="true"
-              className={`${dancing.className} mt-1.5 block text-center text-[38px] leading-[1.2] text-[#a15f21] md:mt-2 md:text-[46px]`}
+              className={`${dancing.className} -mt-1 block text-center text-[38px] leading-[1] text-[#a15f21] md:-mt-2 md:text-[46px]`}
             >
               for Every Journey
             </span>
