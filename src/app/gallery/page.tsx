@@ -13,7 +13,7 @@ export default function GalleryPage() {
         eyebrow="Gallery"
         title="Through the canopy"
         sub="Pick a park on the map and see what we found there."
-        img="/images/gallery/hero.jpg"
+        img="/images/safari/safarihero.jpg"
       />
 
       <section className="bg-[#f0eee5] py-20">
