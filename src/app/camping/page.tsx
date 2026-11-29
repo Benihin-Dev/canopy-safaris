@@ -1,11 +1,8 @@
-/* DRAFT camping details page, built like the safari details page.
-   Put this file at: src/app/camping/page.tsx */
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaCheck, FaClock, FaSun, FaTimes, FaUsers } from "react-icons/fa";
 import { camping } from "@/data/camping";
-import { services } from "@/data/booking";
 import ItinerarySwitch from "@/components/ItinerarySwitch";
 
 /* WhatsApp number: country code + number, no + and no spaces */
@@ -34,10 +31,7 @@ export default function CampingPage() {
     { Icon: FaUsers, label: "Group size", value: camping.groupSize },
     { Icon: FaSun, label: "Best time", value: camping.bestTime },
   ];
-
-  /* optional extras come from src/data/booking.ts so the prices always match */
-  const extras = services.camping.lines.filter((l) => !l.required);
-
+   
   return (
     <main className="bg-[#f0eee5] text-[#3d2c1b]">
       {/* hero */}
@@ -154,32 +148,6 @@ export default function CampingPage() {
               </ul>
             </div>
           </div>
-
-          {/* optional extras (prices come from booking.ts) */}
-          <div>
-            <h2 className="font-bebas text-3xl uppercase tracking-wide text-[#2b1d10]">
-              Optional extras
-            </h2>
-            <ul className="font-inter mt-4 divide-y divide-[#c9a36a]/40 rounded-2xl border border-[#c9a36a] bg-[#fffaf2] text-sm text-[#5b4733]">
-              {extras.map((l) => (
-                <li
-                  key={l.key}
-                  className="flex items-center justify-between gap-4 px-4 py-3"
-                >
-                  <span>
-                    <span className="block font-medium text-[#2b1d10]">
-                      {l.label}
-                    </span>
-                    <span className="text-xs text-[#7a6550]">{l.hint}</span>
-                  </span>
-                  <span className="font-bebas text-xl tracking-wide text-[#a15f21]">
-                    ${l.price}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
 
         {/* sticky booking card */}
         <aside className="lg:sticky lg:top-8 lg:self-start">
