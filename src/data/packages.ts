@@ -6,6 +6,7 @@ export type SafariPackage = {
   tagline: string;
   desc: string; // keep it short (about 150–190 characters) so it fits the card
   img: string;
+  focus?: string; // which part of the photo to keep when it is cropped
   highlights: string[];
   duration: string;
   groupSize: string;
@@ -113,6 +114,7 @@ export const packages: SafariPackage[] = [
     tagline: "Beyond The Crowds",
     desc: "Explore Kumana National Park's rich biodiversity and diverse birdlife with unforgettable Half-Day or Full-Day safari experiences in a peaceful wilderness.",
     img: "/images/safari/kumana.jpg",
+    focus: "50% 100%",
     highlights: ["Fewer Crowds", "Leopard Sightings", "Rich Biodiversity"],
     duration: "Half / Full day",
     groupSize: "1 – 6 guests",
