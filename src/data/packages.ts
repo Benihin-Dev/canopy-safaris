@@ -6,7 +6,8 @@ export type SafariPackage = {
   tagline: string;
   desc: string; // keep it short (about 150–190 characters) so it fits the card
   img: string;
-  focus?: string; // which part of the photo to keep when it is cropped
+  focus?: string; // which part of the photo to keep when it is cropped (home cards)
+  listFocus?: string; // same, but only on the "view all packages" page
   highlights: string[];
   duration: string;
   groupSize: string;
@@ -243,6 +244,7 @@ export const packages: SafariPackage[] = [
     tagline: "Classic Sri Lankan Safari",
     desc: "Explore Yala National Park, famous for leopard sightings, diverse wildlife and breathtaking landscapes, with our unforgettable Half-Day or Full-Day safari experiences.",
     img: "/images/safari/yala.jpg",
+    listFocus: "100% 50%",
     highlights: ["Famous Destination", "Leopard Encounters", "Rich Biodiversity"],
     duration: "Half / Full day",
     groupSize: "1 – 6 guests",
