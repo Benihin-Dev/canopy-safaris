@@ -1,8 +1,5 @@
-/* Put this file at: src/data/booking.ts
-
-   THIS IS THE ONLY FILE YOU EDIT FOR PRICES.
-   All prices are in USD. Every number marked SAMPLE is a placeholder:
-   replace it with your real price. */
+/* THIS IS THE ONLY FILE YOU EDIT FOR PRICES.
+   All prices are in USD. replace it with your real price. */
 
 import { packages } from "@/data/packages";
 import { rentals } from "@/data/rentals";
