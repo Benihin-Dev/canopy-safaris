@@ -122,7 +122,7 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
   }
 
   const current = open !== null ? visible[open] : null;
-
+  const countText = `${parkItems.length} photo${parkItems.length === 1 ? "" : "s"} · ${groups.length} categor${groups.length === 1 ? "y" : "ies"}`;
   const tile = (
     item: GalleryItem,
     className = "",
@@ -235,47 +235,29 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
 
         {/* ================= RIGHT: park name + photos ================= */}
         <div key={park.slug} className="min-w-0 animate-fade-up">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className="font-caveat text-2xl text-[#a15f21]">
+          <div className="flex min-h-16 items-center justify-between gap-3 sm:min-h-0 sm:flex-wrap sm:items-end sm:gap-4">
+            <div className="min-w-0">
+              <span className="font-caveat text-lg text-[#a15f21] sm:text-2xl">
                 National park
               </span>
-              <h2 className="font-bebas text-5xl uppercase leading-none tracking-wide text-[#2b1d10] md:text-6xl">
+              <h2 className="font-bebas text-3xl uppercase leading-none tracking-wide text-[#2b1d10] sm:text-5xl md:text-6xl">
                 {park.name}
               </h2>
-              <p className="mt-1 font-inter text-xs text-[#7a6550]">
-                {parkItems.length} photo{parkItems.length === 1 ? "" : "s"} ·{" "}
-                {groups.length} categor{groups.length === 1 ? "y" : "ies"}
+              <p className="mt-1 hidden font-inter text-xs text-[#7a6550] sm:block">
+                {countText}
               </p>
             </div>
             <Link
               href={`/book?service=safari&type=${park.bookType}`}
-              className="rounded-full bg-[#a15f21] px-6 py-3 font-inter text-sm font-semibold text-white transition-colors hover:bg-[#7d4a19]"
+              className="w-28 shrink-0 rounded-full bg-[#a15f21] py-2.5 text-center font-inter text-sm font-semibold text-white transition-colors hover:bg-[#7d4a19] sm:w-auto sm:px-6 sm:py-3"
             >
-              Book {park.name} safari
+              <span className="sm:hidden">Book safari</span>
+              <span className="hidden sm:inline">Book {park.name} safari</span>
             </Link>
           </div>
-
-          {/* park chips (helpful on phones) */}
-          {liveParks.length > 1 && (
-            <div className="mt-5 flex flex-wrap gap-2 lg:hidden">
-              {liveParks.map((p) => (
-                <button
-                  key={p.slug}
-                  type="button"
-                  onClick={() => pickPark(p.slug)}
-                  aria-pressed={p.slug === park.slug}
-                  className={`${chip} ${
-                    p.slug === park.slug
-                      ? "border-[#a15f21] bg-[#a15f21] text-white"
-                      : "border-[#c9a36a] text-[#5b4733]"
-                  }`}
-                >
-                  {p.name}
-                </button>
-              ))}
-            </div>
-          )}
+          <p className="mt-1 font-inter text-xs text-[#7a6550] sm:hidden">
+            {countText}
+          </p>
 
           {/* category chips: only categories that have photos */}
           <div className="mt-6 flex flex-wrap gap-2">
@@ -346,8 +328,31 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
               )}
             </section>
           ))}
+
+          {/* park chips: switch park (phones only) */}
+          {liveParks.length > 1 && (
+            <div className="mt-10 flex flex-wrap gap-2 lg:hidden">
+              {liveParks.map((p) => (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => pickPark(p.slug)}
+                  aria-pressed={p.slug === park.slug}
+                  className={`${chip} ${
+                    p.slug === park.slug
+                      ? "border-[#a15f21] bg-[#a15f21] text-white"
+                      : "border-[#c9a36a] text-[#5b4733]"
+                  }`}
+                >
+                  {p.name}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
+
+      {/* ================= Lightbox ================= */}
 
       {/* ================= Lightbox ================= */}
       {current && open !== null && (
