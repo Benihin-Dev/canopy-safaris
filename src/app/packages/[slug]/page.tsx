@@ -236,6 +236,7 @@ export default async function PackagePage({ params }: Props) {
                   fill
                   sizes="(max-width: 640px) 100vw, 33vw"
                   className="object-cover transition duration-500 group-hover:scale-105"
+                  style={{ objectPosition: p.moreFocus }}
                 />
               </div>
               <div className="p-4">
