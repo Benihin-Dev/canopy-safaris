@@ -8,7 +8,7 @@ import { isService, type ServiceKey } from "@/data/booking";
 /* hero photo for each section of the booking page */
 const SAFARI_HERO = "/images/safari/safarihero.jpg";
 const RENTAL_HERO = "/images/rental/rentalhero.jpg";
-const CAMPING_HERO = "/images/tent/tentbg.jpg";
+const CAMPING_HERO = "/images/tent/tenthero.jpg";
 const HEROES: Record<ServiceKey | "none", string> = {
   safari: SAFARI_HERO,
   rental: RENTAL_HERO,
