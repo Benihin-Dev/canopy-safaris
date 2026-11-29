@@ -37,19 +37,14 @@ export const camping: Camping = {
     "Away from the crowds",
   ],
   included: [
-    "Tent stay with beds and bedding",
-    "Local camp host and guide",
-    "Drinking water",
     "24/7 support",
+    "Drinking water",
+    "Local camp host and guide",
+    "Tent stay with beds and bedding",
   ],
   excluded: [
-    "Campfire dinner and breakfast (optional extras)",
-    "Sunrise birdwatching walk (optional extra)",
-    "Transport to camp (optional extra)",
     "Personal expenses",
-  ],
-  notes: [
-    "DRAFT text. Menu, timings and what is provided can be changed to match the real camp.",
+    "Transport to camp (optional extra)",
   ],
   schedule: [
     { time: "05:00 PM", title: "Arrive at camp", text: "Meet your host, settle into your tent and relax." },
