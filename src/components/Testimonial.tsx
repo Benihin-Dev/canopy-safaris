@@ -112,7 +112,7 @@ export default function SliderForTestimonial() {
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pt-6">
             <div className="flex items-center gap-4">
               <div className="flex items-center">
-                {["/images/person1.jpg", "/images/person2.jpg"].map((src, i) => (
+                {["/images/testimonial/person1.jpg", "/images/testimonial/person2.jpg"].map((src, i) => (
                   <Image
                     key={i}
                     src={src}
