@@ -8,6 +8,7 @@ export type SafariPackage = {
   img: string;
   focus?: string; // which part of the photo to keep when it is cropped (home cards)
   listFocus?: string; // same, but only on the "view all packages" page
+  moreFocus?: string; // same, but only on the "other packages" cards of a detail page
   highlights: string[];
   duration: string;
   groupSize: string;
@@ -116,6 +117,7 @@ export const packages: SafariPackage[] = [
     desc: "Explore Kumana National Park's rich biodiversity and diverse birdlife with unforgettable Half-Day or Full-Day safari experiences in a peaceful wilderness.",
     img: "/images/safari/kumana.jpg",
     focus: "50% 100%",
+    moreFocus: "50% 90%",
     highlights: ["Fewer Crowds", "Leopard Sightings", "Rich Biodiversity"],
     duration: "Half / Full day",
     groupSize: "1 – 6 guests",
