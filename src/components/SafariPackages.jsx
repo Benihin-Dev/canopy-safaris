@@ -99,7 +99,7 @@ const css = `
 .sp-wild-half:last-child{transform:translateX(calc((1 - var(--k))*-55%)) scale(calc(1 + (1 - var(--k))*.9))}
 .sp-wild-fill{display:inline-block;color:transparent;-webkit-text-stroke:1.5px #2b1d10;background:linear-gradient(90deg,#2b1d10 calc(var(--p,0)*1%),transparent calc(var(--p,0)*1% + .5%));-webkit-background-clip:text;background-clip:text;letter-spacing:calc(.16em - var(--p,0)*.0013em)}
 .sp-wild-fill.sp-wild-hl{-webkit-text-stroke-color:#a15f21;background-image:linear-gradient(270deg,#a15f21 calc(var(--p,0)*1%),transparent calc(var(--p,0)*1% + .5%))}
-@media (max-width:639px){.sp-root{--sp-after-switch:16px}} /* SPACE BELOW THE SWITCH (mobile) */
+@media (max-width:639px){.sp-root{--sp-after-switch:16px;--sp-w:88vw}.sp-badge{display:none}} /* SPACE BELOW THE SWITCH, CARD WIDTH, NO BADGE (mobile) */
 .sp-stage{position:relative;width:100%;padding:var(--sp-after-switch) 0 70px;perspective:1000px;perspective-origin:50% 50%;display:grid;touch-action:pan-y;cursor:grab;user-select:none}
 .sp-stage.sp-dragging{cursor:grabbing}
 
@@ -563,7 +563,7 @@ export default function SafariPackages() {
                     src={p.img}
                     alt={p.title}
                     fill
-                    sizes="(max-width: 640px) 78vw, 540px"
+                    sizes="(max-width: 640px) 88vw, 540px"
                     className="object-cover"
                     style={{ objectPosition: p.focus }}
                     priority={i === 1}
@@ -607,11 +607,6 @@ export default function SafariPackages() {
                       </span>
                       <span className="sp-fv">{p.bestTime}</span>
                     </li>
-                  </ul>
-                  <ul className="sp-chips font-inter">
-                    {p.highlights.map((h) => (
-                      <li key={h}>{h}</li>
-                    ))}
                   </ul>
                 </div>
                 <div className="sp-actions">
