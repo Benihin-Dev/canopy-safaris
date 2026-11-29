@@ -127,9 +127,9 @@ export const packages: SafariPackage[] = [
     included: [
       "4×4 Safari Jeep",
       "Bottled Drinking Water",
-      "Experienced Naturalist Guide (Selected Option)",
-      "National Park Entrance Fees (Selected Option)",
       "Breakfast or Packed Lunch (Selected Option)",
+      "National Park Entrance Fees (Selected Option)",
+      "Experienced Naturalist Guide (Selected Option)",
     ],
     excluded: [
       "Personal Expenses",
@@ -193,8 +193,8 @@ export const packages: SafariPackage[] = [
     included: ["4×4 Safari Jeep", "Bottled Drinking Water", "Local Activity Guide"],
     excluded: [
       "Personal expenses",
-      "Surfboard Rental or Surfing Lessons",
       "Optional Bonfire Dinner",
+      "Surfboard Rental or Surfing Lessons",
     ],
     notes: [
       "The bonfire dinner is optional and not included in the package. It can be arranged upon request according to your preferences.",
@@ -227,9 +227,9 @@ export const packages: SafariPackage[] = [
     included: [
       "4×4 Safari Jeep",
       "Bottled Drinking Water",
-      "Experienced Naturalist Guide (Selected Option)",
-      "National Park Entrance Fees (Selected Option)",
       "Breakfast or Packed Lunch (Selected Option)",
+      "National Park Entrance Fees (Selected Option)",
+      "Experienced Naturalist Guide (Selected Option)",
     ],
     excluded: [
       "Personal Expenses",
@@ -257,9 +257,9 @@ export const packages: SafariPackage[] = [
     included: [
       "4×4 Safari Jeep",
       "Bottled Drinking Water",
-      "Experienced Naturalist Guide (Selected Option)",
-      "National Park Entrance Fees (Selected Option)",
       "Breakfast or Packed Lunch (Selected Option)",
+      "National Park Entrance Fees (Selected Option)",      
+      "Experienced Naturalist Guide (Selected Option)",
     ],
     excluded: [
       "Personal Expenses",
@@ -286,9 +286,9 @@ export const packages: SafariPackage[] = [
     included: [
       "4×4 Safari Jeep",
       "Bottled Drinking Water",
-      "Experienced Naturalist Guide (Selected Option)",
-      "National Park Entrance Fees (Selected Option)",
       "Breakfast or Packed Lunch (Selected Option)",
+      "National Park Entrance Fees (Selected Option)",     
+      "Experienced Naturalist Guide (Selected Option)",
     ],
     excluded: [
       "Personal Expenses",
