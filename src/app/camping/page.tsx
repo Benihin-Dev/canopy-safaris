@@ -148,6 +148,7 @@ export default function CampingPage() {
               </ul>
             </div>
           </div>
+        </div>
 
         {/* sticky booking card */}
         <aside className="lg:sticky lg:top-8 lg:self-start">
