@@ -50,6 +50,7 @@ export default function PackagesPage() {
                       fill
                       sizes="(max-width:768px) 100vw, 520px"
                       className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      style={{ objectPosition: p.listFocus }}
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent" />
                     <span className="absolute left-4 top-4 rounded-full bg-[#2b1d10] px-3 py-1.5 font-inter text-[11px] font-semibold uppercase tracking-widest text-white">
