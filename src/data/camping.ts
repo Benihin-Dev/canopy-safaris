@@ -25,7 +25,7 @@ export const camping: Camping = {
   badge: "Overnight Stay",
   title: "Tent Stay",
   tagline: "Sleep under the wild sky",
-  img: "/images/SafariPackages/safarihero.jpg", // DRAFT: replace with a camping photo
+  img: "/images/tent/tenthero.jpg",
   duration: "1+ nights",
   groupSize: "Up to 10 guests",
   bestTime: "May to October",
