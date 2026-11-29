@@ -93,10 +93,10 @@ export default function SliderForTestimonial() {
             <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
               <div className="flex items-center gap-3">
                 <span className={`${bebas.className} text-7xl leading-none text-[#f59e0b] xl:text-8xl`}>
-                  10K<span className="text-5xl xl:text-6xl">+</span>
+                  05K<span className="text-5xl xl:text-6xl">+</span>
                 </span>
                 <span className={`${bebas.className} text-xl uppercase leading-tight tracking-wide text-gray-400`}>
-                  Successfully <br /> placed visited
+                  Successful <br /> Safaris
                 </span>
               </div>
               <div className="flex items-center gap-3">
