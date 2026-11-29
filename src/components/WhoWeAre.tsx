@@ -57,10 +57,10 @@ const photos = [
 
 /* ----- the numbers row (change the words / numbers here) ----- */
 const stats = [
-  { value: "05k+", label: "Safaris" },
+  { value: "5k+", label: "Safaris" },
   { value: "4", label: "Parks" },
   { value: "24/7", label: "Support" },
-  { value: "05+", label: "Years" },
+  { value: "5+", label: "Years" },
 ];
 
 export default function WhoWeAre() {
