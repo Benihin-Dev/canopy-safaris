@@ -419,7 +419,7 @@ export default function SafariPackages() {
           </h2>
 
           {/* script line (same style as "for Every Journey" in the rentals heading) */}
-          <span className="sp-ln -mt-1 pb-2 md:-mt-2 md:pb-3">
+          <span className="sp-ln mt-1 pb-2 md:mt-1 md:pb-3">
             <span style={{ animationDelay: ".3s" }}>
               <span
                 className={`${merienda.className} block text-center text-[24px] leading-[1.15] text-[#a15f21] md:text-[38px]`}
