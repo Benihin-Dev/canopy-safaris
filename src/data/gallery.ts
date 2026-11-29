@@ -19,10 +19,10 @@ export type GalleryItem = {
 
 /* ---------- the parks on the map ---------- */
 export const parks: Park[] = [
-  { slug: "wilpattu", name: "Wilpattu", lat: 8.4667, lng: 80.0167, side: "left", bookType: "wilpattu-safari" },
-  { slug: "udawalawe", name: "Udawalawe", lat: 6.4333, lng: 80.9, side: "left", bookType: "udawalawe-safari" },
   { slug: "yala", name: "Yala", lat: 6.3736, lng: 81.5, side: "left", bookType: "yala-safari" },
   { slug: "kumana", name: "Kumana", lat: 6.5667, lng: 81.6667, side: "right", bookType: "kumana-safari" },
+  { slug: "wilpattu", name: "Wilpattu", lat: 8.4667, lng: 80.0167, side: "left", bookType: "wilpattu-safari" },
+  { slug: "udawalawe", name: "Udawalawe", lat: 6.4333, lng: 80.9, side: "left", bookType: "udawalawe-safari" },
 ];
 
 /* order the sections appear in, and the heading shown for each */
