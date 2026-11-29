@@ -14,13 +14,14 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import { packages } from "@/data/packages";
-import { Bebas_Neue, Poppins, Playfair_Display, Cinzel } from "next/font/google";
+import { Bebas_Neue, Poppins, Playfair_Display, Cinzel, Dancing_Script } from "next/font/google";
 import { useScrollProgress } from "./useScrollProgress";
 
 const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500"] });
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500"], style: ["italic"], display: "swap" });
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["600"], display: "swap" });
+const dancing = Dancing_Script({ subsets: ["latin"], weight: "700" });
 
 /* "Book now" opens WhatsApp. Put your WhatsApp number here:
    country code + number, no + and no spaces */
@@ -417,13 +418,13 @@ export default function SafariPackages() {
             </span>
           </h2>
 
-          {/* italic line */}
-          <span className="sp-ln mt-0">
+          {/* script line (same style as "for Every Journey" in the rentals heading) */}
+          <span className="sp-ln -mt-1 pb-2 md:-mt-2 md:pb-3">
             <span style={{ animationDelay: ".3s" }}>
               <span
-                className={`${playfair.className} text-xl italic leading-[1.4] text-[#a15f21] sm:text-2xl xl:text-3xl`}
+                className={`${dancing.className} block text-center text-[44px] leading-[1] text-[#a15f21] [-webkit-text-stroke:0.8px_#a15f21] md:text-[54px]`}
               >
-                Explore our exclusive safari packages
+                for an unforgettable journey
               </span>
             </span>
           </span>
