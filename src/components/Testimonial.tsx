@@ -9,6 +9,7 @@ import { GoArrowLeft, GoArrowRight } from "react-icons/go";
 import { Bebas_Neue } from "next/font/google";
 import { useScrollProgress } from "./useScrollProgress";
 import { useFitHeading } from "./useFitHeading";
+import ClampedComment from "./ClampedComment";
 
 const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400" });
 
@@ -205,9 +206,16 @@ export default function SliderForTestimonial() {
                             />
                           ))}
                         </div>
-                        <p className="font-inter text-base leading-7 mt-4 text-justify text-stone-400">
+                        {/* tablet and desktop: full comment */}
+                        <p className="hidden font-inter text-base leading-7 mt-4 text-justify text-stone-400 md:block">
                           &quot;{r.comment}&quot;
                         </p>
+                        {/* mobile: max 10 lines, "View review" continues the sentence */}
+                        <ClampedComment
+                          text={r.comment}
+                          href={r.link}
+                          className="mt-4 block font-inter text-base leading-7 text-justify text-stone-400 md:hidden"
+                        />
 
                         <div className="mt-4 flex items-center justify-between gap-4">
                           <div className="flex items-center gap-4">
@@ -243,7 +251,7 @@ export default function SliderForTestimonial() {
                               href={r.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-inter shrink-0 inline-flex items-center gap-2 text-sm text-[#f59e0b] transition-colors hover:text-white"
+                              className="font-inter hidden shrink-0 items-center gap-2 text-sm text-[#f59e0b] transition-colors hover:text-white md:inline-flex"
                             >
                               View review
                               <FaExternalLinkAlt className="size-3" />
