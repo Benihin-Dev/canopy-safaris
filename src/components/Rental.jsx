@@ -7,11 +7,14 @@ import {
   IoCheckmarkCircleOutline,
 } from "react-icons/io5";
 import Link from "next/link";
-import { Dancing_Script, Libertinus_Serif } from "next/font/google";
+import { Dancing_Script, Libertinus_Serif, Bebas_Neue } from "next/font/google";
 import { rentals as items } from "@/data/rentals";
+import { useScrollProgress } from "./useScrollProgress";
+import { useFitWords } from "./useFitWords";
 
 const dancing = Dancing_Script({ subsets: ["latin"], weight: "600" });
 const libertinus = Libertinus_Serif({ subsets: ["latin"], weight: "600" });
+const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400" });
 
 /* WhatsApp number: country code + number, no + or spaces */
 const WHATSAPP = "94754540123";
@@ -100,6 +103,15 @@ export default function PeekShowcase() {
 
   // touch swipe: left = next card, right = previous card (loops)
   const touchStart = useRef(null);
+
+  /* heading animation */
+  const h2Ref = useRef(null);
+  const rowRef = useRef(null);
+  const leftRef = useRef(null);
+  const rightRef = useRef(null);
+  const ampRef = useRef(null);
+  useScrollProgress(h2Ref);
+  useFitWords(h2Ref, rowRef, leftRef, rightRef, ampRef);
   const onTouchStart = (e) => {
     const t = e.touches[0];
     touchStart.current = { x: t.clientX, y: t.clientY };
@@ -171,20 +183,30 @@ export default function PeekShowcase() {
         {/* ---------- Left: stays in place ---------- */}
         <div className="w-full min-w-0 md:-translate-y-8">
           <h2
-            className={`${libertinus.className} text-[40px] leading-[1.08] text-[#2b1d10] md:text-[52px]`}
+            ref={h2Ref}
+            aria-label="Scooter & Tuk-Tuk for Every Journey"
+            className={`rt ${libertinus.className} leading-[1.08]`}
           >
+            <span ref={rowRef} className="rt-row" aria-hidden="true">
+              <span ref={leftRef} className={`rt-w rt-w-l ${bebas.className}`}>
+                <span className="rt-fill rt-fill-l">Scooter</span>
+              </span>
+              <span
+                ref={ampRef}
+                className="rt-amp text-[46px] text-[#5b4733] md:text-[60px]"
+              >
+                &amp;
+              </span>
+              <span ref={rightRef} className={`rt-w rt-w-r ${bebas.className}`}>
+                <span className="rt-fill rt-fill-r">Tuk-Tuk</span>
+              </span>
+            </span>
             <span
-              className={`${dancing.className} text-[48px] text-[#a15f21] md:text-[64px]`}
+              aria-hidden="true"
+              className={`${dancing.className} mt-1.5 block text-center text-[30px] leading-[1.2] text-[#a15f21] md:mt-2 md:text-[36px]`}
             >
-              Scooter
-            </span>{" "}
-            &amp;{" "}
-            <span
-              className={`${dancing.className} text-[48px] text-[#a15f21] md:text-[64px]`}
-            >
-              Tuk-Tuk
-            </span>{" "}
-            for Every Journey
+              for Every Journey
+            </span>
           </h2>
           <p className="hidden md:block font-poppins text-sm leading-7 text-[#5b4733] text-justify pt-5 max-w-md">
             Rent a scooter or tuk-tuk and discover the areas around Kumana at
