@@ -234,6 +234,7 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
         </div>
 
         {/* ================= RIGHT: park name + photos ================= */}
+        <div key={park.slug} className="min-w-0 animate-fade-up">
           <div className="sm:flex sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
             <div className="min-w-0">
               <span className="font-caveat text-lg text-[#a15f21] sm:text-2xl">
