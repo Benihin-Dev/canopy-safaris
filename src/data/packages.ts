@@ -190,7 +190,11 @@ export const packages: SafariPackage[] = [
     price: "From $150",
     overview:
       "Discover the perfect blend of nature, adventure and exploration with our unforgettable Adventure Safari experience. Enjoy a scenic hike up Kudumbigala Mountain, offering breathtaking views of the ocean, Kumana National Park and Yala National Park. Experience the thrill of ocean surfing at Peanut Farm, one of the area's beautiful coastal destinations. As evening falls, embark on a Night Safari in the Kumana National Park buffer zone, discovering nocturnal wildlife and experiencing the wilderness after dark.",
-    included: ["4×4 Safari Jeep", "Bottled Drinking Water", "Local Activity Guide"],
+    included: [
+      "4×4 Safari Jeep", 
+      "Local Activity Guide",
+      "Bottled Drinking Water", 
+    ],
     excluded: [
       "Personal expenses",
       "Optional Bonfire Dinner",
