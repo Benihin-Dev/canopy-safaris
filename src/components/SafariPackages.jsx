@@ -564,6 +564,7 @@ export default function SafariPackages() {
                     fill
                     sizes="(max-width: 640px) 78vw, 540px"
                     className="object-cover"
+                    style={{ objectPosition: p.focus }}
                     priority={i === 1}
                   />
                 </div>
