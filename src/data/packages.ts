@@ -7,6 +7,7 @@ export type SafariPackage = {
   desc: string; // keep it short (about 150–190 characters) so it fits the card
   img: string;
   bookFocus?: string; // photo position on the booking page cards (desktop only)
+  detailsFocus?: string; // photo position on the "Your details" banner (desktop only)
   focus?: string; // which part of the photo to keep when it is cropped (home cards)
   listFocus?: string; // same, but only on the "view all packages" page
   moreFocus?: string; // same, but only on the "other packages" cards of a detail page
@@ -117,7 +118,8 @@ export const packages: SafariPackage[] = [
     tagline: "Beyond The Crowds",
     desc: "Explore Kumana National Park's rich biodiversity and diverse birdlife with unforgettable Half-Day or Full-Day safari experiences in a peaceful wilderness.",
     img: "/images/safari/kumana.jpg",
-    bookFocus: "50% 90%",
+    detailsFocus: "50% 90%",
+    bookFocus: "50% 95%",
     focus: "50% 100%",
     moreFocus: "50% 90%",
     highlights: ["Fewer Crowds", "Leopard Sightings", "Rich Biodiversity"],
@@ -148,6 +150,7 @@ export const packages: SafariPackage[] = [
     tagline: "Wilderness After Dark",
     desc: "Enjoy sunset views at Elephant Rock, followed by a night safari in the Kumana buffer zone and an optional traditional bonfire dinner under the stars.",
     img: "/images/safari/night.jpg",
+    detailsFocus: "50% 20%",
     bookFocus: "50% 20%",
     highlights: [
       "Sunset Views",
@@ -223,7 +226,8 @@ export const packages: SafariPackage[] = [
     title: "Wilpattu Safaris",
     tagline: "Explore Untamed Wilderness",
     desc: "Explore Wilpattu National Park, Sri Lanka’s largest national park, through the Hunuwilagama Entrance, discovering natural lakes, dense forests and diverse wildlife.",
-    img: "/images/safari/wilpattu.jpg", 
+    img: "/images/safari/wilpattu.jpg",
+    detailsFocus: "50% 35%",
     bookFocus: "50% 40%",
     highlights: ["Largest Park", "Dry Landscapes", "Wildlife Diversity"],
     duration: "Half/Full day",
@@ -254,6 +258,7 @@ export const packages: SafariPackage[] = [
     tagline: "Classic Sri Lankan Safari",
     desc: "Explore Yala National Park, famous for leopard sightings, diverse wildlife and breathtaking landscapes, with our unforgettable Half-Day or Full-Day safari experiences.",
     img: "/images/safari/yala.jpg",
+    detailsFocus: "50% 40%",
     listFocus: "100% 50%",
     highlights: ["Famous Destination", "Leopard Encounters", "Rich Biodiversity"],
     duration: "Half / Full day",
