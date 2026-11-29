@@ -8,13 +8,14 @@ import { isService, type ServiceKey } from "@/data/booking";
 /* hero photo for each section of the booking page */
 const SAFARI_HERO = "/images/safari/safarihero.jpg";
 const RENTAL_HERO = "/images/rental/rentalhero.jpg";
+const CAMPING_HERO = "/images/tent/tentbg.jpg";
 const HEROES: Record<ServiceKey | "none", string> = {
   safari: SAFARI_HERO,
   rental: RENTAL_HERO,
-  camping: SAFARI_HERO, // no camping hero yet
+  camping: CAMPING_HERO,
   none: SAFARI_HERO, // nothing chosen yet
 };
-const IMAGES = [SAFARI_HERO, RENTAL_HERO];
+const IMAGES = [SAFARI_HERO, RENTAL_HERO, CAMPING_HERO];
 
 /* opened as /book?service=rental -> starts on the rental hero */
 export default function BookingPageContent() {
