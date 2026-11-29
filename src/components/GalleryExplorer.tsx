@@ -235,7 +235,7 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
 
         {/* ================= RIGHT: park name + photos ================= */}
         <div key={park.slug} className="min-w-0 animate-fade-up">
-          <div className="sm:flex sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
+          <div className="flex items-end justify-between gap-3 sm:flex-wrap sm:gap-4">
             <div className="min-w-0">
               <span className="font-caveat text-lg text-[#a15f21] sm:text-2xl">
                 National park
@@ -247,21 +247,17 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
                 {countText}
               </p>
             </div>
-
-            {/* phones: the count and the Book button share one line */}
-            <div className="mt-2 flex items-center justify-between gap-3 sm:mt-0">
-              <p className="font-inter text-xs text-[#7a6550] sm:hidden">
-                {countText}
-              </p>
-              <Link
-                href={`/book?service=safari&type=${park.bookType}`}
-                className="w-28 shrink-0 rounded-full bg-[#a15f21] py-2.5 text-center font-inter text-sm font-semibold text-white transition-colors hover:bg-[#7d4a19] sm:w-auto sm:px-6 sm:py-3"
-              >
-                <span className="sm:hidden">Book safari</span>
-                <span className="hidden sm:inline">Book {park.name} safari</span>
-              </Link>
-            </div>
+            <Link
+              href={`/book?service=safari&type=${park.bookType}`}
+              className="w-28 shrink-0 translate-y-1 rounded-full bg-[#a15f21] py-2.5 text-center font-inter text-sm font-semibold text-white transition-colors hover:bg-[#7d4a19] sm:w-auto sm:translate-y-0 sm:px-6 sm:py-3"
+            >
+              <span className="sm:hidden">Book safari</span>
+              <span className="hidden sm:inline">Book {park.name} safari</span>
+            </Link>
           </div>
+          <p className="mt-2 font-inter text-xs text-[#7a6550] sm:hidden">
+            {countText}
+          </p>
 
           {/* category chips: only categories that have photos */}
           <div className="mt-6 flex flex-wrap gap-2">
