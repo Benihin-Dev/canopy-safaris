@@ -6,6 +6,7 @@ export type SafariPackage = {
   tagline: string;
   desc: string; // keep it short (about 150–190 characters) so it fits the card
   img: string;
+  bookFocus?: string; // photo position on the booking page cards (desktop only)
   focus?: string; // which part of the photo to keep when it is cropped (home cards)
   listFocus?: string; // same, but only on the "view all packages" page
   moreFocus?: string; // same, but only on the "other packages" cards of a detail page
@@ -28,7 +29,7 @@ export type SafariPackage = {
 type Step = { time: string; title: string; text: string };
 
 const kumanaHalfDay: Step[] = [
-  { time: "05:30 AM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
+  { time: "05:00 AM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
   { time: "06:00 AM", title: "Enter Kumana National Park", text: "Begin your safari adventure and explore the park's diverse landscapes and wildlife." },
   { time: "08:00 AM", title: "Breakfast Break", text: "Enjoy a breakfast break with a selection of food and fresh fruits." },
   { time: "10:30 AM", title: "Refreshment Break", text: "Take a short break to enjoy refreshments, beverages or snacks." },
@@ -36,7 +37,7 @@ const kumanaHalfDay: Step[] = [
 ];
 
 const kumanaFullDay: Step[] = [
-  { time: "05:30 AM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
+  { time: "05:00 AM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
   { time: "06:00 AM", title: "Enter Kumana National Park", text: "Begin your safari adventure and explore the park's diverse landscapes and wildlife." },
   { time: "08:00 AM", title: "Breakfast Break", text: "Enjoy a breakfast break with a selection of food and fresh fruits." },
   { time: "10:30 AM", title: "Refreshment Break", text: "Take a short break to enjoy refreshments, beverages or snacks." },
@@ -116,6 +117,7 @@ export const packages: SafariPackage[] = [
     tagline: "Beyond The Crowds",
     desc: "Explore Kumana National Park's rich biodiversity and diverse birdlife with unforgettable Half-Day or Full-Day safari experiences in a peaceful wilderness.",
     img: "/images/safari/kumana.jpg",
+    bookFocus: "50% 90%",
     focus: "50% 100%",
     moreFocus: "50% 90%",
     highlights: ["Fewer Crowds", "Leopard Sightings", "Rich Biodiversity"],
@@ -146,6 +148,7 @@ export const packages: SafariPackage[] = [
     tagline: "Wilderness After Dark",
     desc: "Enjoy sunset views at Elephant Rock, followed by a night safari in the Kumana buffer zone and an optional traditional bonfire dinner under the stars.",
     img: "/images/safari/night.jpg",
+    bookFocus: "50% 20%",
     highlights: [
       "Sunset Views",
       "Nocturnal Wildlife",
@@ -220,7 +223,8 @@ export const packages: SafariPackage[] = [
     title: "Wilpattu Safaris",
     tagline: "Explore Untamed Wilderness",
     desc: "Explore Wilpattu National Park, Sri Lanka’s largest national park, through the Hunuwilagama Entrance, discovering natural lakes, dense forests and diverse wildlife.",
-    img: "/images/safari/wilpattu.jpg",
+    img: "/images/safari/wilpattu.jpg", 
+    bookFocus: "50% 40%",
     highlights: ["Largest Park", "Dry Landscapes", "Wildlife Diversity"],
     duration: "Half/Full day",
     groupSize: "1 – 6 guests",
@@ -280,6 +284,7 @@ export const packages: SafariPackage[] = [
     tagline: "Meet Gentle Giants",
     desc: "Explore Udawalawe National Park, renowned for its large elephant population and unforgettable opportunities to observe elephants in their natural habitat.",
     img: "/images/safari/udawalawe.jpg",
+    bookFocus: "50% 40%",
     highlights: ["Peaceful safari", "Elephant Sightings", "Wildlife Watching"],
     duration: "3 hrs / 6 hrs / Full day",
     groupSize: "1 – 6 guests",
