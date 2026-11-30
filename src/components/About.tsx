@@ -288,7 +288,7 @@ export default function About() {
           <p
             className={`${dancing.className} text-[34px] leading-[1.1] text-[#a15f21]`}
           >
-            Adventure Awaits
+            ABOUT THE CANOFY
           </p>
           <h2
             className={`${libertinus.className} mt-2.5 text-[40px] leading-[1.08] text-[#2b1d10] md:text-[52px]`}
@@ -302,12 +302,10 @@ export default function About() {
             &amp; Scooter
           </h2>
           <p className={`${poppins.className} mt-6 max-w-[620px] text-justify text-base leading-[1.8] text-[#5b4733]`}>
-            Welcome to The Canofy, your gateway to Sri Lanka’s unforgettable
-            experiences. From wildlife safaris in Kumana, Yala, Udawalawe and 
-            Wilpattu National Parks to exploring the coastline and surrounding
-            destinations by scooter, we bring together local expertise,
-            authentic adventures and genuine hospitality to make every journey
-            memorable.
+            Welcome to The Canofy, where nature, adventure and genuine hospitality come together. 
+            We offer memorable safari experiences in Kumana National Park and convenient scooter rentals, 
+            giving you the freedom to explore Sri Lanka's beautiful landscapes. 
+            With experienced local guides and friendly service, we make every journey special.
           </p>
 
           <div className="mt-8 grid max-w-[620px] gap-4 sm:grid-cols-2">
