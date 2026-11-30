@@ -161,7 +161,7 @@ export default function ScrollBanner() {
     >
       <style>{css}</style>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-8 pt-40 sm:px-10 sm:pt-52 lg:flex lg:min-h-[560px] lg:items-center lg:px-16 lg:py-16 xl:px-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-6 pt-20 sm:px-10 sm:pt-28 lg:flex lg:min-h-0 lg:items-center lg:px-16 lg:py-8 xl:px-24">
         {/* frosted white glass card */}
         <div className="sb-panel mx-auto w-full max-w-[560px] rounded-3xl border border-white/70 bg-white/55 px-5 py-5 text-[#2b1d10] shadow-[0_20px_50px_-20px_rgba(0,0,0,.45)] backdrop-blur-xl sm:px-8 sm:py-6 lg:mx-0">
           <span
