@@ -288,7 +288,7 @@ export default function About() {
         {/* Right: content */}
         <div>
           <p
-            className={`${dancing.className} text-[16px] leading-[1.1] text-[#a15f21]`}
+            className={`${dancing.className} text-[20px] leading-[1.1] text-[#a15f21]`}
           >
             ABOUT THE CANOFY
           </p>
