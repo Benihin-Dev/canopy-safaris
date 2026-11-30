@@ -19,7 +19,7 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
 const POSTER = "";
 
 /* The video that plays inside the frame.*/
-const VIDEO_URL = "/images/about/AboutCover.mp4";
+const VIDEO_URL = "https://youtube.com/shorts/Fx7uLoQdUbo";
 
 type Source = { kind: "iframe" | "video"; src: string };
 
@@ -49,7 +49,7 @@ function getSource(raw: string): Source | null {
   if (yt)
     return {
       kind: "iframe",
-      src: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1`,
+      src: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&rel=0&playsinline=1&modestbranding=1`,
     };
 
   if (host.endsWith("vimeo.com")) {
@@ -57,7 +57,7 @@ function getSource(raw: string): Source | null {
     if (id && /^\d+$/.test(id))
       return {
         kind: "iframe",
-        src: `https://player.vimeo.com/video/${id}?autoplay=1`,
+        src: `https://player.vimeo.com/video/${id}?autoplay=1&muted=1&loop=1&background=1`,
       };
   }
 
@@ -149,7 +149,7 @@ function ArrowButton() {
 }
 
 export default function About() {
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   const source = getSource(VIDEO_URL);
 
   return (
@@ -191,7 +191,7 @@ export default function About() {
                     title="Canopy Safaris video"
                     className="absolute inset-0 size-full"
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
+                    loading="lazy"
                   />
                 ) : (
                   <video
