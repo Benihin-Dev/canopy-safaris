@@ -140,7 +140,11 @@ export default function ScrollBanner() {
               href="/camping"
               className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-[#a15f21] bg-white/40 px-3 py-2.5 text-[13px] font-medium text-[#7d4a19] transition hover:bg-[#a15f21] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21]"
             >
-              What is included
+               What is included
             </Link>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
