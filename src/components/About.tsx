@@ -19,7 +19,7 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
 const POSTER = "";
 
 /* The video that plays inside the frame.*/
-const VIDEO_URL = "https://youtube.com/shorts/Fx7uLoQdUbo";
+const VIDEO_URL = "/images/about/AboutCover.mp4";
 
 type Source = { kind: "iframe" | "video"; src: string };
 
@@ -198,8 +198,9 @@ export default function About() {
                   <video
                     src={source.src}
                     className="absolute inset-0 size-full object-cover"
-                    controls
                     autoPlay
+                    muted
+                    loop
                     playsInline
                   />
                 )}
