@@ -289,7 +289,7 @@ export const packages: SafariPackage[] = [
     tagline: "Meet Gentle Giants",
     desc: "Explore Udawalawe National Park, renowned for its large elephant population and unforgettable opportunities to observe elephants in their natural habitat.",
     img: "/images/safari/udawalawe.jpg",
-    bookFocus: "50% 40%",
+    bookFocus: "50% 25%",
     highlights: ["Peaceful safari", "Elephant Sightings", "Wildlife Watching"],
     duration: "3 hrs / 6 hrs / Full day",
     groupSize: "1 – 6 guests",
