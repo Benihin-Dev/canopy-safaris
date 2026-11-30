@@ -781,7 +781,8 @@ function SelectionBanner({
           alt=""
           fill
           sizes="(max-width:1024px) 100vw, 800px"
-          className="-z-20 object-cover"
+          style={{ "--fp": typeOpt.bannerFocus } as React.CSSProperties}
+          className="-z-20 object-cover lg:[object-position:var(--fp)]"
         />
       )}
       <div className="absolute inset-0 -z-10 bg-[#2b1d10]/65" />
