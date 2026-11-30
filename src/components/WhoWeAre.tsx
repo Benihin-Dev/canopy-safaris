@@ -152,8 +152,8 @@ export default function WhoWeAre() {
           </h2>
 
           <p className={`${poppins.className} mt-6 max-w-[620px] text-justify text-base leading-[1.8] text-[#5b4733]`}>
-            At The Canofy, we bring together a passion for wildlife, authentic nature experiences 
-            and genuine hospitality to create unforgettable safari journeys across Sri Lanka.
+            At The Canofy, we bring together local knowledge, wildlife expertise and genuine hospitality to create memorable safari experiences. 
+             From convenient hotel pick-ups to guided wildlife adventures, we make exploring Kumana comfortable and enjoyable.
           </p>
 
           {/* numbers row */}
