@@ -77,7 +77,7 @@ export default function ScrollBanner() {
         {/* frosted white glass card */}
         <div className="sb-panel mx-auto w-full max-w-[560px] rounded-3xl border border-white/70 bg-white/55 p-5 text-[#2b1d10] shadow-[0_20px_50px_-20px_rgba(0,0,0,.45)] backdrop-blur-xl sm:p-8 lg:mx-0">
           <span
-        <div classNam            className="sb-fade inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#5b4733] sm:text-[13px]"e="sb-panel mx-auto w-full max-w-[560px] rounded-3xl border border-white/70 bg-white/55 p-5 text-[#2b1d10] shadow-[0_20px_50px_-20px_rgba(0,0,0,.45)] backdrop-blur-xl sm:p-8 lg:mx-0">
+            className="sb-fade inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#5b4733] sm:text-[13px]"
             style={{ "--dl": "0s" }}
           >
             <FaMapMarkerAlt aria-hidden="true" className="size-3" />
