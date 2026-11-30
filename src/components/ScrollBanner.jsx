@@ -2,8 +2,6 @@
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { Bebas_Neue } from "next/font/google";
-import { useScrollProgress } from "./useScrollProgress";
-import { useFitHeading } from "./useFitHeading";
 import {
   FaWhatsapp,
   FaArrowRight,
@@ -22,10 +20,13 @@ const items = [
   { Icon: FaBinoculars, title: "Sunrise walk", sub: "Birdwatching with a guide" },
 ];
 
+/* heading words: each one slides up in turn. "br" = new line */
+const words = ["Sleep", "under", "br", "the", "wild", "sky"];
+
 const css = `
 /* start state (hidden) */
 .sb-w{display:inline-block;overflow:hidden;vertical-align:bottom;margin-right:.25em;padding-bottom:.08em;margin-bottom:-.08em}
-.sb-w>span{display:inline-block;opacity:0;transform:translateY(105%)}
+.sb-w>span{display:inline-block;opacity:0;transform:translateY(105%) skewY(10deg);transform-origin:left bottom}
 .sb-bar{transform:scaleX(0);transform-origin:left}
 .sb-fade{opacity:0;transform:translateY(14px)}
 .sb-panel{opacity:0;transform:translateX(34px)}
@@ -36,7 +37,7 @@ const css = `
 .sb-in .sb-fade{animation:sb-up .7s ease both;animation-delay:var(--dl)}
 .sb-in .sb-panel{animation:sb-in-right .9s cubic-bezier(.2,.7,.2,1) .35s both}
 
-@keyframes sb-rise{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:translateY(0)}}
+@keyframes sb-rise{from{opacity:0;transform:translateY(105%) skewY(10deg)}to{opacity:1;transform:translateY(0) skewY(0)}}
 @keyframes sb-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sb-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sb-in-right{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:translateX(0)}}
@@ -49,11 +50,8 @@ const css = `
 
 export default function ScrollBanner() {
   const ref = useRef(null);
-  const headRef = useRef(null);
-  const h2Ref = useRef(null);
   const [shown, setShown] = useState(false);
-  useScrollProgress(headRef);
-  useFitHeading(headRef, h2Ref);
+  let wi = 0; /* word counter for the delay */
 
   /* play the animation once, when the section is seen */
   useEffect(() => {
@@ -84,27 +82,36 @@ export default function ScrollBanner() {
       <div className="relative z-10 mx-auto grid w-full max-w-[1600px] grid-cols-1 items-center gap-10 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:px-16 lg:py-16 xl:px-24">
         {/* ---------- left: text + buttons ---------- */}
         <div className="text-center lg:col-span-7 lg:text-left">
-          <div ref={headRef} className="sh sh-tight min-w-0">
-            <div className="sh-clip">
-              <h2
-                ref={h2Ref}
-                aria-label="Camping. Sleep under the wild sky"
-                className={`${bebas.className} text-5xl uppercase leading-[0.95] tracking-wide text-white sm:text-6xl xl:text-7xl`}
+          <h2
+            aria-label="Camping. Sleep under the wild sky"
+            className={`${bebas.className} text-5xl uppercase leading-[0.98] tracking-wide text-white [text-shadow:0_2px_16px_rgba(0,0,0,.6)] sm:text-6xl xl:text-7xl`}
+          >
+            <span aria-hidden="true">
+              <span
+                className="sb-fade mx-auto mb-3 block w-fit rounded-full border border-[#f59e0b] px-6 py-2.5 text-lg italic leading-none tracking-[0.05em] text-[#f59e0b] [text-shadow:none] sm:mx-0 sm:mb-0 sm:mr-4 sm:inline-block sm:align-middle"
+                style={{ "--dl": "0s" }}
               >
-                <span aria-hidden="true" className="sh-line sh-l1">
-                  <span className="sh-badge">Camping</span>
-                  <span className="sh-fill">Sleep under</span>
-                </span>
-                <span aria-hidden="true" className="sh-line sh-l2">
-                  <span className="sh-fill">the</span>{" "}
-                  <span className="sh-fill sh-hl">wild</span>{" "}
-                  <span className="sh-fill">sky</span>
-                </span>
-              </h2>
-            </div>
-          </div>
+                Camping
+              </span>
+              {words.map((w, k) =>
+                w === "br" ? (
+                  <br key={k} />
+                ) : (
+                  <span key={k} className="sb-w">
+                    <span style={{ "--i": wi++ }}>
+                      {w === "wild" ? (
+                        <span className="text-[#f59e0b]">{w}</span>
+                      ) : (
+                        w
+                      )}
+                    </span>
+                  </span>
+                ),
+              )}
+            </span>
+          </h2>
 
-          <span className="sb-bar mx-auto mt-1 block h-[3px] w-16 rounded-sm bg-[#D9822B] lg:mx-0" />
+          <span className="sb-bar mx-auto mt-3 block h-[3px] w-16 rounded-sm bg-[#D9822B] lg:mx-0" />
 
           <p
             className="sb-fade mx-auto mt-3 max-w-[340px] text-[14px] leading-relaxed text-white [text-shadow:0_2px_12px_rgba(0,0,0,.6)] lg:mx-0 xl:max-w-[440px]"
