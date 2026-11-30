@@ -30,6 +30,7 @@ export type TypeOption = {
   tagline?: string; // small line on the choose card
   park?: string; // shown in the banner (leave out to hide)
   kind?: string; // shown in the banner as "Type"
+  bannerFocus?: string; // photo position on the "Your details" banner (desktop only)
   focus?: string; // photo position on the choose card (desktop only)
 };
 
@@ -75,6 +76,7 @@ export const services: Record<ServiceKey, Service> = {
       label: p.title,
       img: p.img,
       focus: p.bookFocus,
+      bannerFocus: p.detailsFocus,
       tagline: p.tagline,
       park: PARKS[p.slug],
       kind: KINDS[p.slug] ?? "Jeep safari",
