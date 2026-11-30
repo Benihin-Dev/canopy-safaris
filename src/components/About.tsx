@@ -49,7 +49,7 @@ function getSource(raw: string): Source | null {
   if (yt)
     return {
       kind: "iframe",
-      src: `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&rel=0&playsinline=1&modestbranding=1`,
+      src: `https://www.youtube.com/embed/${yt}?autoplay=1&mute=1&loop=1&playlist=${yt}&controls=0&rel=0&playsinline=1&modestbranding=1`,
     };
 
   if (host.endsWith("vimeo.com")) {
@@ -192,6 +192,7 @@ export default function About() {
                     className="absolute inset-0 size-full"
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
                   />
                 ) : (
                   <video
