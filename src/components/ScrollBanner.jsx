@@ -75,9 +75,9 @@ export default function ScrollBanner() {
 
       <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 pb-8 pt-40 sm:px-10 sm:pt-52 lg:flex lg:min-h-[560px] lg:items-center lg:px-16 lg:py-16 xl:px-24">
         {/* frosted white glass card */}
-        <div className="sb-panel mx-auto w-full max-w-[420px] rounded-3xl border border-white/70 bg-white/55 p-5 text-[#2b1d10] shadow-[0_20px_50px_-20px_rgba(0,0,0,.45)] backdrop-blur-xl sm:p-6 lg:mx-0">
+        <div className="sb-panel mx-auto w-full max-w-[560px] rounded-3xl border border-white/70 bg-white/55 p-5 text-[#2b1d10] shadow-[0_20px_50px_-20px_rgba(0,0,0,.45)] backdrop-blur-xl sm:p-8 lg:mx-0">
           <span
-            className="sb-fade inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-[#5b4733]"
+        <div classNam            className="sb-fade inline-flex items-center gap-1.5 text-[12px] uppercase tracking-[0.08em] text-[#5b4733] sm:text-[13px]"e="sb-panel mx-auto w-full max-w-[560px] rounded-3xl border border-white/70 bg-white/55 p-5 text-[#2b1d10] shadow-[0_20px_50px_-20px_rgba(0,0,0,.45)] backdrop-blur-xl sm:p-8 lg:mx-0">
             style={{ "--dl": "0s" }}
           >
             <FaMapMarkerAlt aria-hidden="true" className="size-3" />
@@ -86,7 +86,7 @@ export default function ScrollBanner() {
 
           <h2
             ref={headRef}
-            className={`sh ${bebas.className} mt-2 text-5xl uppercase leading-[0.98] tracking-wide text-[#2b1d10] sm:text-6xl`}
+            className={`sh ${bebas.className} mt-2 text-[3.4rem] uppercase leading-[0.98] tracking-wide text-[#2b1d10] sm:text-7xl lg:text-8xl`}
           >
             {words.map((w, k) =>
               w === "br" ? (
@@ -101,10 +101,10 @@ export default function ScrollBanner() {
             )}
           </h2>
 
-          <span className="sb-bar mt-3 block h-[3px] w-16 rounded-sm bg-[#a15f21]" />
+          <span className="sb-bar mt-4 block h-[3px] w-20 rounded-sm bg-[#a15f21]" />
 
           <p
-            className="sb-fade mt-3 text-[14px] leading-relaxed text-[#3d2c1b]"
+            className="sb-fade mt-4 text-[16px] leading-relaxed text-[#3d2c1b] sm:text-[18px]"
             style={{ "--dl": ".7s" }}
           >
             Tent with beds and bedding, campfire dinner and a sunrise walk with a
@@ -112,33 +112,33 @@ export default function ScrollBanner() {
           </p>
 
           <div
-            className="sb-fade mt-4 flex items-baseline gap-1.5"
+            className="sb-fade mt-5 flex items-baseline gap-2"
             style={{ "--dl": ".8s" }}
           >
-            <span className="text-[11px] uppercase tracking-[0.08em] text-[#5b4733]">
+            <span className="text-[12px] uppercase tracking-[0.08em] text-[#5b4733] sm:text-[13px]">
               From
             </span>
-            <span className={`${bebas.className} text-4xl leading-none`}>
+            <span className={`${bebas.className} text-5xl leading-none sm:text-6xl`}>
               {camping.price}
             </span>
-            <span className="text-[12px] text-[#5b4733]">per person, per night</span>
+            <span className="text-[14px] text-[#5b4733] sm:text-[15px]">per person, per night</span>
           </div>
 
           <div
-            className="sb-fade mt-4 flex gap-2"
+            className="sb-fade mt-5 flex gap-3"
             style={{ "--dl": ".95s" }}
           >
             <Link
               href={`/book?service=camping&type=${camping.slug}`}
-              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25D366] px-3 py-2.5 text-[13px] font-medium text-[#0b2e18] transition hover:bg-[#1ebe5b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21]"
+              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25D366] px-3 py-3 text-[14px] font-medium text-[#0b2e18] transition hover:bg-[#1ebe5b] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] sm:px-4 sm:text-[16px]"
             >
-              <FaWhatsapp aria-hidden="true" className="size-[18px]" />
+              <FaWhatsapp aria-hidden="true" className="size-5" />
               Book camping
             </Link>
 
             <Link
               href="/camping"
-              className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-[#a15f21] bg-white/40 px-3 py-2.5 text-[13px] font-medium text-[#7d4a19] transition hover:bg-[#a15f21] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21]"
+              className="inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-full border border-[#a15f21] bg-white/40 px-3 py-3 text-[14px] font-medium text-[#7d4a19] transition hover:bg-[#a15f21] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] sm:px-4 sm:text-[16px]"
             >
               What is included
             </Link>
