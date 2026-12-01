@@ -73,6 +73,22 @@ export const MAX_PERIOD = 30;
 
 export const services: Record<ServiceKey, Service> = {
   /* ------------------------------ SAFARI ------------------------------ */
+  safari: {
+    key: "safari",
+    label: "Safari",
+    tagline: "Jeep safaris and night drives",
+    typeTitle: "Choose a safari",
+    dateLabel: "Safari date",
+    hasGuests: true,
+    periodLabel: null,
+    types: packages.map((p) => ({
+      slug: p.slug,
+      label: p.title,
+      img: p.img,
+      tagline: p.sub,
+      park: PARKS[p.slug],
+      kind: KINDS[p.slug],
+    })),
     lines: [
       /* ---- always included ---- */
       {
@@ -156,7 +172,8 @@ export const services: Record<ServiceKey, Service> = {
         kind: "night", // Adventure and Night safari only
       },
     ],
-   
+  },
+
   /* ------------------------------ RENTAL ------------------------------ */
   rental: {
     key: "rental",
