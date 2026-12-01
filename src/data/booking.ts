@@ -14,6 +14,8 @@ export type ServiceKey = "safari" | "rental" | "camping";
    day         = price x number of days (rental) */
 export type Mode = "person" | "personNight" | "group" | "day";
 
+export type Duration = "half" | "full";
+
 export type Line = {
   key: string;
   label: string;
@@ -21,7 +23,15 @@ export type Line = {
   price: number;
   mode: Mode;
   required?: boolean; // always included, guest cannot untick it
+  kind?: "day" | "night"; // safari only: day = Kumana/Wilpattu/Yala/Udawalawe, night = Adventure/Night
+  only?: Duration; // show only for half or full day (day safaris)
+  halfPrice?: number; // price used when Half day is chosen (day safaris)
 };
+
+/* Adventure and Night safari have no Half/Full day choice */
+export const NIGHT_SLUGS = ["night-safari", "adventure-safari"];
+export const hasDuration = (service: string, type: string | null | undefined) =>
+  service === "safari" && !!type && !NIGHT_SLUGS.includes(type);
 
 export type TypeOption = {
   slug: string;
@@ -63,76 +73,23 @@ export const MAX_PERIOD = 30;
 
 export const services: Record<ServiceKey, Service> = {
   /* ------------------------------ SAFARI ------------------------------ */
-  safari: {
-    key: "safari",
-    label: "Safari",
-    tagline: "Jeep tours in the national parks",
-    typeTitle: "Choose a safari",
-    dateLabel: "Safari date",
-    hasGuests: true,
-    periodLabel: null,
-    types: packages.map((p) => ({
-      slug: p.slug,
-      label: p.title,
-      img: p.img,
-      focus: p.bookFocus,
-      bannerFocus: p.detailsFocus,
-      tagline: p.tagline,
-      park: PARKS[p.slug],
-      kind: KINDS[p.slug] ?? "Jeep safari",
-    })),
     lines: [
+      /* ---- always included ---- */
       {
         key: "park",
-        label: "Park ticket",
-        hint: "Set by the park. Per guest.",
+        label: "Shared safari",
+        hint: "Per guest.",
         price: 15, // SAMPLE (park prices differ: see typeOverrides below)
         mode: "person",
         required: true,
       },
       {
-        key: "jeep",
-        label: "Private jeep",
-        hint: "One jeep for your group.",
-        price: 60, // SAMPLE
-        mode: "group",
-        required: true,
-      },
-      {
-        key: "guide",
-        label: "Naturalist guide",
-        hint: "Included with the jeep.",
-        price: 0,
-        mode: "group",
-        required: true,
-      },
-      {
-        key: "meal",
-        label: "Meal or packed lunch",
-        hint: "Per guest. Choose how many.",
-        price: 8, // SAMPLE
-        mode: "person",
-      },
-      {
-        key: "snack",
-        label: "Snack",
-        hint: "Per guest. Choose how many.",
-        price: 3, // SAMPLE
-        mode: "person",
-      },
-      {
-        key: "beverage",
-        label: "Beverage",
-        hint: "Per guest. Choose how many.",
-        price: 2, // SAMPLE
-        mode: "person",
-      },
-      {
         key: "water",
         label: "Bottled water",
-        hint: "Per guest. Choose how many.",
+        hint: "Per guest.",
         price: 1, // SAMPLE
         mode: "person",
+        required: true,
       },
       {
         key: "pickup",
@@ -140,10 +97,66 @@ export const services: Record<ServiceKey, Service> = {
         hint: "One price for the group.",
         price: 10, // SAMPLE
         mode: "group",
+        required: true,
+      },
+      /* ---- optional ---- */
+      {
+        key: "jeep",
+        label: "Private safari",
+        hint: "One jeep for your group.",
+        price: 60, // SAMPLE
+        mode: "group",
+      },
+      {
+        key: "guide",
+        label: "Naturalist",
+        hint: "A guide who explains the wildlife.",
+        price: 15, // SAMPLE
+        mode: "group",
+      },
+      {
+        key: "breakfast",
+        label: "Breakfast",
+        hint: "Per guest. Choose how many.",
+        price: 5, // SAMPLE
+        mode: "person",
+        kind: "day",
+      },
+      {
+        key: "snack",
+        label: "Snack",
+        hint: "Per guest. Choose how many.",
+        price: 3, // full day, Adventure and Night safari
+        halfPrice: 2, // half day
+        mode: "person",
+      },
+      {
+        key: "beverage",
+        label: "Beverage",
+        hint: "Per guest. Choose how many.",
+        price: 2, // full day, Adventure and Night safari
+        halfPrice: 1, // half day
+        mode: "person",
+      },
+      {
+        key: "lunch",
+        label: "Lunch",
+        hint: "Per guest. Choose how many.",
+        price: 8, // SAMPLE
+        mode: "person",
+        kind: "day",
+        only: "full", // not shown for Half day
+      },
+      {
+        key: "dinner",
+        label: "Dinner",
+        hint: "Per guest. Choose how many.",
+        price: 10, // SAMPLE
+        mode: "person",
+        kind: "night", // Adventure and Night safari only
       },
     ],
-  },
-
+   
   /* ------------------------------ RENTAL ------------------------------ */
   rental: {
     key: "rental",
@@ -266,10 +279,27 @@ export const typeOverrides: Record<string, Record<string, number>> = {
 };
 
 /* the lines for one service + type, with the right prices */
-export function getLines(service: ServiceKey, typeSlug: string): Line[] {
+export function getLines(
+  service: ServiceKey,
+  typeSlug: string,
+  duration: Duration = "half",
+): Line[] {
   const over = typeOverrides[typeSlug] ?? {};
-  return services[service].lines.map((line) => {
+  const night = NIGHT_SLUGS.includes(typeSlug);
+  const timed = hasDuration(service, typeSlug);
+  return services[service].lines
+    .filter((l) => {
+      if (service !== "safari") return true;
+      if (l.kind === "day" && night) return false;
+      if (l.kind === "night" && !night) return false;
+      if (l.only && timed && l.only !== duration) return false;
+      return true;
+    })
+    .map((line) => {
     let price = over[line.key] ?? line.price;
+    if (timed && duration === "half" && line.halfPrice !== undefined && over[line.key] === undefined) {
+      price = line.halfPrice;
+    }
     let mode = line.mode;
     if (service === "rental" && line.key === "vehicle") {
       const r = rentals.find((x) => x.slug === typeSlug);
