@@ -213,6 +213,7 @@ function Flow({
     [service, type, guests, period, extras, duration, entrance, tix],
   );
   const lkr = quote ? Math.round((quote.total * rate) / 100) * 100 : 0;
+  const timed = !!service && hasDuration(service, type);
   const dur = normalizeDuration(type, duration);
   const durationLabel = DURATION_LABEL[dur];
    
