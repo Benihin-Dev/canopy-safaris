@@ -4,7 +4,7 @@
      /book?service=safari&type=adventure-safari    -> section + type locked, starts at step 2
    service = safari | rental | camping, type = the slug from packages.ts / rentals.ts */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -275,16 +275,31 @@ function Flow({
   /* park entrance tickets: full (12+), half (5 to 11), under 5 is free */
   const park = service === "safari" ? parkOf(type) : undefined;
   const t3 = clampTickets(guests, tix);
+  /* The three counts always add up to the guests.
+     "-" moves one guest on:  adult -> half -> under 5 -> adult
+     "+" takes one guest from another group (the first one that has a guest) */
   const changeTix = (k: "full" | "half" | "free", d: number) => {
-    let { full, half } = t3;
-    if (k === "full") full = Math.max(0, Math.min(guests - half, full + d));
-    else if (k === "half") half = Math.max(0, Math.min(guests - full, half + d));
-    else if (d > 0) {
-      /* one more child under 5 = one fewer ticket */
-      if (half > 0) half -= 1;
-      else if (full > 0) full -= 1;
-    } else if (t3.free > 0) full += 1;
-    setTix({ full, half });
+    const c = { full: t3.full, half: t3.half, free: t3.free };
+    const move = (from: "full" | "half" | "free", to: "full" | "half" | "free") => {
+      if (c[from] > 0) {
+        c[from] -= 1;
+        c[to] += 1;
+      }
+    };
+    if (d < 0) {
+      if (k === "full") move("full", "half");
+      else if (k === "half") move("half", "free");
+      else move("free", "full");
+    } else {
+      const order: Record<typeof k, ("full" | "half" | "free")[]> = {
+        full: ["half", "free"],
+        half: ["full", "free"],
+        free: ["half", "full"],
+      };
+      const src = order[k].find((x) => c[x] > 0);
+      if (src) move(src, k);
+    }
+    setTix({ full: c.full, half: c.half });
   };
 
   const toggleExtra = (key: string, qtyLine: boolean) =>
@@ -766,51 +781,6 @@ function Flow({
               </label>
             </div>
 
-            {/* park entrance ticket: ticked by default, guests can untick it */}
-            {park && (
-              <div className="mt-10">
-                <label className="flex cursor-pointer items-center gap-3 font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
-                  <input
-                    type="checkbox"
-                    checked={entrance}
-                    onChange={(e) => setEntrance(e.target.checked)}
-                    className="size-4 cursor-pointer accent-[#a15f21]"
-                  />
-                  Entrance ticket ({park.park})
-                </label>
-                <p className="font-inter text-sm text-[#7a6550]">
-                  Full ticket for age 12 and over, half ticket for age 5 to 11,
-                  and no ticket for children under 5. Untick if you already
-                  have your own tickets.
-                </p>
-                {entrance && (
-                  <div className="mt-3 grid gap-5 sm:grid-cols-3">
-                    <Counter
-                      label={`Full ticket (${money(park.full)})`}
-                      value={t3.full}
-                      min={0}
-                      max={guests - t3.half}
-                      onChange={(d) => changeTix("full", d)}
-                    />
-                    <Counter
-                      label={`Half ticket, age 5 to 11 (${money(park.half)})`}
-                      value={t3.half}
-                      min={0}
-                      max={guests - t3.full}
-                      onChange={(d) => changeTix("half", d)}
-                    />
-                    <Counter
-                      label="Under 5 (free)"
-                      value={t3.free}
-                      min={0}
-                      max={guests}
-                      onChange={(d) => changeTix("free", d)}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-
             {/* included and optional */}
             <h3 className="mt-10 font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
               Included and optional
@@ -838,7 +808,8 @@ function Flow({
                 const on = !!q?.included;
                 const qtyLine = hasQty(l);
                 return (
-                  <li key={l.key} className="flex items-start gap-3 py-3">
+                  <Fragment key={l.key}>
+                  <li className="flex items-start gap-3 py-3">
                     <input
                       id={`x-${l.key}`}
                       type="checkbox"
@@ -892,6 +863,70 @@ function Flow({
                       {l.price === 0 ? "Free" : money(l.price)}
                     </span>
                   </li>
+
+                  {/* park entrance ticket: sits after Hotel pickup, ticked by default */}
+                  {park && l.key === "pickup" && (
+                    <li className="py-3">
+                      <div className="flex items-start gap-3">
+                        <input
+                          id="x-entrance"
+                          type="checkbox"
+                          checked={entrance}
+                          onChange={(e) => setEntrance(e.target.checked)}
+                          className="mt-1 size-4 cursor-pointer accent-[#a15f21]"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <label
+                            htmlFor="x-entrance"
+                            className="cursor-pointer font-inter text-sm font-semibold text-[#2b1d10]"
+                          >
+                            Entrance ticket ({park.park})
+                            <span className="ml-2 rounded-md bg-[#f0eee5] px-2 py-0.5 font-inter text-[11px] font-medium text-[#7a6550]">
+                              Ticked by default
+                            </span>
+                          </label>
+                          <p className="font-inter text-xs text-[#7a6550]">
+                            Untick if you already have your own tickets.
+                          </p>
+                        </div>
+                        <span className="font-inter text-sm font-semibold text-[#2b1d10]">
+                          {entrance
+                            ? money(t3.full * park.full + t3.half * park.half)
+                            : "Not included"}
+                        </span>
+                      </div>
+
+                      {entrance && (
+                        <ul className="mt-2 ml-7 divide-y divide-[#d9c7a8]/50">
+                          <TicketRow
+                            title="Full ticket"
+                            sub={`Age 12 and over, ${money(park.full)}`}
+                            value={t3.full}
+                            canMinus={t3.full > 0}
+                            canPlus={t3.half + t3.free > 0}
+                            onChange={(d) => changeTix("full", d)}
+                          />
+                          <TicketRow
+                            title="Half ticket"
+                            sub={`Age 5 to 11, ${money(park.half)}`}
+                            value={t3.half}
+                            canMinus={t3.half > 0}
+                            canPlus={t3.full + t3.free > 0}
+                            onChange={(d) => changeTix("half", d)}
+                          />
+                          <TicketRow
+                            title="Under 5"
+                            sub="No ticket needed, free"
+                            value={t3.free}
+                            canMinus={t3.free > 0}
+                            canPlus={t3.full + t3.half > 0}
+                            onChange={(d) => changeTix("free", d)}
+                          />
+                        </ul>
+                      )}
+                    </li>
+                  )}
+                  </Fragment>
                 );
               })}
             </ul>
@@ -1155,6 +1190,56 @@ function Counter({
         </button>
       </div>
     </div>
+  );
+}
+
+function TicketRow({
+  title,
+  sub,
+  value,
+  canMinus,
+  canPlus,
+  onChange,
+}: {
+  title: string;
+  sub: string;
+  value: number;
+  canMinus: boolean;
+  canPlus: boolean;
+  onChange: (delta: number) => void;
+}) {
+  const btn =
+    "grid size-7 cursor-pointer place-items-center rounded-full border border-[#c9a36a] bg-white text-[#a15f21] transition hover:bg-[#f0eee5] disabled:cursor-not-allowed disabled:opacity-40";
+  return (
+    <li className="flex items-center justify-between gap-3 py-2">
+      <div className="min-w-0">
+        <p className="font-inter text-sm font-semibold text-[#2b1d10]">{title}</p>
+        <p className="font-inter text-xs text-[#7a6550]">{sub}</p>
+      </div>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => onChange(-1)}
+          disabled={!canMinus}
+          aria-label={`Fewer ${title.toLowerCase()}s`}
+          className={btn}
+        >
+          <FaMinus className="size-2.5" aria-hidden="true" />
+        </button>
+        <b aria-live="polite" className="min-w-5 text-center font-inter text-sm text-[#2b1d10]">
+          {value}
+        </b>
+        <button
+          type="button"
+          onClick={() => onChange(1)}
+          disabled={!canPlus}
+          aria-label={`More ${title.toLowerCase()}s`}
+          className={btn}
+        >
+          <FaPlus className="size-2.5" aria-hidden="true" />
+        </button>
+      </div>
+    </li>
   );
 }
 
