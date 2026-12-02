@@ -25,7 +25,7 @@ export const SAFARI_FROM_USD: Record<string, number | null> = {
   "kumana-safari": 120,
   "night-safari": 95,
   "adventure-safari": 150,
-  "wilpattu-safari": null,
+  "wilpattu-safari": null,   // if it is based on request use null
   "yala-safari": null,
   "udawalawe-safari": null,
 };
@@ -51,66 +51,198 @@ export const PARK_FEES: Record<string, { park: string; full: number; half: numbe
 /* ---------------------------------------------------------------------
    PARK TRIP CHARGES (booking form, safaris that have an entrance ticket)
    One jeep carries JEEP_SEATS guests: 7 guests = 2 jeeps, 20 guests = 4.
-   For EACH jeep the guest pays:  tickets + service charge.
-   The service charge line shows SERVICE_PER_JEEP + DRIVER_AND_JEEP_PER_JEEP
-   as ONE amount (the guest does not see the driver and jeep part).
-   VAT is added on the entrance tickets + service charge only.
+   The guest sees ONE "Entrance ticket" price in the price summary. It
+   already includes, for EACH jeep:
+     SERVICE_PER_JEEP   service charge
+     VEHICLE_PER_JEEP   vehicle charge
+   and then VAT_RATE on (tickets + service + vehicle).
+   In the booking card these three are listed under the ticket counters.
    --------------------------------------------------------------------- */
 export const JEEP_SEATS = 6;
 export const MAX_GUESTS = 24; // most guests one booking can have (24 = 4 jeeps)
-export const SERVICE_PER_JEEP = 10;
-export const DRIVER_AND_JEEP_PER_JEEP = 2;
+export const SERVICE_PER_JEEP = 10; // service charge, per jeep
+export const VEHICLE_PER_JEEP = 1.5; // vehicle charge, per jeep
 export const VAT_RATE = 0.18;
 
-/* ---------------------------------------------------------------------
-   SAFARI OPTIONAL AND ALWAYS-INCLUDED LINES (booking form)
-   --------------------------------------------------------------------- */
-export const SAFARI_LINES = {
-  sharedSafariPerGuest: 15, // Night + Adventure safari only (no park ticket there)
-  waterPerGuest: 1, // always included
-  hotelPickupPerGroup: 10, // always included
-  privateJeepPerJeep: 15, // optional, per jeep (6 seats), NO VAT
-  naturalistPerGroup: 15, // optional
-  breakfastPerGuest: 5, // day safaris
-  lunchPerGuest: 8, // full day safaris
-  dinnerPerGuest: 10, // Night + Adventure safari
-  snackPerGuest: { full: 3, half: 2 }, // half = Half day
-  beveragePerGuest: { full: 2, half: 1 },
+/* =====================================================================
+   SAFARI PRICES - ONE BLOCK PER SAFARI (booking form, USD)
+   Change a number inside the safari you want. Nothing else is shared.
+   The key (e.g. "kumana-safari") is the safari slug from packages.ts.
+
+   sharedJeep   ALWAYS included. Charged per SHARED_JEEP_UNIT (below).
+                If the guest also ticks "Private safari" they pay
+                sharedJeep PLUS privateJeep.
+   water        always included
+   hotelPickup  always included, one price for the group
+   privateJeep  optional, per jeep (6 seats), NO VAT, added ON TOP of sharedJeep
+   naturalist   optional, one price for the group. half = Half day
+   breakfast    optional, per guest (day safaris)
+   lunch        optional, per guest (Full day safaris only)
+   dinner       optional, per guest (Night + Adventure safari only)
+   snack        optional, per guest. half = Half day
+   beverage     optional, per guest. half = Half day
+   A number that does not apply to a safari (e.g. dinner for Kumana) is
+   simply never shown, so you can leave it as it is.
+   ALL NUMBERS BELOW ARE PLACEHOLDERS (sharedJeep 15): CHANGE THEM.
+   ===================================================================== */
+export const SHARED_JEEP_UNIT: "guest" | "jeep" = "guest"; // "guest" = x guests, "jeep" = x jeeps
+
+export type SafariPrices = {
+  sharedJeep: number;
+  water: number;
+  hotelPickup: number;
+  privateJeep: number;
+  naturalist: { full: number; half: number };
+  breakfast: number;
+  lunch: number;
+  dinner: number;
+  snack: { full: number; half: number };
+  beverage: { full: number; half: number };
 };
 
-/* ---------------------------------------------------------------------
-   RENTALS  (USD, per day or per trip)
+export const SAFARI_PRICES: Record<string, SafariPrices> = {
+  /* ---------- KUMANA ---------- */
+  "kumana-safari": {
+    sharedJeep: 15,
+    water: 0,
+    hotelPickup: 0,
+    privateJeep: 15,
+    naturalist: { full: 20, half: 15 },
+    breakfast: 5,
+    lunch: 8,
+    dinner: 10,
+    snack: { full: 3, half: 2 },
+    beverage: { full: 2, half: 1 },
+  },
+  /* ---------- YALA ---------- */
+  "yala-safari": {
+    sharedJeep: 15,
+    water: 0,
+    hotelPickup: 0,
+    privateJeep: 15,
+    naturalist: { full: 20, half: 15 },
+    breakfast: 5,
+    lunch: 8,
+    dinner: 10,
+    snack: { full: 3, half: 2 },
+    beverage: { full: 2, half: 1 },
+  },
+  /* ---------- WILPATTU ---------- */
+  "wilpattu-safari": {
+    sharedJeep: 15,
+    water: 0,
+    hotelPickup: 0,
+    privateJeep: 15,
+    naturalist: { full: 20, half: 15 },
+    breakfast: 5,
+    lunch: 8,
+    dinner: 10,
+    snack: { full: 3, half: 2 },
+    beverage: { full: 2, half: 1 },
+  },
+  /* ---------- UDAWALAWE ---------- */
+  "udawalawe-safari": {
+    sharedJeep: 15,
+    water: 0,
+    hotelPickup: 0,
+    privateJeep: 15,
+    naturalist: { full: 20, half: 15 },
+    breakfast: 5,
+    lunch: 8,
+    dinner: 10,
+    snack: { full: 3, half: 2 },
+    beverage: { full: 2, half: 1 },
+  },
+  /* ---------- NIGHT SAFARI (no half / full day: the "full" numbers are used) ---------- */
+  "night-safari": {
+    sharedJeep: 15,
+    water: 0,
+    hotelPickup: 0,
+    privateJeep: 15,
+    naturalist: { full: 20, half: 15 },
+    breakfast: 5,
+    lunch: 8,
+    dinner: 10,
+    snack: { full: 3, half: 2 },
+    beverage: { full: 2, half: 1 },
+  },
+  /* ---------- ADVENTURE SAFARI (no half / full day: the "full" numbers are used) ---------- */
+  "adventure-safari": {
+    sharedJeep: 15,
+    water: 0,
+    hotelPickup: 0,
+    privateJeep: 15,
+    naturalist: { full: 20, half: 15 },
+    breakfast: 5,
+    lunch: 8,
+    dinner: 10,
+    snack: { full: 3, half: 2 },
+    beverage: { full: 2, half: 1 },
+  },
+};
+
+/* =====================================================================
+   RENTAL PRICES - ONE BLOCK PER RENTAL (USD)
    Used by: home Rental section, /rentals list, /rentals/[slug] pages,
-   booking form (Rental). null = "price on request" (no online booking).
+   booking form (Rental).
+   usd            the rental price. null = "price on request" (no online booking)
+   unit           "day" = per day, "trip" = one flat price per trip
+   damageCover    optional extra, per day
+   helmet         optional extra, per day
+   hotelDelivery  optional extra, one time
    CHECK: tuktuk-one and tuktuk-three were $18 and $8 on the pages but
    Rs 5000 and Rs 2000 (about $16.67 and $6.67) in the booking form.
    I kept $18 and $8. Change them here if wrong.
-   --------------------------------------------------------------------- */
-export const RENTAL_PRICES: Record<
-  string,
-  { usd: number | null; unit: "day" | "trip" }
-> = {
-  "scooter-one": { usd: 12, unit: "day" },
-  "scooter-two": { usd: 10, unit: "day" },
-  "tuktuk-one": { usd: 18, unit: "day" },
-  "tuktuk-two": { usd: 12, unit: "trip" }, // Elephant Rock sunset
-  "tuktuk-three": { usd: 8, unit: "trip" }, // Arugam Bay - Whisky Point
-  "tuktuk-four": { usd: null, unit: "trip" }, // custom tour, on request
-};
-export const RENTAL_EXTRAS = {
-  extraDamageCoverPerDay: 3,
-  extraHelmetPerDay: 1,
-  hotelDeliveryOnce: 8,
+   ===================================================================== */
+export type RentalPrice = {
+  usd: number | null;
+  unit: "day" | "trip";
+  damageCover: number;
+  helmet: number;
+  hotelDelivery: number;
 };
 
-/* ---------------------------------------------------------------------
-   CAMPING (USD)
+export const RENTAL_PRICES: Record<string, RentalPrice> = {
+  /* ---------- SCOOTER - Short stay ---------- */
+  "scooter-one": { usd: 12, unit: "day", damageCover: 3, helmet: 1, hotelDelivery: 1 },
+  /* ---------- SCOOTER - Long stay ---------- */
+  "scooter-two": { usd: 10, unit: "day", damageCover: 3, helmet: 1, hotelDelivery: 1 },
+  /* ---------- TUK-TUK - Daily rental ---------- */
+  "tuktuk-one": { usd: 18, unit: "day", damageCover: 3, helmet: 1, hotelDelivery: 1 },
+  /* ---------- TUK-TUK - Elephant Rock sunset ---------- */
+  "tuktuk-two": { usd: 12, unit: "trip", damageCover: 3, helmet: 1, hotelDelivery: 1 },
+  /* ---------- TUK-TUK - Arugam Bay to Whisky Point ---------- */
+  "tuktuk-three": { usd: 8, unit: "trip", damageCover: 3, helmet: 1, hotelDelivery: 1 },
+  /* ---------- TUK-TUK - Custom tour (on request, not bookable online) ---------- */
+  "tuktuk-four": { usd: null, unit: "trip", damageCover: 3, helmet: 1, hotelDelivery: 1 },
+};
+
+/* =====================================================================
+   CAMPING PRICES - ONE BLOCK PER STAY (USD)
    Used by: /camping page, home camping banner, booking form (Camping).
-   --------------------------------------------------------------------- */
-export const CAMPING_PRICES = {
-  tentPerGuestPerNight: 25, // also shown as "$25" on the camping page and banner
-  dinnerPerGuestPerNight: 10,
-  breakfastPerGuestPerNight: 5,
-  birdwatchingWalkPerGuest: 8,
-  transportToCampOnce: 12,
+   tent           per guest, per night (also shown as "$25" on the camping
+                  page and banner)
+   dinner         per guest, per night (optional)
+   breakfast      per guest, per night (optional)
+   birdwatchWalk  per guest (optional)
+   transport      one time (optional)
+   The key is the stay slug from camping.ts.
+   ===================================================================== */
+export type CampingPrice = {
+  tent: number;
+  dinner: number;
+  breakfast: number;
+  birdwatchWalk: number;
+  transport: number;
+};
+
+export const CAMPING_PRICES: Record<string, CampingPrice> = {
+  /* ---------- TENT STAY (Kumana) ---------- */
+  "tent-stay": {
+    tent: 25,
+    dinner: 10,
+    breakfast: 5,
+    birdwatchWalk: 8,
+    transport: 12,
+  },
 };
