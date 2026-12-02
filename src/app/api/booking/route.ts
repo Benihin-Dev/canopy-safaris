@@ -1,6 +1,4 @@
-/* Put this file at: src/app/api/booking/route.ts
-
-   The form posts here. This route:
+/*The form posts here. This route:
    1. checks the details,
    2. works out the price AGAIN from your price file (src/data/booking.ts),
    3. sends everything to your Google Apps Script, which fills the Google
@@ -72,7 +70,8 @@ export async function POST(req: Request) {
     }
   }
 
-  const quote = buildQuote({ service, type, guests, period, extras });
+  const duration = body.duration === "full" ? "full" : "half";
+  const quote = buildQuote({ service, type, guests, period, extras, duration });
   if (!quote) return fail("Choose what you would like to book.");
 
   const rate = Number(body.rate);
