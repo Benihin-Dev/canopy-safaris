@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { FALLBACK_LKR_RATE } from "@/data/prices";
 
 /* WhatsApp number: country code + number, no + or spaces */
 const WHATSAPP = "94754540123";
-const FALLBACK_RATE = 300; // used only if the live rate cannot be loaded
 const MAX_DAYS = 30;
 
 /* scooter: 3 days or less = Short Stay, 4 days or more = Long Stay */
@@ -21,17 +21,16 @@ export default function RentalBookingCard({
   price,
   slug,
   priceUnit = "day",
-  priceLkr,
 }: {
   title: string;
   price: string; // "$12"
   slug: string;
   priceUnit?: "day" | "trip";
-  priceLkr?: number;
 }) {
   const router = useRouter();
   const [days, setDays] = useState(slug === LONG_SLUG ? LONG_FROM : 3);
-  const [rate, setRate] = useState(FALLBACK_RATE);
+  const [rate, setRate] = useState(FALLBACK_LKR_RATE); // used only until the live rate loads or if it fails
+  const [live, setLive] = useState(false);
 
   const isScooter = slug === SHORT_SLUG || slug === LONG_SLUG;
   const unit = Number(price.replace(/[^0-9.]/g, "")) || 0;
@@ -68,7 +67,10 @@ export default function RentalBookingCard({
     fetch("/api/rate")
       .then((r) => r.json())
       .then((d) => {
-        if (!off && d?.rate > 0) setRate(d.rate);
+        if (!off && d?.rate > 0) {
+          setRate(d.rate);
+          setLive(!!d.live);
+        }
       })
       .catch(() => {});
     return () => {
@@ -77,10 +79,7 @@ export default function RentalBookingCard({
   }, []);
 
   const total = perTrip ? unit * trips : unit * days;
-  const lkr =
-    perTrip && priceLkr
-      ? priceLkr * trips // exact rupee price for trips
-      : Math.round((total * rate) / 100) * 100; // nearest 100 rupees
+  const lkr = Math.round((total * rate) / 100) * 100; // nearest 100 rupees
   const dayWord = days === 1 ? "day" : "days";
   const msg = onRequest
     ? `Hi! I would like to plan a ${title}. My preferred destinations and plans are: `
@@ -256,7 +255,7 @@ export default function RentalBookingCard({
           onRequest ? "hidden" : ""
         }`}
       >
-        Rupee price is approximate.{" "}
+        Rupee price is approximate{live ? "" : " (estimated rate)"}.{" "}
         <a
           href="https://www.exchangerate-api.com"
           target="_blank"
