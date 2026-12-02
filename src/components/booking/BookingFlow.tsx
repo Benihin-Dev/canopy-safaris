@@ -1,7 +1,5 @@
 "use client";
-/* Put this file at: src/components/booking/BookingFlow.tsx  (create the "booking" folder)
-
-   Opened as:
+/*Opened as:
      /book                                         -> starts at step 1
      /book?service=safari&type=adventure-safari    -> section + type locked, starts at step 2
    service = safari | rental | camping, type = the slug from packages.ts / rentals.ts */
@@ -26,9 +24,11 @@ import {
   MAX_PERIOD,
   PAYMENT_NOTE,
   getLines,
+  hasDuration,
   hasType,
   isService,
   services,
+  type Duration,
   type Service,
   type ServiceKey,
   type TypeOption,
@@ -108,6 +108,7 @@ function Flow({
   const [guests, setGuests] = useState(2);
   const [period, setPeriod] = useState(1);
   const [extras, setExtras] = useState<Record<string, number>>({});
+  const [duration, setDuration] = useState<Duration>("half");
   const [form, setForm] = useState<Form>({
     name: "",
     email: "",
@@ -160,17 +161,19 @@ function Flow({
   const svc = service ? services[service] : null;
   const typeOpt = svc?.types.find((t) => t.slug === type);
   const lines = useMemo(
-    () => (service && type ? getLines(service, type) : []),
-    [service, type],
+    () => (service && type ? getLines(service, type, duration) : []),
+    [service, type, duration],
   );
   const quote: Quote | null = useMemo(
     () =>
       service && type
-        ? buildQuote({ service, type, guests, period, extras })
+        ? buildQuote({ service, type, guests, period, extras, duration })
         : null,
-    [service, type, guests, period, extras],
+    [service, type, guests, period, extras, duration],
   );
   const lkr = quote ? Math.round((quote.total * rate) / 100) * 100 : 0;
+  const timed = !!service && hasDuration(service, type);
+  const durationLabel = duration === "full" ? "Full day" : "Half day";
    
   /* ---------------------------- handlers ---------------------------- */
   const pickService = (k: ServiceKey) => {
@@ -216,6 +219,17 @@ function Flow({
       ...p,
       [key]: Math.max(1, Math.min(guests, (p[key] || 1) + d)),
     }));
+
+  /* "Tick all optional extras" */
+  const optionalLines = lines.filter((l) => !l.required);
+  const allOn =
+    optionalLines.length > 0 && optionalLines.every((l) => !!extras[l.key]);
+  const toggleAll = () =>
+    setExtras((p) => {
+      const out = { ...p };
+      for (const l of optionalLines) out[l.key] = allOn ? 0 : hasQty(l) ? guests : 1;
+      return out;
+    });
 
   const setField = (k: keyof Form, v: string) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -265,6 +279,7 @@ function Flow({
           guests,
           period,
           extras,
+          duration,
           rate,
           ...form,
           name: form.name.trim(),
@@ -444,7 +459,8 @@ function Flow({
             <SelectionBanner
               svc={svc}
               typeOpt={typeOpt}
-              title={quote.typeLabel}
+              title={typeOpt?.label ?? quote.typeLabel}
+              typeText={timed ? durationLabel : undefined}
               onChange={() => setStep(1)}
             />
             <div className="p-6">
@@ -472,6 +488,19 @@ function Flow({
                   max={MAX_GUESTS}
                   onChange={changeGuests}
                 />
+              )}
+              {timed && (
+                <Field label="Safari duration" htmlFor="b-duration">
+                  <select
+                    id="b-duration"
+                    value={duration}
+                    onChange={(e) => setDuration(e.target.value as Duration)}
+                    className={`${input} cursor-pointer`}
+                  >
+                    <option value="half">Half day</option>
+                    <option value="full">Full day</option>
+                  </select>
+                </Field>
               )}
               {svc.periodLabel && (
                 <Counter
@@ -568,6 +597,18 @@ function Flow({
               charged.
             </p>
 
+            {service === "safari" && (
+              <label className="mt-3 flex cursor-pointer items-center gap-3 font-inter text-sm font-semibold text-[#2b1d10]">
+                <input
+                  type="checkbox"
+                  checked={allOn}
+                  onChange={toggleAll}
+                  className="size-4 cursor-pointer accent-[#a15f21]"
+                />
+                Tick all optional extras
+              </label>
+            )}
+
             <ul className="mt-3 divide-y divide-[#d9c7a8]/70 border-y border-[#d9c7a8]/70">
               {lines.map((l) => {
                 const q = quote.lines.find((x) => x.key === l.key);
@@ -652,7 +693,8 @@ function Flow({
           <SelectionBanner
             svc={svc}
             typeOpt={typeOpt}
-            title={quote.typeLabel}
+            title={typeOpt?.label ?? quote.typeLabel}
+            typeText={timed ? durationLabel : undefined}
             onChange={() => setStep(1)}
           />
 
@@ -664,6 +706,7 @@ function Flow({
               <dl className="mt-3 divide-y divide-[#d9c7a8]/70 border-y border-[#d9c7a8]/70 font-inter text-sm">
                 <Row k={svc.dateLabel} v={form.date} />
                 {svc.hasGuests && <Row k="Guests" v={String(guests)} />}
+                {timed && <Row k="Duration" v={durationLabel} />}
                 {svc.periodLabel && <Row k={svc.periodLabel} v={String(period)} />}
                 <Row k="Name" v={form.name.trim()} />
                 <Row k="Email" v={form.email.trim()} />
@@ -760,17 +803,19 @@ function SelectionBanner({
   svc,
   typeOpt,
   title,
+  typeText,
   onChange,
 }: {
   svc: Service;
   typeOpt?: TypeOption;
   title: string;
+  typeText?: string;
   onChange: () => void;
 }) {
   const facts = [
     { k: "Section", v: svc.label },
     { k: "Park", v: typeOpt?.park },
-    { k: "Type", v: typeOpt?.kind },
+    { k: "Type", v: typeText ?? typeOpt?.kind },
   ].filter((f) => f.v);
 
   return (
