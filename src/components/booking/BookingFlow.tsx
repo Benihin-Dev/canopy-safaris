@@ -20,7 +20,12 @@ import {
   FaPaw,
   FaPlus,
 } from "react-icons/fa";
-import { FALLBACK_LKR_RATE } from "@/data/prices";
+import {
+  FALLBACK_LKR_RATE,
+  SERVICE_PER_JEEP,
+  VAT_RATE,
+  VEHICLE_PER_JEEP,
+} from "@/data/prices";
 import {
   MAX_GUESTS,
   MAX_PERIOD,
@@ -924,6 +929,25 @@ function Flow({
                             canPlus={t3.full + t3.half > 0}
                             onChange={(d) => changeTix("free", d)}
                           />
+                          {quote.entranceParts && (
+                            <>
+                              <FeeRow
+                                title="Service charge"
+                                sub={`${quote.jeeps} jeep${quote.jeeps === 1 ? "" : "s"} x ${money(SERVICE_PER_JEEP)}`}
+                                amount={quote.entranceParts.service}
+                              />
+                              <FeeRow
+                                title="Vehicle"
+                                sub={`${quote.jeeps} jeep${quote.jeeps === 1 ? "" : "s"} x ${money(VEHICLE_PER_JEEP)}`}
+                                amount={quote.entranceParts.vehicle}
+                              />
+                              <FeeRow
+                                title={`VAT ${Math.round(VAT_RATE * 100)}%`}
+                                sub="On tickets, service charge and vehicle"
+                                amount={quote.entranceParts.vat}
+                              />
+                            </>
+                          )}
                         </ul>
                       )}
                     </li>
@@ -1241,6 +1265,28 @@ function TicketRow({
           <FaPlus className="size-2.5" aria-hidden="true" />
         </button>
       </div>
+    </li>
+  );
+}
+
+function FeeRow({
+  title,
+  sub,
+  amount,
+}: {
+  title: string;
+  sub: string;
+  amount: number;
+}) {
+  return (
+    <li className="flex items-center justify-between gap-3 py-2">
+      <div className="min-w-0">
+        <p className="font-inter text-sm font-semibold text-[#2b1d10]">{title}</p>
+        <p className="font-inter text-xs text-[#7a6550]">{sub}</p>
+      </div>
+      <span className="font-inter text-sm font-semibold text-[#2b1d10]">
+        {money(amount)}
+      </span>
     </li>
   );
 }
