@@ -891,7 +891,9 @@ function Flow({
                         </div>
                         <span className="font-inter text-sm font-semibold text-[#2b1d10]">
                           {entrance
-                            ? money(t3.full * park.full + t3.half * park.half)
+                            ? money(
+                                quote.lines.find((x) => x.key === "entrance")?.amount ?? 0,
+                              )
                             : "Not included"}
                         </span>
                       </div>
