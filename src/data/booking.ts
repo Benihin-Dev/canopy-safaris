@@ -8,8 +8,9 @@ import {
   CAMPING_PRICES,
   MAX_GUESTS,
   PARK_FEES,
-  RENTAL_EXTRAS,
-  SAFARI_LINES,
+  RENTAL_PRICES,
+  SAFARI_PRICES,
+  SHARED_JEEP_UNIT,
 } from "@/data/prices";
 
 export type ServiceKey = "safari" | "rental" | "camping";
@@ -121,19 +122,18 @@ export const services: Record<ServiceKey, Service> = {
     lines: [
       /* ---- always included ---- */
       {
-        key: "park",
-        label: "Shared safari",
-        hint: "Per guest.",
-        price: SAFARI_LINES.sharedSafariPerGuest,
-        mode: "person",
+        key: "shared",
+        label: "Shared jeep",
+        hint: SHARED_JEEP_UNIT === "jeep" ? "Per jeep." : "Per guest.",
+        price: 0, // real price: SAFARI_PRICES[safari].sharedJeep in prices.ts
+        mode: SHARED_JEEP_UNIT === "jeep" ? "jeep" : "person",
         required: true,
-        kind: "night", // Night and Adventure safari only. Park safaris use the entrance ticket.
       },
       {
         key: "water",
         label: "Bottled water",
         hint: "Per guest.",
-        price: SAFARI_LINES.waterPerGuest,
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "person",
         required: true,
       },
@@ -141,7 +141,7 @@ export const services: Record<ServiceKey, Service> = {
         key: "pickup",
         label: "Hotel pickup",
         hint: "One price for the group.",
-        price: SAFARI_LINES.hotelPickupPerGroup,
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "group",
         required: true,
       },
@@ -150,21 +150,21 @@ export const services: Record<ServiceKey, Service> = {
         key: "jeep",
         label: "Private safari",
         hint: "One jeep for every 6 guests.",
-        price: SAFARI_LINES.privateJeepPerJeep,
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "jeep",
       },
       {
         key: "guide",
         label: "Naturalist",
         hint: "A guide who explains the wildlife.",
-        price: SAFARI_LINES.naturalistPerGroup,
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "group",
       },
       {
         key: "breakfast",
         label: "Breakfast",
         hint: "Per guest. Choose how many.",
-        price: SAFARI_LINES.breakfastPerGuest,
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "person",
         kind: "day",
       },
@@ -172,23 +172,21 @@ export const services: Record<ServiceKey, Service> = {
         key: "snack",
         label: "Snack",
         hint: "Per guest. Choose how many.",
-        price: SAFARI_LINES.snackPerGuest.full, // full day, Adventure and Night safari
-        halfPrice: SAFARI_LINES.snackPerGuest.half, // half day
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "person",
       },
       {
         key: "beverage",
         label: "Beverage",
         hint: "Per guest. Choose how many.",
-        price: SAFARI_LINES.beveragePerGuest.full, // full day, Adventure and Night safari
-        halfPrice: SAFARI_LINES.beveragePerGuest.half, // half day
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "person",
       },
       {
         key: "lunch",
         label: "Lunch",
         hint: "Per guest. Choose how many.",
-        price: SAFARI_LINES.lunchPerGuest,
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "person",
         kind: "day",
         only: "full", // not shown for Half day
@@ -197,7 +195,7 @@ export const services: Record<ServiceKey, Service> = {
         key: "dinner",
         label: "Dinner",
         hint: "Per guest. Choose how many.",
-        price: SAFARI_LINES.dinnerPerGuest,
+        price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "person",
         kind: "night", // Adventure and Night safari only
       },
@@ -235,21 +233,21 @@ export const services: Record<ServiceKey, Service> = {
         key: "cover",
         label: "Extra damage cover",
         hint: "Per day.",
-        price: RENTAL_EXTRAS.extraDamageCoverPerDay,
+        price: 0, // real price: RENTAL_PRICES[rental] in prices.ts
         mode: "day",
       },
       {
         key: "helmet",
         label: "Extra helmet",
         hint: "Per day.",
-        price: RENTAL_EXTRAS.extraHelmetPerDay,
+        price: 0, // real price: RENTAL_PRICES[rental] in prices.ts
         mode: "day",
       },
       {
         key: "delivery",
         label: "Delivery to your hotel",
         hint: "One time.",
-        price: RENTAL_EXTRAS.hotelDeliveryOnce,
+        price: 0, // real price: RENTAL_PRICES[rental] in prices.ts
         mode: "group",
       },
     ],
@@ -279,7 +277,7 @@ export const services: Record<ServiceKey, Service> = {
         key: "tent",
         label: "Tent and bedding",
         hint: "Per guest, per night.",
-        price: CAMPING_PRICES.tentPerGuestPerNight,
+        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
         mode: "personNight",
         required: true,
       },
@@ -287,28 +285,28 @@ export const services: Record<ServiceKey, Service> = {
         key: "dinner",
         label: "Campfire dinner",
         hint: "Per guest, per night. Choose how many.",
-        price: CAMPING_PRICES.dinnerPerGuestPerNight,
+        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
         mode: "personNight",
       },
       {
         key: "breakfast",
         label: "Breakfast",
         hint: "Per guest, per night. Choose how many.",
-        price: CAMPING_PRICES.breakfastPerGuestPerNight,
+        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
         mode: "personNight",
       },
       {
         key: "walk",
         label: "Sunrise birdwatching walk",
         hint: "Per guest. Choose how many.",
-        price: CAMPING_PRICES.birdwatchingWalkPerGuest,
+        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
         mode: "person",
       },
       {
         key: "transport",
         label: "Transport to camp",
         hint: "One time.",
-        price: CAMPING_PRICES.transportToCampOnce,
+        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
         mode: "group",
       },
     ],
@@ -318,6 +316,50 @@ export const services: Record<ServiceKey, Service> = {
 /* park (entrance ticket) details for a safari, or undefined if it has none */
 export const parkOf = (slug: string | null | undefined) =>
   slug ? PARK_FEES[slug] : undefined;
+
+/* The price of ONE line for ONE safari / rental / stay, from prices.ts.
+   half = the Half day price (only some lines have one). */
+function priceFor(
+  service: ServiceKey,
+  slug: string,
+  key: string,
+): { price: number; half?: number } | undefined {
+  if (service === "safari") {
+    const p = SAFARI_PRICES[slug];
+    if (!p) return undefined;
+    switch (key) {
+      case "shared": return { price: p.sharedJeep };
+      case "water": return { price: p.water };
+      case "pickup": return { price: p.hotelPickup };
+      case "jeep": return { price: p.privateJeep };
+      case "guide": return { price: p.naturalist.full, half: p.naturalist.half };
+      case "breakfast": return { price: p.breakfast };
+      case "lunch": return { price: p.lunch };
+      case "dinner": return { price: p.dinner };
+      case "snack": return { price: p.snack.full, half: p.snack.half };
+      case "beverage": return { price: p.beverage.full, half: p.beverage.half };
+    }
+  } else if (service === "rental") {
+    const p = RENTAL_PRICES[slug];
+    if (!p) return undefined;
+    switch (key) {
+      case "cover": return { price: p.damageCover };
+      case "helmet": return { price: p.helmet };
+      case "delivery": return { price: p.hotelDelivery };
+    }
+  } else {
+    const p = CAMPING_PRICES[slug];
+    if (!p) return undefined;
+    switch (key) {
+      case "tent": return { price: p.tent };
+      case "dinner": return { price: p.dinner };
+      case "breakfast": return { price: p.breakfast };
+      case "walk": return { price: p.birdwatchWalk };
+      case "transport": return { price: p.transport };
+    }
+  }
+  return undefined;
+}
 
 /* the lines for one service + type, with the right prices */
 export function getLines(
@@ -337,9 +379,11 @@ export function getLines(
       return true;
     })
     .map((line) => {
-    let price = line.price;
-    if (timed && duration !== "full" && line.halfPrice !== undefined) {
-      price = line.halfPrice;
+    const o = priceFor(service, typeSlug, line.key);
+    let price = o ? o.price : line.price;
+    const half = o ? o.half : line.halfPrice;
+    if (timed && duration !== "full" && half !== undefined) {
+      price = half;
     }
     let mode = line.mode;
     if (service === "rental" && line.key === "vehicle") {
