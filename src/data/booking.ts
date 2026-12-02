@@ -14,7 +14,14 @@ export type ServiceKey = "safari" | "rental" | "camping";
    day         = price x number of days (rental) */
 export type Mode = "person" | "personNight" | "group" | "day";
 
-export type Duration = "half" | "full";
+export type Duration = "half" | "full" | "h3" | "h6";
+
+export const DURATION_LABEL: Record<Duration, string> = {
+  half: "Half day",
+  full: "Full day",
+  h3: "3 hours",
+  h6: "6 hours",
+};
 
 export type Line = {
   key: string;
@@ -29,9 +36,22 @@ export type Line = {
 };
 
 /* Adventure and Night safari have no Half/Full day choice */
-export const NIGHT_SLUGS = ["night-safari", "adventure-safari", "udawalawe-safari"];
+export const NIGHT_SLUGS = ["night-safari", "adventure-safari"];
 export const hasDuration = (service: string, type: string | null | undefined) =>
   service === "safari" && !!type && !NIGHT_SLUGS.includes(type);
+
+/* which choices the dropdown shows for each safari */
+export const durationOptions = (type: string | null | undefined): Duration[] =>
+  type === "udawalawe-safari" ? ["h3", "h6", "full"] : ["half", "full"];
+
+/* if the saved choice does not belong to this safari, use its first choice */
+export const normalizeDuration = (
+  type: string | null | undefined,
+  d?: string,
+): Duration => {
+  const options = durationOptions(type);
+  return options.includes(d as Duration) ? (d as Duration) : options[0];
+};
 
 export type TypeOption = {
   slug: string;
@@ -301,8 +321,9 @@ export const typeOverrides: Record<string, Record<string, number>> = {
 export function getLines(
   service: ServiceKey,
   typeSlug: string,
-  duration: Duration = "half",
+  chosen?: Duration,
 ): Line[] {
+  const duration = normalizeDuration(typeSlug, chosen);
   const over = typeOverrides[typeSlug] ?? {};
   const night = NIGHT_SLUGS.includes(typeSlug);
   const timed = hasDuration(service, typeSlug);
@@ -316,7 +337,7 @@ export function getLines(
     })
     .map((line) => {
     let price = over[line.key] ?? line.price;
-    if (timed && duration === "half" && line.halfPrice !== undefined && over[line.key] === undefined) {
+    if (timed && duration !== "full" && line.halfPrice !== undefined && over[line.key] === undefined) {
       price = line.halfPrice;
     }
     let mode = line.mode;
