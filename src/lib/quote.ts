@@ -18,10 +18,10 @@ import {
   type ServiceKey,
 } from "@/data/booking";
 import {
-  DRIVER_AND_JEEP_PER_JEEP,
   JEEP_SEATS,
   SERVICE_PER_JEEP,
   VAT_RATE,
+  VEHICLE_PER_JEEP,
 } from "@/data/prices";
 
 export type Selection = {
@@ -56,6 +56,14 @@ export type Quote = {
   jeeps: number; // 6 guests per jeep
   entrance: boolean; // entrance ticket included (park safaris only)
   tickets: Tickets | null; // null when the safari has no entrance ticket
+  /* what is inside the entrance ticket price (shown in the booking card) */
+  entranceParts: {
+    tickets: number;
+    service: number;
+    vehicle: number;
+    vat: number;
+    total: number;
+  } | null;
   lines: QuoteLine[];
   total: number;
 };
@@ -145,12 +153,32 @@ export function buildQuote(sel: Selection): Quote | null {
   const park = sel.service === "safari" ? parkOf(sel.type) : undefined;
   const entrance = !!park && sel.entrance !== false;
   const tickets = park && entrance ? clampTickets(guests, sel.tickets) : null;
+  /* PARK SAFARIS: ONE "Entrance ticket" line in the price summary.
+     Its price already includes, per jeep, the service charge and the vehicle
+     charge, and then VAT on all of it (tickets + service + vehicle).
+     The shared jeep, private jeep and the other extras are outside this. */
+  const park = sel.service === "safari" ? parkOf(sel.type) : undefined;
+  const entrance = !!park && sel.entrance !== false;
+  const tickets = park && entrance ? clampTickets(guests, sel.tickets) : null;
+  let entranceParts: Quote["entranceParts"] = null;
   const parkLines: QuoteLine[] = [];
   if (park) {
     const ticketTotal = tickets
       ? tickets.full * park.full + tickets.half * park.half
       : 0;
-    const serviceTotal = jeeps * (SERVICE_PER_JEEP + DRIVER_AND_JEEP_PER_JEEP);
+    const serviceTotal = jeeps * SERVICE_PER_JEEP;
+    const vehicleTotal = jeeps * VEHICLE_PER_JEEP;
+    const vatTotal = round2((ticketTotal + serviceTotal + vehicleTotal) * VAT_RATE);
+    const all = round2(ticketTotal + serviceTotal + vehicleTotal + vatTotal);
+    if (entrance) {
+      entranceParts = {
+        tickets: ticketTotal,
+        service: serviceTotal,
+        vehicle: vehicleTotal,
+        vat: vatTotal,
+        total: all,
+      };
+    }
     parkLines.push({
       key: "entrance",
       label: `Entrance ticket (${park.park})`,
@@ -160,7 +188,7 @@ export function buildQuote(sel: Selection): Quote | null {
       detail: tickets
         ? `${tickets.full} full, ${tickets.half} half, ${tickets.free} under 5 (free)`
         : "Not included",
-      amount: entrance ? round2((ticketTotal + serviceTotal) * (1 + VAT_RATE)) : 0,
+      amount: entrance ? all : 0,
     });
   }
 
@@ -180,6 +208,7 @@ export function buildQuote(sel: Selection): Quote | null {
     jeeps,
     entrance,
     tickets,
+    entranceParts,
     lines,
     total,
   };
