@@ -34,6 +34,9 @@ import {
   hasDuration,
   hasType,
   isService,
+  isScooter,
+  scooterTypeFor,
+  SCOOTER_SHORT_STAY_MAX_DAYS,
   normalizeDuration,
   parkOf,
   durationOptions,
@@ -135,7 +138,9 @@ function Flow({
     return null;
   });
   const [guests, setGuests] = useState(2);
-  const [period, setPeriod] = useState(1);
+const [period, setPeriod] = useState(() =>
+  locked && paramType === "scooter-two" ? SCOOTER_SHORT_STAY_MAX_DAYS + 1 : 1,
+);
   const [extras, setExtras] = useState<Record<string, number>>({});
   const [duration, setDuration] = useState<Duration>("half");
   const [form, setForm] = useState<Form>({
@@ -244,6 +249,28 @@ function Flow({
     setStep(2);
   };
 
+     const changePeriod = (d: number) => {
+  const next = Math.max(1, Math.min(MAX_PERIOD, period + d));
+  setPeriod(next);
+  if (service === "rental" && type && isScooter(type)) {
+     setType(scooterTypeFor(type, next));
+     setExtras({});
+  }
+};
+
+const chooseType = (slug: string) => {
+  setType(slug);
+  setExtras({});
+  setPickError("");
+  if (service === "rental" && isScooter(slug)) {
+    const days =
+      slug === "scooter-two"
+        ? Math.max(period, SCOOTER_SHORT_STAY_MAX_DAYS + 1)
+        : Math.min(period, SCOOTER_SHORT_STAY_MAX_DAYS);
+    setPeriod(days);
+  }
+};
+     
   const changeGuests = (d: number) => {
     const next = Math.max(1, Math.min(MAX_GUESTS, guests + d));
     if (next === guests) return;
@@ -529,11 +556,7 @@ function Flow({
                     <button
                       key={t.slug}
                       type="button"
-                      onClick={() => {
-                        setType(t.slug);
-                        setExtras({});
-                        setPickError("");
-                      }}
+                      onClick={() => chooseType(t.slug)}
                       aria-pressed={on}
                       className={`group relative cursor-pointer overflow-hidden rounded-2xl border bg-white text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] ${
                         on
@@ -613,7 +636,7 @@ function Flow({
                   min={today}
                   value={form.date}
                   onChange={(e) => setField("date", e.target.value)}
-                  className={input}
+                  className={`${input} ${errors.date ? inputErr : ""}`}
                 />
               </Field>
 
@@ -648,9 +671,7 @@ function Flow({
                   value={period}
                   min={1}
                   max={MAX_PERIOD}
-                  onChange={(d) =>
-                    setPeriod((p) => Math.max(1, Math.min(MAX_PERIOD, p + d)))
-                  }
+                  onChange={changePeriod}
                 />
               )}
 
@@ -662,7 +683,7 @@ function Flow({
                   value={form.name}
                   onChange={(e) => setField("name", e.target.value)}
                   placeholder="Your name"
-                  className={input}
+                  className={`${input} ${errors.name ? inputErr : ""}`}
                 />
               </Field>
               {service === "rental" && (
@@ -678,7 +699,7 @@ function Flow({
                     value={form.passport}
                     onChange={(e) => setField("passport", e.target.value)}
                     placeholder="Passport number"
-                    className={input}
+                    className={`${input} ${errors.name ? inputErr : ""}`}
                   />
                 </Field>
               )}
@@ -690,7 +711,7 @@ function Flow({
                   value={form.email}
                   onChange={(e) => setField("email", e.target.value)}
                   placeholder="name@email.com"
-                  className={input}
+                  className={`${input} ${errors.name ? inputErr : ""}`}
                 />
               </Field>
               <Field label="WhatsApp number" error={errors.whatsapp} htmlFor="b-wa">
@@ -701,7 +722,7 @@ function Flow({
                   value={form.whatsapp}
                   onChange={(e) => setField("whatsapp", e.target.value)}
                   placeholder="+94 77 123 4567"
-                  className={input}
+                  className={`${input} ${errors.name ? inputErr : ""}`}
                 />
               </Field>
               {service !== "rental" && (
@@ -767,7 +788,7 @@ function Flow({
                       ? "Special requests"
                       : "Allergies, special requests"
                   }
-                  className={input}
+                  className={`${input} ${errors.name ? inputErr : ""}`}
                 />
               </Field>
             </div>
