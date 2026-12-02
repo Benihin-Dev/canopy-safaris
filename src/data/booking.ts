@@ -11,6 +11,7 @@ import {
   RENTAL_PRICES,
   SAFARI_PRICES,
   SHARED_JEEP_UNIT,
+  SCOOTER_SHORT_STAY_MAX_DAYS,
 } from "@/data/prices";
 
 export type ServiceKey = "safari" | "rental" | "camping";
@@ -343,9 +344,8 @@ function priceFor(
     const p = RENTAL_PRICES[slug];
     if (!p) return undefined;
     switch (key) {
-      case "cover": return { price: p.damageCover };
-      case "helmet": return { price: p.helmet };
-      case "delivery": return { price: p.hotelDelivery };
+      case "helmet": return p.helmet === undefined ? undefined : { price: p.helmet };
+      case "delivery": return p.hotelDelivery === undefined ? undefined : { price: p.hotelDelivery };
     }
   } else {
     const p = CAMPING_PRICES[slug];
@@ -372,6 +372,12 @@ export function getLines(
   const timed = hasDuration(service, typeSlug);
   return services[service].lines
     .filter((l) => {
+      if (service === "rental" && l.key !== "vehicle") {
+        const r = RENTAL_PRICES[typeSlug];
+        const has =
+          l.key === "cover" ? r?.damageCover : l.key === "helmet" ? r?.helmet : r?.hotelDelivery;
+        return has !== undefined; // only the extras written in prices.ts
+      }
       if (service !== "safari") return true;
       if (l.kind === "day" && night) return false;
       if (l.kind === "night" && !night) return false;
@@ -379,23 +385,39 @@ export function getLines(
       return true;
     })
     .map((line) => {
-    const o = priceFor(service, typeSlug, line.key);
-    let price = o ? o.price : line.price;
-    const half = o ? o.half : line.halfPrice;
-    if (timed && duration !== "full" && half !== undefined) {
-      price = half;
-    }
-    let mode = line.mode;
-    if (service === "rental" && line.key === "vehicle") {
-      const r = rentals.find((x) => x.slug === typeSlug);
-      if (r?.priceUsd) {
-        price = r.priceUsd; // fixed dollars from prices.ts
-        if (r.priceUnit === "trip") mode = "group"; // one flat price, not per day
+      const o = priceFor(service, typeSlug, line.key);
+      let price = o ? o.price : line.price;
+      const half = o ? o.half : line.halfPrice;
+      if (timed && duration !== "full" && half !== undefined) {
+        price = half;
       }
-    }
-    return { ...line, price, mode };
-  });
+      let mode = line.mode;
+      let label = line.label;
+      let hint = line.hint;
+      if (service === "rental" && line.key === "vehicle") {
+        label = typeSlug.startsWith("scooter") ? "Scooter rental" : "Tuk-tuk rental";
+        if (RENTAL_PRICES[typeSlug]?.unit === "trip") hint = "One price for the trip.";
+        const r = rentals.find((x) => x.slug === typeSlug);
+        if (r?.priceUsd) {
+          price = r.priceUsd; // fixed dollars from prices.ts
+          if (r.priceUnit === "trip") mode = "group"; // one flat price, not per day
+        }
+      }
+      return { ...line, label, hint, price, mode };
+    });
 }
+
+export const SCOOTER_SHORT = "scooter-one";
+export const SCOOTER_LONG = "scooter-two";
+export const isScooter = (type: string | null | undefined) =>
+  type === SCOOTER_SHORT || type === SCOOTER_LONG;
+export const scooterTypeFor = (type: string, days: number) =>
+  isScooter(type)
+    ? days > SCOOTER_SHORT_STAY_MAX_DAYS
+      ? SCOOTER_LONG
+      : SCOOTER_SHORT
+    : type;
+export { SCOOTER_SHORT_STAY_MAX_DAYS };
 
 export const isService = (v: string | null | undefined): v is ServiceKey =>
   !!v && v in services;
