@@ -100,7 +100,7 @@ export async function POST(req: Request) {
         name,
         email,
         whatsapp,
-        hotel: text(body.hotel, 160),
+        hotel: text(body.hotel, 500),
         note: text(body.note, 600),
         lines: quote.lines,
         total: quote.total,
