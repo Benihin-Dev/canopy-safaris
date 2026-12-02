@@ -1,3 +1,5 @@
+import { CAMPING_PRICES } from "@/data/prices";
+
 export type Camping = {
   slug: string; // used in /book?service=camping&type=<slug>
   badge: string;
@@ -25,7 +27,7 @@ export const camping: Camping = {
   duration: "1+ nights",
   groupSize: "Up to 4 guests",
   bestTime: "March to April",
-  price: "$25",
+  price: `$${CAMPING_PRICES.tentPerGuestPerNight}`, // from prices.ts
   overview:
     "Spend a night **under the stars** in a comfortable tent. Your tent is set up with beds and bedding, dinner is shared by the campfire, and a safari takes you into Kumana National Park. A simple, comfortable way to feel the park at its quietest.",
   highlights: [
