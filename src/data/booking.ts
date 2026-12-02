@@ -29,7 +29,7 @@ export type Line = {
 };
 
 /* Adventure and Night safari have no Half/Full day choice */
-export const NIGHT_SLUGS = ["night-safari", "adventure-safari"];
+export const NIGHT_SLUGS = ["night-safari", "adventure-safari", "udawalawe-safari"];
 export const hasDuration = (service: string, type: string | null | undefined) =>
   service === "safari" && !!type && !NIGHT_SLUGS.includes(type);
 
@@ -85,7 +85,9 @@ export const services: Record<ServiceKey, Service> = {
       slug: p.slug,
       label: p.title,
       img: p.img,
-      tagline: p.sub,
+      tagline: p.tagline,
+      focus: p.bookFocus,
+      bannerFocus: p.detailsFocus,
       park: PARKS[p.slug],
       kind: KINDS[p.slug],
     })),
