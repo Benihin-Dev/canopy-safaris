@@ -15,6 +15,7 @@ import {
   services,
 } from "@/data/booking";
 import { buildQuote } from "@/lib/quote";
+import { getRate } from "@/lib/rate";
 
 const SCRIPT_URL = process.env.BOOKING_SCRIPT_URL;
 const SECRET = process.env.BOOKING_SECRET;
@@ -50,8 +51,12 @@ export async function POST(req: Request) {
   const email = text(body.email, 120);
   const whatsapp = text(body.whatsapp, 30);
   const date = text(body.date, 10);
+  const passport = text(body.passport, 30);
 
   if (!name) return fail("Enter your name.");
+  if (service === "rental" && passport.length < 5) {
+    return fail("Enter your passport number.");
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Enter a valid email.");
   if (whatsapp.replace(/\D/g, "").length < 8) return fail("Enter your WhatsApp number.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail("Choose a date.");
@@ -77,12 +82,24 @@ export async function POST(req: Request) {
     }
   }
 
+
   const duration = normalizeDuration(type, text(body.duration, 10));
-  const quote = buildQuote({ service, type, guests, period, extras, duration });
+  const tk = (body.tickets ?? {}) as Record<string, unknown>;
+  const quote = buildQuote({
+    service,
+    type,
+    guests,
+    period,
+    extras,
+    duration,
+    entrance: body.entrance !== false,
+    tickets: { full: Number(tk.full), half: Number(tk.half) },
+  });
   if (!quote) return fail("Choose what you would like to book.");
 
-  const rate = Number(body.rate);
-  const lkr = rate > 0 && rate < 100000 ? Math.round((quote.total * rate) / 100) * 100 : 0;
+  /* the server gets the rate itself, so a guest cannot change it */
+  const { rate, live } = await getRate();
+  const lkr = Math.round((quote.total * rate) / 100) * 100;
 
   try {
     const res = await fetch(SCRIPT_URL, {
@@ -100,11 +117,14 @@ export async function POST(req: Request) {
         name,
         email,
         whatsapp,
+        passport: service === "rental" ? passport : "",
         hotel: text(body.hotel, 500),
         note: text(body.note, 600),
         lines: quote.lines,
         total: quote.total,
         lkr,
+        rate,
+        rateIsEstimate: !live, // true = live rate was not available, rupees are estimated
       }),
       cache: "no-store",
     });
