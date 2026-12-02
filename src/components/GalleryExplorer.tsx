@@ -1,14 +1,10 @@
 "use client";
 import { MAP_PATHS, MAP_VIEWBOX, project } from "@/data/sriLankaMap";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  IoChevronBack,
-  IoChevronForward,
-  IoClose,
-  IoExpandOutline,
-} from "react-icons/io5";
+import { IoExpandOutline } from "react-icons/io5";
+import Lightbox from "@/components/Lightbox";
 
 import {
   categoryLabels,
@@ -83,34 +79,8 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
     setOpen(null);
   };
 
-  const close = useCallback(() => setOpen(null), []);
-  const next = useCallback(
-    () => setOpen((i) => (i === null ? i : (i + 1) % visible.length)),
-    [visible.length],
-  );
-  const prev = useCallback(
-    () =>
-      setOpen((i) =>
-        i === null ? i : (i - 1 + visible.length) % visible.length,
-      ),
-    [visible.length],
-  );
 
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    document.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open, close, next, prev]);
+  const close = useCallback(() => setOpen(null), []);
 
   /* no photos at all */
   if (!park) {
@@ -121,7 +91,6 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
     );
   }
 
-  const current = open !== null ? visible[open] : null;
   const countText = `${parkItems.length} photo${parkItems.length === 1 ? "" : "s"} · ${groups.length} categor${groups.length === 1 ? "y" : "ies"}`;
   const tile = (
     item: GalleryItem,
@@ -353,73 +322,12 @@ export default function GalleryExplorer({ items }: { items: GalleryItem[] }) {
       </div>
 
       {/* ================= Lightbox ================= */}
-      {current && open !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={current.alt}
-          className="fixed inset-0 z-100 flex animate-fade-in items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
-          onClick={close}
-        >
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Close"
-            autoFocus
-            className="absolute right-4 top-4 z-10 grid size-12 cursor-pointer place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/25"
-          >
-            <IoClose className="size-6" />
-          </button>
-
-          {visible.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  prev();
-                }}
-                aria-label="Previous photo"
-                className="absolute left-3 z-10 grid size-12 cursor-pointer place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/25 md:left-8"
-              >
-                <IoChevronBack className="size-6" />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  next();
-                }}
-                aria-label="Next photo"
-                className="absolute right-3 z-10 grid size-12 cursor-pointer place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/25 md:right-8"
-              >
-                <IoChevronForward className="size-6" />
-              </button>
-            </>
-          )}
-
-          <figure
-            key={current.src}
-            className="relative h-[80vh] w-full max-w-5xl animate-zoom-in"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              sizes="100vw"
-              className="rounded-2xl object-contain"
-              priority
-            />
-            <figcaption className="absolute inset-x-0 -bottom-12 text-center font-inter text-sm text-white/85">
-              {current.alt}
-              <span className="ml-3 text-white/50">
-                {open + 1} / {visible.length}
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-      )}
+      <Lightbox
+        images={visible}
+        index={open}
+        onClose={close}
+        onIndexChange={setOpen}
+      />
     </>
   );
 }
