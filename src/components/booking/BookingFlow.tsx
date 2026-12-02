@@ -1165,8 +1165,6 @@ function Row({ k, v }: { k: string; v: string }) {
   );
 }
 
-}
-
 function PriceSummary({
   quote,
   rate,
