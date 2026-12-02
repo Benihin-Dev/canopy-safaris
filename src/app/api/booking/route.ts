@@ -82,9 +82,10 @@ export async function POST(req: Request) {
     }
   }
 
-
   const duration = normalizeDuration(type, text(body.duration, 10));
   const tk = (body.tickets ?? {}) as Record<string, unknown>;
+  const tf = Number(tk.full);
+  const th = Number(tk.half);
   const quote = buildQuote({
     service,
     type,
@@ -93,7 +94,10 @@ export async function POST(req: Request) {
     extras,
     duration,
     entrance: body.entrance !== false,
-    tickets: { full: Number(tk.full), half: Number(tk.half) },
+    tickets:
+      Number.isFinite(tf) && Number.isFinite(th)
+        ? { full: tf, half: th }
+        : undefined, // missing: everyone gets a full ticket
   });
   if (!quote) return fail("Choose what you would like to book.");
 
