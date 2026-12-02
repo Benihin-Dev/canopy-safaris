@@ -1,6 +1,4 @@
-/* Put this file at: src/lib/quote.ts  (create the "lib" folder if it is missing)
-
-   The price maths lives here ONCE. The booking form uses it to show the live
+/* The price maths lives here ONCE. The booking form uses it to show the live
    price, and the server (api/booking) uses it again before saving, so a guest
    can never change a price from the browser. */
 
@@ -8,9 +6,11 @@ import {
   MAX_GUESTS,
   MAX_PERIOD,
   getLines,
+  hasDuration,
   hasType,
   isService,
   services,
+  type Duration,
   type Line,
   type ServiceKey,
 } from "@/data/booking";
@@ -21,6 +21,7 @@ export type Selection = {
   guests: number;
   period: number; // days or nights
   extras: Record<string, number>; // line key -> quantity (0 = not included)
+  duration?: Duration; // safari day trips: half or full
 };
 
 export type QuoteLine = {
@@ -60,7 +61,7 @@ export function buildQuote(sel: Selection): Quote | null {
   const periodWord = svc.periodLabel === "Nights" ? "night" : "day";
   const plural = (n: number) => (n === 1 ? "" : "s");
 
-  const lines: QuoteLine[] = getLines(sel.service, sel.type).map((l) => {
+  const lines: QuoteLine[] = getLines(sel.service, sel.type, sel.duration).map((l) => {
     const raw = Number(sel.extras?.[l.key] ?? 0);
     const qty = hasQty(l)
       ? l.required
@@ -100,7 +101,10 @@ export function buildQuote(sel: Selection): Quote | null {
   });
 
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
-  const typeLabel = svc.types.find((t) => t.slug === sel.type)?.label ?? sel.type;
+  const baseLabel = svc.types.find((t) => t.slug === sel.type)?.label ?? sel.type;
+  const typeLabel = hasDuration(sel.service, sel.type)
+    ? `${baseLabel} (${sel.duration === "full" ? "Full day" : "Half day"})`
+    : baseLabel;
 
   return {
     service: sel.service,
