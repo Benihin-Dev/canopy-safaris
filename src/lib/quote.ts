@@ -146,13 +146,6 @@ export function buildQuote(sel: Selection): Quote | null {
     };
   });
 
-  /* PARK SAFARIS: ONE "Entrance ticket" line.
-     Its price already includes the service charge (per jeep) and the VAT,
-     so the guest sees a single amount. The private jeep and the other
-     extras are outside this price. */
-  const park = sel.service === "safari" ? parkOf(sel.type) : undefined;
-  const entrance = !!park && sel.entrance !== false;
-  const tickets = park && entrance ? clampTickets(guests, sel.tickets) : null;
   /* PARK SAFARIS: ONE "Entrance ticket" line in the price summary.
      Its price already includes, per jeep, the service charge and the vehicle
      charge, and then VAT on all of it (tickets + service + vehicle).
