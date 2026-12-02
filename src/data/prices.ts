@@ -194,27 +194,23 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
    Rs 5000 and Rs 2000 (about $16.67 and $6.67) in the booking form.
    I kept $18 and $8. Change them here if wrong.
    ===================================================================== */
+export const SCOOTER_SHORT_STAY_MAX_DAYS = 3; // 1-3 days short stay, more = long stay
+
 export type RentalPrice = {
   usd: number | null;
   unit: "day" | "trip";
-  damageCover: number;
-  helmet: number;
-  hotelDelivery: number;
+  damageCover?: number; // extras show only if the number is written
+  helmet?: number;
+  hotelDelivery?: number;
 };
 
 export const RENTAL_PRICES: Record<string, RentalPrice> = {
-  /* ---------- SCOOTER - Short stay ---------- */
-  "scooter-one": { usd: 12, unit: "day", damageCover: 3, helmet: 1, hotelDelivery: 1 },
-  /* ---------- SCOOTER - Long stay ---------- */
-  "scooter-two": { usd: 10, unit: "day", damageCover: 3, helmet: 1, hotelDelivery: 1 },
-  /* ---------- TUK-TUK - Daily rental ---------- */
-  "tuktuk-one": { usd: 18, unit: "day", damageCover: 3, helmet: 1, hotelDelivery: 1 },
-  /* ---------- TUK-TUK - Elephant Rock sunset ---------- */
-  "tuktuk-two": { usd: 12, unit: "trip", damageCover: 3, helmet: 1, hotelDelivery: 1 },
-  /* ---------- TUK-TUK - Arugam Bay to Whisky Point ---------- */
-  "tuktuk-three": { usd: 8, unit: "trip", damageCover: 3, helmet: 1, hotelDelivery: 1 },
-  /* ---------- TUK-TUK - Custom tour (on request, not bookable online) ---------- */
-  "tuktuk-four": { usd: null, unit: "trip", damageCover: 3, helmet: 1, hotelDelivery: 1 },
+  "scooter-one": { usd: 12, unit: "day", helmet: 1, hotelDelivery: 1 },
+  "scooter-two": { usd: 10, unit: "day", helmet: 1, hotelDelivery: 1 },
+  "tuktuk-one": { usd: 18, unit: "day" },
+  "tuktuk-two": { usd: 12, unit: "trip" },
+  "tuktuk-three": { usd: 8, unit: "trip" },
+  "tuktuk-four": { usd: null, unit: "trip" },
 };
 
 /* =====================================================================
