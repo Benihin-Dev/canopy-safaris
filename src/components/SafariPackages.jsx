@@ -14,6 +14,7 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import { packages } from "@/data/packages";
+import { FALLBACK_LKR_RATE } from "@/data/prices";
 import { Bebas_Neue, Poppins, Playfair_Display, Cinzel, Merienda } from "next/font/google";
 import { useScrollProgress } from "./useScrollProgress";
 
@@ -29,7 +30,7 @@ const WHATSAPP = "94754540123";
 const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
 /* ----- currency (same as the Rental section) ----- */
-const FALLBACK_RATE = 300; // used only if the live rate cannot be loaded
+const FALLBACK_RATE = FALLBACK_LKR_RATE; // from src/data/prices.ts, used only if the live rate cannot be loaded
 const usdNumber = (price) => Number(String(price).replace(/[^0-9.]/g, ""));
 const formatPrice = (price, currency, rate) => {
   const usd = usdNumber(price);
