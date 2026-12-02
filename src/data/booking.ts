@@ -176,7 +176,6 @@ export const services: Record<ServiceKey, Service> = {
         halfPrice: SAFARI_LINES.snackPerGuest.half, // half day
         mode: "person",
       },
-      },
       {
         key: "beverage",
         label: "Beverage",
