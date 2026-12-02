@@ -13,6 +13,8 @@ import {
   FaCampground,
   FaCheck,
   FaCheckCircle,
+  FaCrosshairs,
+  FaMapMarkerAlt,
   FaMinus,
   FaMotorcycle,
   FaPaw,
@@ -69,6 +71,15 @@ const frame =
 const whiteCard =
   "rounded-3xl border border-[#c9a36a] bg-white p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]";
 const inputErr = "border-[#b42318]! bg-[#fff5f3]!";
+const mapBtn =
+  "inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#c9a36a] bg-[#fffaf2] px-4 py-3 font-inter text-sm font-semibold text-[#5b4733] transition hover:-translate-y-px hover:border-[#a15f21] hover:bg-[#a15f21] hover:text-white sm:flex-none";
+type LocMsg = { kind: "info" | "ok" | "warn" | "err"; text: string };
+const locColor: Record<LocMsg["kind"], string> = {
+  info: "text-[#7a6550]",
+  ok: "text-[#1f7a3a]",
+  warn: "text-[#b45309]",
+  err: "text-[#b42318]",
+};
 
 /* entry: reads ?service=&type= and restarts the form when they change */
 export default function BookingFlow({
@@ -127,7 +138,8 @@ function Flow({
   const [serverError, setServerError] = useState("");
   const [ref, setRef] = useState("");
   const [rate, setRate] = useState(FALLBACK_RATE);
-
+  const [locMsg, setLocMsg] = useState<LocMsg | null>(null);
+     
   const topRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
 
@@ -240,6 +252,43 @@ function Flow({
     if (k in errors) setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
+  /* "Use my location": fills the box with a Google Maps link and warns if the position is not exact */
+  const fillMyLocation = () => {
+    if (!("geolocation" in navigator)) {
+      setLocMsg({ kind: "err", text: "This browser cannot share location. Paste a map link instead." });
+      return;
+    }
+    setLocMsg({ kind: "info", text: "Getting your location..." });
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude, accuracy } = pos.coords;
+        setField(
+          "hotel",
+          `https://www.google.com/maps?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`,
+        );
+        const m = Math.round(accuracy);
+        const away = m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m} m`;
+        setLocMsg(
+          m <= 100
+            ? { kind: "ok", text: `Location added (accurate to about ${away}). You can still edit this box.` }
+            : {
+                kind: "warn",
+                text: `Location added, but it is only accurate to about ${away}. Please check it, or use "Open map" and paste the exact link.`,
+              },
+        );
+      },
+      (err) =>
+        setLocMsg({
+          kind: "err",
+          text:
+            err.code === 1
+              ? "Location access was blocked. Allow it in your browser, or paste a map link."
+              : "Could not get your location. Paste a map link instead.",
+        }),
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  };
+     
   const goReview = () => {
     const e: Errors = {};
     if (!form.date) e.date = "Choose a date";
@@ -555,16 +604,53 @@ function Flow({
                 />
               </Field>
               {service !== "rental" && (
-                <Field label="Hotel or pickup place" htmlFor="b-hotel">
-                  <input
-                    id="b-hotel"
-                    type="text"
-                    value={form.hotel}
-                    onChange={(e) => setField("hotel", e.target.value)}
-                    placeholder="Where are you staying"
-                    className={input}
-                  />
-                </Field>
+                <div className="sm:col-span-2">
+                  <Field label="Hotel or pickup place" htmlFor="b-hotel">
+                    <div className="flex flex-wrap gap-2 sm:flex-nowrap">
+                      <input
+                        id="b-hotel"
+                        type="text"
+                        value={form.hotel}
+                        onChange={(e) => {
+                          setField("hotel", e.target.value);
+                          setLocMsg(null);
+                        }}
+                        placeholder="Hotel name, or paste a map link"
+                        className={`${input} min-w-0 flex-1 basis-full sm:basis-0`}
+                      />
+                      <button type="button" onClick={fillMyLocation} className={mapBtn}>
+                        <FaCrosshairs className="size-4" aria-hidden="true" />
+                        Use my location
+                      </button>
+                      <a
+                        href="https://www.google.com/maps"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={mapBtn}
+                      >
+                        <FaMapMarkerAlt className="size-4" aria-hidden="true" />
+                        Open map
+                      </a>
+                    </div>
+                    <p
+                      role="status"
+                      aria-live="polite"
+                      className={`mt-1.5 font-inter text-xs ${
+                        locMsg
+                          ? locColor[locMsg.kind]
+                          : /^https?:\/\//i.test(form.hotel.trim())
+                            ? locColor.ok
+                            : locColor.info
+                      }`}
+                    >
+                      {locMsg
+                        ? locMsg.text
+                        : /^https?:\/\//i.test(form.hotel.trim())
+                          ? "Map link added. We will use it to find your pickup point."
+                          : "Type the hotel name, or paste a link from Google Maps, Apple Maps or Petal Maps. \"Use my location\" works best on a phone."}
+                    </p>
+                  </Field>
+                </div>
               )}
             </div>
 
@@ -942,7 +1028,7 @@ function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex justify-between gap-6 py-2.5">
       <dt className="text-[#7a6550]">{k}</dt>
-      <dd className="text-right font-medium text-[#2b1d10]">{v}</dd>
+      <dd className="min-w-0 break-all text-right font-medium text-[#2b1d10]">{v}</dd>
     </div>
   );
 }
