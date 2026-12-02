@@ -9,7 +9,9 @@ import {
   hasDuration,
   hasType,
   isService,
+  normalizeDuration,
   services,
+  DURATION_LABEL,
   type Duration,
   type Line,
   type ServiceKey,
@@ -56,12 +58,13 @@ export function buildQuote(sel: Selection): Quote | null {
   if (!isService(sel.service) || !hasType(sel.service, sel.type)) return null;
 
   const svc = services[sel.service];
+  const duration = normalizeDuration(sel.type, sel.duration);
   const guests = svc.hasGuests ? clamp(sel.guests, 1, MAX_GUESTS) : 1;
   const period = svc.periodLabel ? clamp(sel.period, 1, MAX_PERIOD) : 1;
   const periodWord = svc.periodLabel === "Nights" ? "night" : "day";
   const plural = (n: number) => (n === 1 ? "" : "s");
 
-  const lines: QuoteLine[] = getLines(sel.service, sel.type, sel.duration).map((l) => {
+  const lines: QuoteLine[] = getLines(sel.service, sel.type, duration).map((l) => {
     const raw = Number(sel.extras?.[l.key] ?? 0);
     const qty = hasQty(l)
       ? l.required
@@ -103,7 +106,7 @@ export function buildQuote(sel: Selection): Quote | null {
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
   const baseLabel = svc.types.find((t) => t.slug === sel.type)?.label ?? sel.type;
   const typeLabel = hasDuration(sel.service, sel.type)
-    ? `${baseLabel} (${sel.duration === "full" ? "Full day" : "Half day"})`
+    ? `${baseLabel} (${DURATION_LABEL[duration]})`
     : baseLabel;
 
   return {
