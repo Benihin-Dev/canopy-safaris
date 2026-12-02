@@ -1,6 +1,7 @@
+import { fromLabel } from "@/data/prices";
+
 export type SafariPackage = {
   slug: string;
-  // card + slider
   badge: string;
   title: string; // first word = big, the rest = small grey on the card
   tagline: string;
@@ -126,7 +127,7 @@ export const packages: SafariPackage[] = [
     duration: "Half / Full day",
     groupSize: "1 – 6 guests",
     bestTime: "All year",
-    price: "From $120",
+    price: fromLabel("kumana-safari"),
     overview: "Discover the natural beauty and incredible wildlife of **Kumana National Park** with an unforgettable safari experience. Known for its rich biodiversity, diverse birdlife and exciting wildlife encounters, Kumana offers a rewarding experience in a peaceful and less crowded setting. Choose between our **Half-Day and Full-Day Safari** options to suit your preferences. Enhance your adventure with flexible meal options, including breakfast, lunch, snacks and beverages, along with complimentary bottled drinking water. With flexible packages and competitive rates, enjoy a comfortable and memorable safari experience tailored to your preferences.",
     included: [
       "4×4 Safari Jeep",
@@ -160,7 +161,7 @@ export const packages: SafariPackage[] = [
     duration: "Evening · 4 hrs",
     groupSize: "1 – 6 guests",
     bestTime: "All year",
-    price: "From $95",
+    price: fromLabel("night-safari"),
     overview:
       "Experience the beauty of Sri Lanka's eastern wilderness with an unforgettable Night Safari adventure. Begin your evening at **Elephant Rock**, enjoying breathtaking sunset views over the **ocean** and **lagoon**. As night falls, venture into the surrounding **Kumana National Park** buffer zone for a unique night safari, where you can explore the wilderness and discover nocturnal wildlife. To make your evening even more special, enjoy an optional bonfire dinner upon request, surrounded by the peaceful atmosphere of the night sky.",
     included: ["4×4 Safari Jeep", "Local Safari Guide", "Bottled Drinking Water"],
@@ -193,7 +194,7 @@ export const packages: SafariPackage[] = [
     duration: "5 Hours",
     groupSize: "1 – 6 guests",
     bestTime: "All year",
-    price: "From $150",
+    price: fromLabel("adventure-safari"),
     overview:
       "Discover the perfect blend of nature, adventure and exploration with our unforgettable Adventure Safari experience. Enjoy a scenic hike up Kudumbigala Mountain, offering breathtaking views of the ocean, Kumana National Park and Yala National Park. Experience the thrill of ocean surfing at Peanut Farm, one of the area's beautiful coastal destinations. As evening falls, embark on a Night Safari in the Kumana National Park buffer zone, discovering nocturnal wildlife and experiencing the wilderness after dark.",
     included: [
@@ -233,7 +234,7 @@ export const packages: SafariPackage[] = [
     duration: "Half / Full day",
     groupSize: "1 – 6 guests",
     bestTime: "All year",
-    price: "On request",
+    price: fromLabel("wilpattu-safari"),
     overview:
       "Discover the natural beauty and incredible wildlife of **Wilpattu National Park** with an unforgettable safari experience. Known as Sri Lanka's largest national park, Wilpattu features vast wilderness, dense forests, natural lakes and diverse wildlife, offering a peaceful and immersive safari experience. Our safaris operate through the **Hunuwilagama Entrance**, providing access to explore the park's remarkable landscapes and wildlife. Choose between our **Half-Day or Full-Day Safari** options to suit your preferences. Enhance your adventure with flexible meal options, including breakfast, lunch, snacks and beverages, along with complimentary bottled drinking water. With flexible packages and competitive pricing, enjoy a comfortable and memorable safari experience tailored to your preferences.",
     included: [
@@ -264,7 +265,7 @@ export const packages: SafariPackage[] = [
     duration: "Half / Full day",
     groupSize: "1 – 6 guests",
     bestTime: "All year",
-    price: "On request",
+    price: fromLabel("yala-safari"),
     overview:
       "Discover the natural beauty and incredible wildlife of **Yala National Park** with an unforgettable safari experience. Renowned as one of Sri Lanka's most iconic wildlife destinations, Yala is particularly famous for its leopard sightings, diverse wildlife and stunning natural landscapes. Choose between our **Half-Day or Full-Day Safari** options to suit your preferences. Enhance your adventure with flexible meal options, including breakfast, lunch, snacks and beverages, along with complimentary bottled drinking water. With flexible packages and competitive pricing, enjoy a comfortable and memorable safari experience tailored to your preferences.",
     included: [
@@ -295,7 +296,7 @@ export const packages: SafariPackage[] = [
     duration: "3 hrs / 6 hrs / Full day",
     groupSize: "1 – 6 guests",
     bestTime: "All year",
-    price: "On request",
+    price: fromLabel("udawalawe-safari"),
     overview:
       "Discover the natural beauty and incredible wildlife of **Udawalawe National Park** with an unforgettable safari experience. Famous for its large elephant population and frequent elephant sightings, Udawalawe offers wonderful opportunities to observe these majestic animals in their natural habitat. Choose between our **Half-Day or Full-Day Safari** options to suit your preferences. Enhance your adventure with flexible meal options, including breakfast, lunch, snacks and beverages, along with complimentary bottled drinking water. With flexible packages and competitive pricing, enjoy a comfortable and memorable safari experience tailored to your preferences.",
     included: [
