@@ -27,7 +27,7 @@ export const camping: Camping = {
   duration: "1+ nights",
   groupSize: "Up to 4 guests",
   bestTime: "March to April",
-  price: `$${CAMPING_PRICES.tentPerGuestPerNight}`, // from prices.ts
+  price: `$${CAMPING_PRICES["tent-stay"].tent}`, // from prices.ts
   overview:
     "Spend a night **under the stars** in a comfortable tent. Your tent is set up with beds and bedding, dinner is shared by the campfire, and a safari takes you into Kumana National Park. A simple, comfortable way to feel the park at its quietest.",
   highlights: [
