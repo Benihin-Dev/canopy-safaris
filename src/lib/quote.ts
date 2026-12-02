@@ -138,8 +138,10 @@ export function buildQuote(sel: Selection): Quote | null {
     };
   });
 
-  /* PARK SAFARIS: entrance ticket + service charge (per jeep) + VAT on both.
-     The private jeep and the other extras are outside this VAT. */
+  /* PARK SAFARIS: ONE "Entrance ticket" line.
+     Its price already includes the service charge (per jeep) and the VAT,
+     so the guest sees a single amount. The private jeep and the other
+     extras are outside this price. */
   const park = sel.service === "safari" ? parkOf(sel.type) : undefined;
   const entrance = !!park && sel.entrance !== false;
   const tickets = park && entrance ? clampTickets(guests, sel.tickets) : null;
@@ -156,27 +158,9 @@ export function buildQuote(sel: Selection): Quote | null {
       required: false,
       qty: entrance ? guests : 0,
       detail: tickets
-        ? `${tickets.full} full x ${money(park.full)}, ${tickets.half} half x ${money(park.half)}, ${tickets.free} under 5 (free)`
+        ? `${tickets.full} full, ${tickets.half} half, ${tickets.free} under 5 (free)`
         : "Not included",
-      amount: ticketTotal,
-    });
-    parkLines.push({
-      key: "service",
-      label: "Service charge",
-      included: true,
-      required: true,
-      qty: jeeps,
-      detail: `${jeeps} jeep${plural(jeeps)} x ${money(SERVICE_PER_JEEP + DRIVER_AND_JEEP_PER_JEEP)}`,
-      amount: serviceTotal,
-    });
-    parkLines.push({
-      key: "vat",
-      label: `VAT ${Math.round(VAT_RATE * 100)}%`,
-      included: true,
-      required: true,
-      qty: 1,
-      detail: "On the entrance ticket and service charge",
-      amount: round2((ticketTotal + serviceTotal) * VAT_RATE),
+      amount: entrance ? round2((ticketTotal + serviceTotal) * (1 + VAT_RATE)) : 0,
     });
   }
 
