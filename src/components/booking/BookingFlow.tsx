@@ -20,8 +20,8 @@ import {
   FaPaw,
   FaPlus,
 } from "react-icons/fa";
+import { FALLBACK_LKR_RATE } from "@/data/prices";
 import {
-  FALLBACK_RATE,
   MAX_GUESTS,
   MAX_PERIOD,
   PAYMENT_NOTE,
@@ -30,6 +30,7 @@ import {
   hasType,
   isService,
   normalizeDuration,
+  parkOf,
   durationOptions,
   DURATION_LABEL,
   services,
@@ -38,7 +39,13 @@ import {
   type ServiceKey,
   type TypeOption,
 } from "@/data/booking";
-import { buildQuote, hasQty, money, type Quote } from "@/lib/quote";
+import {
+  buildQuote,
+  clampTickets,
+  hasQty,
+  money,
+  type Quote,
+} from "@/lib/quote";
 
 const ICONS = {
   safari: FaPaw,
@@ -48,6 +55,7 @@ const ICONS = {
 
 type Form = {
   name: string;
+  passport: string; // rental only
   email: string;
   whatsapp: string;
   date: string;
@@ -55,7 +63,9 @@ type Form = {
   note: string;
   website: string; // honeypot, must stay empty
 };
-type Errors = Partial<Record<"date" | "name" | "email" | "whatsapp", string>>;
+type Errors = Partial<
+  Record<"date" | "name" | "passport" | "email" | "whatsapp", string>
+>;
 type Status = "idle" | "sending" | "sent" | "error";
 
 const card =
@@ -125,6 +135,7 @@ function Flow({
   const [duration, setDuration] = useState<Duration>("half");
   const [form, setForm] = useState<Form>({
     name: "",
+    passport: "",
     email: "",
     whatsapp: "",
     date: "",
@@ -137,7 +148,10 @@ function Flow({
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
   const [ref, setRef] = useState("");
-  const [rate, setRate] = useState(FALLBACK_RATE);
+  const [rate, setRate] = useState(FALLBACK_LKR_RATE); // used only if the live rate fails
+  const [liveRate, setLiveRate] = useState(false);
+  const [entrance, setEntrance] = useState(true); // park entrance ticket ticked by default
+  const [tix, setTix] = useState({ full: 2, half: 0 }); // the rest are under 5 (free)
   const [locMsg, setLocMsg] = useState<LocMsg | null>(null);
      
   const topRef = useRef<HTMLDivElement>(null);
@@ -156,7 +170,10 @@ function Flow({
     fetch("/api/rate")
       .then((r) => r.json())
       .then((d) => {
-        if (!off && d?.rate > 0) setRate(d.rate);
+        if (!off && d?.rate > 0) {
+          setRate(d.rate);
+          setLiveRate(!!d.live);
+        }
       })
       .catch(() => {});
     return () => {
@@ -182,12 +199,20 @@ function Flow({
   const quote: Quote | null = useMemo(
     () =>
       service && type
-        ? buildQuote({ service, type, guests, period, extras, duration })
+        ? buildQuote({
+            service,
+            type,
+            guests,
+            period,
+            extras,
+            duration,
+            entrance,
+            tickets: tix,
+          })
         : null,
-    [service, type, guests, period, extras, duration],
+    [service, type, guests, period, extras, duration, entrance, tix],
   );
   const lkr = quote ? Math.round((quote.total * rate) / 100) * 100 : 0;
-  const timed = !!service && hasDuration(service, type);
   const dur = normalizeDuration(type, duration);
   const durationLabel = DURATION_LABEL[dur];
    
@@ -198,6 +223,8 @@ function Flow({
     setType(services[k].types.length === 1 ? services[k].types[0].slug : null);
     setExtras({});
     setGuests(2);
+    setTix({ full: 2, half: 0 });
+    setEntrance(true);
     setPeriod(1);
     setPickError("");
   };
@@ -224,7 +251,39 @@ function Flow({
       }
       return out;
     });
+    /* new guests start as full tickets (only if everyone already had a ticket);
+       fewer guests remove half tickets first, then full tickets */
+    setTix((prev) => {
+      let { full, half } = prev;
+      if (next > guests) {
+        if (full + half === guests) full += next - guests;
+      } else {
+        let over = full + half - next;
+        if (over > 0) {
+          const cut = Math.min(half, over);
+          half -= cut;
+          over -= cut;
+          full -= over;
+        }
+      }
+      return { full, half };
+    });
     setGuests(next);
+  };
+
+  /* park entrance tickets: full (12+), half (5 to 11), under 5 is free */
+  const park = service === "safari" ? parkOf(type) : undefined;
+  const t3 = clampTickets(guests, tix);
+  const changeTix = (k: "full" | "half" | "free", d: number) => {
+    let { full, half } = t3;
+    if (k === "full") full = Math.max(0, Math.min(guests - half, full + d));
+    else if (k === "half") half = Math.max(0, Math.min(guests - full, half + d));
+    else if (d > 0) {
+      /* one more child under 5 = one fewer ticket */
+      if (half > 0) half -= 1;
+      else if (full > 0) full -= 1;
+    } else if (t3.free > 0) full += 1;
+    setTix({ full, half });
   };
 
   const toggleExtra = (key: string, qtyLine: boolean) =>
@@ -294,6 +353,8 @@ function Flow({
     if (!form.date) e.date = "Choose a date";
     else if (form.date < today) e.date = "Choose today or a later date";
     if (!form.name.trim()) e.name = "Enter your name";
+    if (service === "rental" && form.passport.trim().length < 5)
+      e.passport = "Enter your passport number";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       e.email = "Enter a valid email";
     if (form.whatsapp.replace(/\D/g, "").length < 8)
@@ -307,6 +368,7 @@ function Flow({
     const order = [
       ["date", "b-date"],
       ["name", "b-name"],
+      ["passport", "b-passport"],
       ["email", "b-email"],
       ["whatsapp", "b-wa"],
     ] as const;
@@ -581,6 +643,23 @@ function Flow({
                   className={input}
                 />
               </Field>
+              {service === "rental" && (
+                <Field
+                  label="Passport number"
+                  error={errors.passport}
+                  htmlFor="b-passport"
+                >
+                  <input
+                    id="b-passport"
+                    type="text"
+                    autoComplete="off"
+                    value={form.passport}
+                    onChange={(e) => setField("passport", e.target.value)}
+                    placeholder="Passport number"
+                    className={input}
+                  />
+                </Field>
+              )}
               <Field label="Email" error={errors.email} htmlFor="b-email">
                 <input
                   id="b-email"
@@ -661,7 +740,11 @@ function Flow({
                   rows={3}
                   value={form.note}
                   onChange={(e) => setField("note", e.target.value)}
-                  placeholder="Allergies, special requests"
+                  placeholder={
+                    service === "rental"
+                      ? "Special requests"
+                      : "Allergies, special requests"
+                  }
                   className={input}
                 />
               </Field>
@@ -680,6 +763,51 @@ function Flow({
                 />
               </label>
             </div>
+
+            {/* park entrance ticket: ticked by default, guests can untick it */}
+            {park && (
+              <div className="mt-10">
+                <label className="flex cursor-pointer items-center gap-3 font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
+                  <input
+                    type="checkbox"
+                    checked={entrance}
+                    onChange={(e) => setEntrance(e.target.checked)}
+                    className="size-4 cursor-pointer accent-[#a15f21]"
+                  />
+                  Entrance ticket ({park.park})
+                </label>
+                <p className="font-inter text-sm text-[#7a6550]">
+                  Full ticket for age 12 and over, half ticket for age 5 to 11,
+                  and no ticket for children under 5. Untick if you already
+                  have your own tickets.
+                </p>
+                {entrance && (
+                  <div className="mt-3 grid gap-5 sm:grid-cols-3">
+                    <Counter
+                      label={`Full ticket (${money(park.full)})`}
+                      value={t3.full}
+                      min={0}
+                      max={guests - t3.half}
+                      onChange={(d) => changeTix("full", d)}
+                    />
+                    <Counter
+                      label={`Half ticket, age 5 to 11 (${money(park.half)})`}
+                      value={t3.half}
+                      min={0}
+                      max={guests - t3.full}
+                      onChange={(d) => changeTix("half", d)}
+                    />
+                    <Counter
+                      label="Under 5 (free)"
+                      value={t3.free}
+                      min={0}
+                      max={guests}
+                      onChange={(d) => changeTix("free", d)}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* included and optional */}
             <h3 className="mt-10 font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
@@ -775,7 +903,7 @@ function Flow({
           </div>
 
           <aside className="lg:sticky lg:top-28">
-            <PriceSummary quote={quote} rate={rate} />
+            <PriceSummary quote={quote} rate={rate} live={liveRate} />
           </aside>
         </div>
       )}
@@ -802,6 +930,9 @@ function Flow({
                 {timed && <Row k="Duration" v={durationLabel} />}
                 {svc.periodLabel && <Row k={svc.periodLabel} v={String(period)} />}
                 <Row k="Name" v={form.name.trim()} />
+                {service === "rental" && (
+                  <Row k="Passport" v={form.passport.trim()} />
+                )}
                 <Row k="Email" v={form.email.trim()} />
                 <Row k="WhatsApp" v={form.whatsapp.trim()} />
                 {form.hotel.trim() && <Row k="Pickup" v={form.hotel.trim()} />}
@@ -839,6 +970,7 @@ function Flow({
               </div>
               <p className="text-right font-inter text-xs text-[#7a6550]">
                 about Rs {lkr.toLocaleString("en-US")}
+                {liveRate ? "" : " (estimated rate)"}
               </p>
               <p className="mt-4 font-inter text-[11px] leading-4 text-[#9a8a77]">
                 Every cost is listed above. There are no other charges. Rupee price is
@@ -1033,7 +1165,17 @@ function Row({ k, v }: { k: string; v: string }) {
   );
 }
 
-function PriceSummary({ quote, rate }: { quote: Quote; rate: number }) {
+}
+
+function PriceSummary({
+  quote,
+  rate,
+  live,
+}: {
+  quote: Quote;
+  rate: number;
+  live: boolean;
+}) {
   const lkr = Math.round((quote.total * rate) / 100) * 100;
   const svc = services[quote.service];
   return (
@@ -1073,6 +1215,7 @@ function PriceSummary({ quote, rate }: { quote: Quote; rate: number }) {
       </div>
       <p className="text-right font-inter text-xs text-[#7a6550]">
         about Rs {lkr.toLocaleString("en-US")}
+        {live ? "" : " (estimated rate)"}
       </p>
       <p className="mt-4 font-inter text-[11px] leading-4 text-[#9a8a77]">
         Every cost is listed above. There are no other charges. Rupee price is
