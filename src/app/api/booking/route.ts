@@ -6,7 +6,14 @@
    The Apps Script address and the secret stay on the server (.env.local). */
 
 import { NextResponse } from "next/server";
-import { MAX_GUESTS, MAX_PERIOD, hasType, isService, services } from "@/data/booking";
+import {
+  MAX_GUESTS,
+  MAX_PERIOD,
+  hasType,
+  isService,
+  normalizeDuration,
+  services,
+} from "@/data/booking";
 import { buildQuote } from "@/lib/quote";
 
 const SCRIPT_URL = process.env.BOOKING_SCRIPT_URL;
@@ -70,7 +77,7 @@ export async function POST(req: Request) {
     }
   }
 
-  const duration = body.duration === "full" ? "full" : "half";
+  const duration = normalizeDuration(type, text(body.duration, 10));
   const quote = buildQuote({ service, type, guests, period, extras, duration });
   if (!quote) return fail("Choose what you would like to book.");
 
