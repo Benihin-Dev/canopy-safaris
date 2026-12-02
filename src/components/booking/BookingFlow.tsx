@@ -27,6 +27,9 @@ import {
   hasDuration,
   hasType,
   isService,
+  normalizeDuration,
+  durationOptions,
+  DURATION_LABEL,
   services,
   type Duration,
   type Service,
@@ -173,7 +176,8 @@ function Flow({
   );
   const lkr = quote ? Math.round((quote.total * rate) / 100) * 100 : 0;
   const timed = !!service && hasDuration(service, type);
-  const durationLabel = duration === "full" ? "Full day" : "Half day";
+  const dur = normalizeDuration(type, duration);
+  const durationLabel = DURATION_LABEL[dur];
    
   /* ---------------------------- handlers ---------------------------- */
   const pickService = (k: ServiceKey) => {
@@ -493,12 +497,15 @@ function Flow({
                 <Field label="Safari duration" htmlFor="b-duration">
                   <select
                     id="b-duration"
-                    value={duration}
+                    value={dur}
                     onChange={(e) => setDuration(e.target.value as Duration)}
                     className={`${input} cursor-pointer`}
                   >
-                    <option value="half">Half day</option>
-                    <option value="full">Full day</option>
+                    {durationOptions(type).map((o) => (
+                      <option key={o} value={o}>
+                        {DURATION_LABEL[o]}
+                      </option>
+                    ))}
                   </select>
                 </Field>
               )}
