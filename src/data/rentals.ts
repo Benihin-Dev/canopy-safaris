@@ -1,14 +1,25 @@
+import { RENTAL_PRICES } from "@/data/prices";
+
+/* price, priceUsd and priceUnit all come from src/data/prices.ts */
+const p = (slug: string) => {
+  const r = RENTAL_PRICES[slug];
+  return {
+    price: r.usd === null ? "" : `$${r.usd}`,
+    priceUsd: r.usd,
+    priceUnit: r.unit,
+  };
+};
+
 export type Rental = {
   slug: string;
-  // slider + listing card
   ribbon: string;
   badge: string;
   title: string;
   sub: string;
   desc: string;
   img: string;
-  price: string; // "$12" (pages append "/ day")
-  priceLkr: number | null; // rupees per day (or per trip); null hides it from booking
+  price: string; // "$12" (pages append "/ day"), made from prices.ts
+  priceUsd: number | null; // null = on request, hides it from booking
   priceUnit?: "day" | "trip"; // defaults to "day"
   features: string[];
   cta: string;
@@ -29,9 +40,7 @@ export const rentals: Rental[] = [
     sub: "Explore at Your Own Pace",
     desc: "Explore Arugam Bay, nearby beaches and local attractions with the freedom of a scooter.",
     img: "/images/rental/scooter1.jpg",
-    price: "$12",
-    priceLkr: 3600,
-    priceUnit: "day",
+    ...p("scooter-one"),
     features: ["Flexible and convenient travel", "Ideal for rentals of up to 3 days"],
     cta: "Book now",
     overview: "Explore Arugam Bay, its beautiful beaches and nearby attractions at your own pace with our convenient scooter rental service. Ideal for short stays, this option offers a flexible and comfortable way to discover the area, enjoy local experiences and travel independently during your visit.",
@@ -66,9 +75,7 @@ export const rentals: Rental[] = [
     sub: "More Days, More Adventures",
     desc: "Enjoy extended scooter rentals at a better daily rate while exploring at your own pace.",
     img: "/images/rental/scooter2.jpg",
-    price: "$10",
-    priceLkr: 3000,
-    priceUnit: "day",
+    ...p("scooter-two"),
     features: ["Perfect for extended stays", "Greater value for longer rentals"],
     cta: "Book now",
     overview: "Explore Arugam Bay and its surrounding attractions with the freedom and flexibility of an extended scooter rental. Perfect for stays of more than 3 days, enjoy special rental rates with better daily value, giving you more time to discover beautiful beaches, local attractions and hidden gems at your own pace.",
@@ -103,9 +110,7 @@ export const rentals: Rental[] = [
     sub: "Your Journey, Your Way",
     desc: "Discover Arugam Bay and nearby destinations with the freedom of your own tuk-tuk, effortlessly.",
     img: "/images/rental/tuktuk1.jpg",
-    price: "$18",
-    priceLkr: 5000,
-    priceUnit: "day",
+    ...p("tuktuk-one"),
     features: ["Convenient daily rental", "Ideal for independent travel"],
     cta: "Book now",
     overview: "Discover Arugam Bay, its beautiful beaches and surrounding destinations with the freedom of your own tuk-tuk. Enjoy a unique and flexible way to explore local attractions, visit nearby villages and experience the area at your own pace. Perfect for travellers seeking convenience, independence and an authentic local travel experience.",
@@ -140,9 +145,7 @@ export const rentals: Rental[] = [
     sub: "Chase the Sunset",
     desc: "Enjoy breathtaking sunset views at Elephant Rock and create unforgettable coastal memories.",
     img: "/images/rental/tuktuk2.jpg",
-    price: "$12",
-    priceLkr: 3600,
-    priceUnit: "trip",
+    ...p("tuktuk-two"),
     features: ["Visit Elephant Rock", "Enjoy beautiful sunset views"],
     cta: "Book now",
     overview: "Experience the beauty of Arugam Bay with a memorable sunset visit to Elephant Rock. Enjoy a scenic journey to one of the area's most picturesque coastal viewpoints, where you can take in stunning ocean views and the peaceful atmosphere as the sun sets over the horizon. Perfect for couples, friends and nature lovers.",
@@ -177,9 +180,7 @@ export const rentals: Rental[] = [
     sub: "Easy Rides Between Two Destinations",
     desc: "Travel comfortably between Arugam Bay and Whisky Point with our convenient tuk-tuk service.",
     img: "/images/rental/tuktuk3.jpg",
-    price: "$8",
-    priceLkr: 2000,
-    priceUnit: "trip",
+    ...p("tuktuk-three"),
     features: ["Arugam Bay to Whisky Point", "Whisky Point to Arugam Bay"],
     cta: "Book now",
     overview: "Enjoy a convenient and comfortable tuk-tuk transfer between Arugam Bay and Whisky Point. Whether you're heading out to explore the coastline, enjoy the beach atmosphere or visit local attractions, our tuk-tuk service offers a simple and flexible way to travel between these popular destinations.",
@@ -214,9 +215,7 @@ export const rentals: Rental[] = [
     sub: "A Journey Designed Around You",
     desc: "Explore your preferred destinations with a customised tuk-tuk journey tailored to your requirements.",
     img: "/images/rental/tuktuk4.jpg",
-     price: "",
-     priceLkr: null,
-     priceUnit: "trip",
+    ...p("tuktuk-four"),
     features: ["Flexible travel arrangements", "Pricing based on your requirements"],
     cta: "Book now",
     overview: "Discover Arugam Bay and its surrounding attractions your way with a personalised tuk-tuk tour. Choose the destinations you wish to visit and enjoy a flexible journey tailored to your interests and schedule. Whether exploring beautiful beaches, local villages or hidden gems, create your own memorable experience at your own pace.",
