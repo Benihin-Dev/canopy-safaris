@@ -3,7 +3,6 @@
      /book                                         -> starts at step 1
      /book?service=safari&type=adventure-safari    -> section + type locked, starts at step 2
    service = safari | rental | camping, type = the slug from packages.ts / rentals.ts */
-
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -158,6 +157,7 @@ const [period, setPeriod] = useState(() =>
   const [entrance, setEntrance] = useState(true); // park entrance ticket ticked by default
   const [tix, setTix] = useState({ full: 2, half: 0 }); // the rest are under 5 (free)
   const [locMsg, setLocMsg] = useState<LocMsg | null>(null);
+  const [parkFee, setParkFee] = useState<number | undefined>();
      
   const topRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -201,6 +201,30 @@ const [period, setPeriod] = useState(() =>
     () => (service && type ? getLines(service, type, duration) : []),
     [service, type, duration],
   );
+       /* park fee from the Google Sheet (waits 0.4s after the last click) */
+  useEffect(() => {
+    if (service !== "safari" || !type || !entrance || !parkOf(type)) {
+      setParkFee(undefined);
+      return;
+    }
+    setParkFee(undefined);
+    const ctrl = new AbortController();
+    const id = setTimeout(() => {
+      fetch("/api/park-fee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type, guests, tickets: tix, date: form.date }),
+        signal: ctrl.signal,
+      })
+        .then((r) => r.json())
+        .then((d) => setParkFee(d?.ok ? d.total : undefined))
+        .catch(() => {});
+    }, 400);
+    return () => {
+      clearTimeout(id);
+      ctrl.abort();
+    };
+  }, [service, type, entrance, guests, tix, form.date]);
   const quote: Quote | null = useMemo(
     () =>
       service && type
@@ -213,9 +237,10 @@ const [period, setPeriod] = useState(() =>
             duration,
             entrance,
             tickets: tix,
+            parkFee,
           })
         : null,
-    [service, type, guests, period, extras, duration, entrance, tix],
+    [service, type, guests, period, extras, duration, entrance, tix, parkFee],
   );
   const lkr = quote ? Math.round((quote.total * rate) / 100) * 100 : 0;
   const timed = !!service && hasDuration(service, type);
@@ -445,7 +470,7 @@ const chooseType = (slug: string) => {
           email: form.email.trim(),
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) throw new Error(data?.error || "failed");
       setRef(data.ref);
       setStatus("sent");
@@ -678,7 +703,7 @@ const chooseType = (slug: string) => {
                   value={form.name}
                   onChange={(e) => setField("name", e.target.value)}
                   placeholder="Your name"
-                  className={`${input} ${errors.passport ? inputErr : ""}`}
+                  className={input}
                 />
               </Field>
               {service === "rental" && (
@@ -706,7 +731,7 @@ const chooseType = (slug: string) => {
                   value={form.email}
                   onChange={(e) => setField("email", e.target.value)}
                   placeholder="name@email.com"
-                  className={`${input} ${errors.passport ? inputErr : ""}`}
+                  className={input}
                 />
               </Field>
               <Field label="WhatsApp number" error={errors.whatsapp} htmlFor="b-wa">
@@ -717,7 +742,7 @@ const chooseType = (slug: string) => {
                   value={form.whatsapp}
                   onChange={(e) => setField("whatsapp", e.target.value)}
                   placeholder="+94 77 123 4567"
-                  className={`${input} ${errors.passport ? inputErr : ""}`}
+                  className={input}
                 />
               </Field>
               {service !== "rental" && (
@@ -783,7 +808,7 @@ const chooseType = (slug: string) => {
                       ? "Special requests"
                       : "Allergies, special requests"
                   }
-                  className={`${input} ${errors.passport ? inputErr : ""}`}
+                  className={input}
                 />
               </Field>
             </div>
