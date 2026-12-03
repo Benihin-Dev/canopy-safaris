@@ -85,7 +85,7 @@ export const VAT_RATE = 0.18;
    simply never shown, so you can leave it as it is.
    ALL NUMBERS BELOW ARE PLACEHOLDERS (sharedJeep 15): CHANGE THEM.
    ===================================================================== */
-export const SHARED_JEEP_UNIT: "guest" | "jeep" = "guest"; // "guest" = x guests, "jeep" = x jeeps
+export const SHARED_JEEP_UNIT: "guest" | "jeep" = "jeep"; // "guest" = x guests, "jeep" = x jeeps
 
 export type SafariPrices = {
   sharedJeep: number;
@@ -205,10 +205,10 @@ export type RentalPrice = {
 };
 
 export const RENTAL_PRICES: Record<string, RentalPrice> = {
-  "scooter-one": { usd: 12, unit: "day", helmet: 1, hotelDelivery: 1 },
-  "scooter-two": { usd: 10, unit: "day", helmet: 1, hotelDelivery: 1 },
-  "tuktuk-one": { usd: 18, unit: "day" },
-  "tuktuk-two": { usd: 12, unit: "trip" },
+  "scooter-one": { usd: 7.5, unit: "day", helmet: 1, hotelDelivery: 1 },
+  "scooter-two": { usd: 6, unit: "day", helmet: 1, hotelDelivery: 1 },
+  "tuktuk-one": { usd: 15, unit: "day" },
+  "tuktuk-two": { usd: 10, unit: "trip" },
   "tuktuk-three": { usd: 8, unit: "trip" },
   "tuktuk-four": { usd: null, unit: "trip" },
 };
@@ -235,7 +235,7 @@ export type CampingPrice = {
 export const CAMPING_PRICES: Record<string, CampingPrice> = {
   /* ---------- TENT STAY (Kumana) ---------- */
   "tent-stay": {
-    tent: 25,
+    tent: 250,
     dinner: 10,
     breakfast: 5,
     birdwatchWalk: 8,
