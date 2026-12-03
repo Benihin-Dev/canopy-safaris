@@ -150,7 +150,7 @@ export const services: Record<ServiceKey, Service> = {
       {
         key: "jeep",
         label: "Private safari",
-        hint: "One jeep for every 6 guests.",
+        hint: "Your own jeep, no other guests.",
         price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "jeep",
       },
