@@ -12,9 +12,11 @@ import {
   hasType,
   isService,
   normalizeDuration,
+  parkOf,
   services,
 } from "@/data/booking";
-import { buildQuote } from "@/lib/quote";
+import { buildQuote, clampTickets, jeepsFor } from "@/lib/quote";
+import { getParkFee } from "@/lib/parkFee";
 import { getRate } from "@/lib/rate";
 
 const SCRIPT_URL = process.env.BOOKING_SCRIPT_URL;
@@ -35,6 +37,9 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
+    return fail("Something went wrong. Please try again.");
+  }
+  if (!body || typeof body !== "object") {
     return fail("Something went wrong. Please try again.");
   }
 
@@ -60,14 +65,18 @@ export async function POST(req: Request) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Enter a valid email.");
   if (whatsapp.replace(/\D/g, "").length < 8) return fail("Enter your WhatsApp number.");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail("Choose a date.");
+  const d = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== date) {
+    return fail("Choose a valid date.");
+  }
 
   /* today in Sri Lanka, so a guest booking early morning is not rejected */
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Colombo" });
   if (date < today) return fail("Choose a date that is today or later.");
 
   const svc = services[service];
-  const guests = Number(body.guests);
-  const period = Number(body.period);
+  const guests = Math.floor(Number(body.guests));
+  const period = Math.floor(Number(body.period));
   if (svc.hasGuests && !(guests >= 1 && guests <= MAX_GUESTS)) {
     return fail(`Guests must be between 1 and ${MAX_GUESTS}.`);
   }
@@ -86,10 +95,28 @@ export async function POST(req: Request) {
   const tk = (body.tickets ?? {}) as Record<string, unknown>;
   const tf = Number(tk.full);
   const th = Number(tk.half);
+  const park = service === "safari" ? parkOf(type) : undefined;
+  let parkFee: number | undefined;
+  if (park && body.entrance !== false) {
+    const g = Math.floor(guests);
+    const t = clampTickets(
+      g,
+      Number.isFinite(tf) && Number.isFinite(th) ? { full: tf, half: th } : undefined,
+    );
+    parkFee =
+      (await getParkFee({
+        park: park.park,
+        date,
+        full: t.full,
+        half: t.half,
+        jeeps: jeepsFor(g),
+      })) ?? undefined;
+  }
   const quote = buildQuote({
     service,
     type,
     guests,
+    parkFee,
     period,
     extras,
     duration,
@@ -131,13 +158,15 @@ export async function POST(req: Request) {
         rateIsEstimate: !live, // true = live rate was not available, rupees are estimated
       }),
       cache: "no-store",
+      signal: AbortSignal.timeout(20000),
     });
 
     const data = await res.json();
     if (!data?.ok) throw new Error(data?.error || "script error");
 
     return NextResponse.json({ ok: true, ref: data.ref });
-  } catch {
+  } catch (err) {
+    console.error("Booking send failed:", err);
     return fail(
       "We could not send your booking. Please try again or message us on WhatsApp.",
       502,
