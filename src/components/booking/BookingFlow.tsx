@@ -20,12 +20,7 @@ import {
   FaPaw,
   FaPlus,
 } from "react-icons/fa";
-import {
-  FALLBACK_LKR_RATE,
-  SERVICE_PER_JEEP,
-  VAT_RATE,
-  VEHICLE_PER_JEEP,
-} from "@/data/prices";
+import { FALLBACK_LKR_RATE } from "@/data/prices";
 import {
   MAX_GUESTS,
   MAX_PERIOD,
@@ -683,7 +678,7 @@ const chooseType = (slug: string) => {
                   value={form.name}
                   onChange={(e) => setField("name", e.target.value)}
                   placeholder="Your name"
-                  className={`${input} ${errors.name ? inputErr : ""}`}
+                  className={`${input} ${errors.passport ? inputErr : ""}`}
                 />
               </Field>
               {service === "rental" && (
@@ -699,7 +694,7 @@ const chooseType = (slug: string) => {
                     value={form.passport}
                     onChange={(e) => setField("passport", e.target.value)}
                     placeholder="Passport number"
-                    className={`${input} ${errors.name ? inputErr : ""}`}
+                    className={`${input} ${errors.passport ? inputErr : ""}`}
                   />
                 </Field>
               )}
@@ -711,7 +706,7 @@ const chooseType = (slug: string) => {
                   value={form.email}
                   onChange={(e) => setField("email", e.target.value)}
                   placeholder="name@email.com"
-                  className={`${input} ${errors.name ? inputErr : ""}`}
+                  className={`${input} ${errors.passport ? inputErr : ""}`}
                 />
               </Field>
               <Field label="WhatsApp number" error={errors.whatsapp} htmlFor="b-wa">
@@ -722,7 +717,7 @@ const chooseType = (slug: string) => {
                   value={form.whatsapp}
                   onChange={(e) => setField("whatsapp", e.target.value)}
                   placeholder="+94 77 123 4567"
-                  className={`${input} ${errors.name ? inputErr : ""}`}
+                  className={`${input} ${errors.passport ? inputErr : ""}`}
                 />
               </Field>
               {service !== "rental" && (
@@ -788,7 +783,7 @@ const chooseType = (slug: string) => {
                       ? "Special requests"
                       : "Allergies, special requests"
                   }
-                  className={`${input} ${errors.name ? inputErr : ""}`}
+                  className={`${input} ${errors.passport ? inputErr : ""}`}
                 />
               </Field>
             </div>
@@ -928,7 +923,7 @@ const chooseType = (slug: string) => {
                         <ul className="mt-2 ml-7 divide-y divide-[#d9c7a8]/50">
                           <TicketRow
                             title="Full ticket"
-                            sub={`Age 12 and over, ${money(park.full)}`}
+                            sub="Age 12 and over"
                             value={t3.full}
                             canMinus={t3.full > 0}
                             canPlus={t3.half + t3.free > 0}
@@ -936,7 +931,7 @@ const chooseType = (slug: string) => {
                           />
                           <TicketRow
                             title="Half ticket"
-                            sub={`Age 5 to 11, ${money(park.half)}`}
+                            sub="Age 5 to 11"
                             value={t3.half}
                             canMinus={t3.half > 0}
                             canPlus={t3.full + t3.free > 0}
@@ -950,25 +945,6 @@ const chooseType = (slug: string) => {
                             canPlus={t3.full + t3.half > 0}
                             onChange={(d) => changeTix("free", d)}
                           />
-                          {quote.entranceParts && (
-                            <>
-                              <FeeRow
-                                title="Service charge"
-                                sub={`${quote.jeeps} jeep${quote.jeeps === 1 ? "" : "s"} x ${money(SERVICE_PER_JEEP)}`}
-                                amount={quote.entranceParts.service}
-                              />
-                              <FeeRow
-                                title="Vehicle"
-                                sub={`${quote.jeeps} jeep${quote.jeeps === 1 ? "" : "s"} x ${money(VEHICLE_PER_JEEP)}`}
-                                amount={quote.entranceParts.vehicle}
-                              />
-                              <FeeRow
-                                title={`VAT ${Math.round(VAT_RATE * 100)}%`}
-                                sub="On tickets, service charge and vehicle"
-                                amount={quote.entranceParts.vat}
-                              />
-                            </>
-                          )}
                         </ul>
                       )}
                     </li>
