@@ -33,6 +33,7 @@ export type Selection = {
   duration?: Duration; // safari day trips: half or full
   entrance?: boolean; // park safaris: entrance ticket ticked (default true)
   tickets?: { full: number; half: number }; // the rest of the guests are under 5 (free)
+  parkFee?: number; // entrance total from the Google Sheet; if missing, the built-in maths is used
 };
 
 export type Tickets = { full: number; half: number; free: number };
@@ -181,7 +182,7 @@ export function buildQuote(sel: Selection): Quote | null {
       detail: tickets
         ? `${tickets.full} full, ${tickets.half} half, ${tickets.free} under 5 (free)`
         : "Not included",
-      amount: entrance ? all : 0,
+      amount: entrance ? (sel.parkFee ?? all) : 0,
     });
   }
 
