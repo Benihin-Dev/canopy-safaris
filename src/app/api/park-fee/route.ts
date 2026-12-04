@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { MAX_GUESTS, parkOf } from "@/data/booking";
-import { clampTickets, jeepsFor } from "@/lib/quote";
-import { getParkFee } from "@/lib/parkFee";
+import { clampTickets } from "@/lib/quote";
+import { getParkFeeForGroup } from "@/lib/parkFee";
 
 export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
@@ -15,12 +15,11 @@ export async function POST(req: Request) {
     guests,
     Number.isFinite(f) && Number.isFinite(h) ? { full: f, half: h } : undefined,
   );
-  const total = await getParkFee({
+  const total = await getParkFeeForGroup({
     park: park.park,
     date: String(b.date || ""),
     full: t.full,
     half: t.half,
-    jeeps: jeepsFor(guests),
   });
   return NextResponse.json(total === null ? { ok: false } : { ok: true, total });
 }
