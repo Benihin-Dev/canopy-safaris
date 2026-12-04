@@ -22,15 +22,8 @@
   --color-gold: var(--color-gold);
   --color-gold-soft: var(--color-gold-soft);
   --color-clay: var(--color-clay);
-  --font-fraunces: var(--font-fraunces);
-  --font-manrope: var(--font-manrope);
-  --font-playfairDisplay: var(--font-playfairDisplay);
   --font-poppins: var(--font-poppins);
-  --font-libertinus_Math: var(--font-libertinus_Math);
   --font-caveat: var(--font-caveat);
-  --font-geologica: var(--font-geologica);
-  --font-jakarta: var(--font-jakarta);
-  --font-yellowtail: var(--font-yellowtail);
   --font-bebas: var(--font-bebas);
   --font-inter: var(--font-inter);
 }
@@ -40,11 +33,7 @@ html {
 }
 
 body {
-  font-family: var(--font-fraunces), sans-serif;
-}
-
-.font-display {
-  font-family: var(--font-manrope), serif;
+  font-family: var(--font-inter), sans-serif;
 }
 
 ::selection {
