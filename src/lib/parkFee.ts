@@ -1,3 +1,4 @@
+import { splitJeeps } from "@/lib/quote";
 const SCRIPT_URL = process.env.PARK_FEE_SCRIPT_URL;
 const SECRET = process.env.PARK_FEE_SECRET;
 
@@ -26,4 +27,19 @@ export async function getParkFee(p: {
     console.error("Park fee request failed:", err);       // error log
     return null;
   }
+}
+/* one request to the sheet per jeep group (6 + 6 + 4 ...), then add them up */
+export async function getParkFeeForGroup(p: {
+  park: string;
+  date: string;
+  full: number;
+  half: number;
+}): Promise<number | null> {
+  const fees = await Promise.all(
+    splitJeeps({ full: p.full, half: p.half }).map((g) =>
+      getParkFee({ park: p.park, date: p.date, full: g.full, half: g.half, jeeps: 1 }),
+    ),
+  );
+  if (fees.some((f) => f === null)) return null;
+  return Math.round(fees.reduce<number>((s, f) => s + (f as number), 0) * 100) / 100;
 }
