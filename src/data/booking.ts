@@ -157,9 +157,9 @@ export const services: Record<ServiceKey, Service> = {
       {
         key: "guide",
         label: "Naturalist",
-        hint: "A guide who explains the wildlife.",
+        hint: "One naturalist per jeep.",
         price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
-        mode: "group",
+        mode: "jeep",
       },
       {
         key: "breakfast",
@@ -329,7 +329,7 @@ function priceFor(
     const p = SAFARI_PRICES[slug];
     if (!p) return undefined;
     switch (key) {
-      case "shared": return { price: p.sharedJeep };
+      case "shared": return { price: typeof p.sharedJeep === "number" ? p.sharedJeep : p.sharedJeep.full };
       case "water": return { price: p.water };
       case "pickup": return { price: p.hotelPickup };
       case "jeep": return { price: p.privateJeep };
@@ -387,6 +387,10 @@ export function getLines(
     .map((line) => {
       const o = priceFor(service, typeSlug, line.key);
       let price = o ? o.price : line.price;
+      if (service === "safari" && line.key === "shared") {
+        const s = SAFARI_PRICES[typeSlug]?.sharedJeep;
+        if (s && typeof s !== "number") price = s[duration] ?? s.full;
+      }
       const half = o ? o.half : line.halfPrice;
       if (timed && duration !== "full" && half !== undefined) {
         price = half;
