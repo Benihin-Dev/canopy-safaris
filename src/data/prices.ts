@@ -41,11 +41,11 @@ export const fromLabel = (slug: string) => {
    The slug is the safari slug from packages.ts.
    UDAWALAWE: these are placeholders (same as Yala). Put the real fees.
    --------------------------------------------------------------------- */
-export const PARK_FEES: Record<string, { park: string; full: number; half: number }> = {
-  "kumana-safari": { park: "Kumana", full: 12, half: 6 },
-  "yala-safari": { park: "Yala", full: 25, half: 15 },
-  "wilpattu-safari": { park: "Wilpattu", full: 25, half: 15 },
-  "udawalawe-safari": { park: "Udawalawe", full: 25, half: 15 },
+export const PARK_FEES: Record<string, { park: string }> = {
+  "kumana-safari": { park: "Kumana" },
+  "yala-safari": { park: "Yala" },
+  "wilpattu-safari": { park: "Wilpattu" },
+  "udawalawe-safari": { park: "Udawalawe" },
 };
 
 /* ---------------------------------------------------------------------
@@ -59,10 +59,7 @@ export const PARK_FEES: Record<string, { park: string; full: number; half: numbe
    In the booking card these three are listed under the ticket counters.
    --------------------------------------------------------------------- */
 export const JEEP_SEATS = 6;
-export const MAX_GUESTS = 24; // most guests one booking can have (24 = 4 jeeps)
-export const SERVICE_PER_JEEP = 10; // service charge, per jeep
-export const VEHICLE_PER_JEEP = 1.5; // vehicle charge, per jeep
-export const VAT_RATE = 0.18;
+export const MAX_GUESTS = 60; // most guests one booking can have (24 = 4 jeeps)
 
 /* =====================================================================
    SAFARI PRICES - ONE BLOCK PER SAFARI (booking form, USD)
@@ -88,7 +85,7 @@ export const VAT_RATE = 0.18;
 export const SHARED_JEEP_UNIT: "guest" | "jeep" = "jeep"; // "guest" = x guests, "jeep" = x jeeps
 
 export type SafariPrices = {
-  sharedJeep: number;
+  sharedJeep: number | { half?: number; h3?: number; h6?: number; full: number };
   water: number;
   hotelPickup: number;
   privateJeep: number;
@@ -142,7 +139,7 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- UDAWALAWE ---------- */
   "udawalawe-safari": {
-    sharedJeep: 15,
+    sharedJeep: { h3: 28, h6: 50, full: 70 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 15,
@@ -216,7 +213,7 @@ export const RENTAL_PRICES: Record<string, RentalPrice> = {
 /* =====================================================================
    CAMPING PRICES - ONE BLOCK PER STAY (USD)
    Used by: /camping page, home camping banner, booking form (Camping).
-   tent           per guest, per night (also shown as "$25" on the camping
+   tent           per guest, per night (also shown as "$250" on the camping
                   page and banner)
    dinner         per guest, per night (optional)
    breakfast      per guest, per night (optional)
