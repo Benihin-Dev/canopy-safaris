@@ -144,6 +144,7 @@ export async function POST(req: Request) {
       body: JSON.stringify({
         secret: SECRET,
         section: svc.label,
+        slug: type,
         type: quote.typeLabel,
         date,
         guests: svc.hasGuests ? quote.guests : "",
