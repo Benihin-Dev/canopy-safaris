@@ -15,8 +15,8 @@ import {
   parkOf,
   services,
 } from "@/data/booking";
-import { buildQuote, clampTickets, jeepsFor } from "@/lib/quote";
-import { getParkFee } from "@/lib/parkFee";
+import { buildQuote, clampTickets } from "@/lib/quote";
+import { getParkFeeForGroup } from "@/lib/parkFee";
 import { getRate } from "@/lib/rate";
 
 const SCRIPT_URL = process.env.BOOKING_SCRIPT_URL;
@@ -104,13 +104,17 @@ export async function POST(req: Request) {
       Number.isFinite(tf) && Number.isFinite(th) ? { full: tf, half: th } : undefined,
     );
     parkFee =
-      (await getParkFee({
+      (await getParkFeeForGroup({
         park: park.park,
         date,
         full: t.full,
         half: t.half,
-        jeeps: jeepsFor(g),
       })) ?? undefined;
+    if (parkFee === undefined)
+      return fail(
+        "We could not get the entrance ticket price right now. Please try again, or message us on WhatsApp.",
+        502,
+      );
   }
   const quote = buildQuote({
     service,
