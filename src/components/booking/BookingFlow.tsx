@@ -158,6 +158,7 @@ const [period, setPeriod] = useState(() =>
   const [tix, setTix] = useState({ full: 2, half: 0 }); // the rest are under 5 (free)
   const [locMsg, setLocMsg] = useState<LocMsg | null>(null);
   const [parkFee, setParkFee] = useState<number | undefined>();
+  const [feeFailed, setFeeFailed] = useState(false);
      
   const topRef = useRef<HTMLDivElement>(null);
   const firstRender = useRef(true);
@@ -208,6 +209,7 @@ const [period, setPeriod] = useState(() =>
       return;
     }
     setParkFee(undefined);
+    setFeeFailed(false);
     const ctrl = new AbortController();
     const id = setTimeout(() => {
       fetch("/api/park-fee", {
@@ -217,8 +219,10 @@ const [period, setPeriod] = useState(() =>
         signal: ctrl.signal,
       })
         .then((r) => r.json())
-        .then((d) => setParkFee(d?.ok ? d.total : undefined))
-        .catch(() => {});
+        .then((d) => (d?.ok ? setParkFee(d.total) : setFeeFailed(true)))
+        .catch((err) => {
+          if (err?.name !== "AbortError") setFeeFailed(true);
+        });
     }, 400);
     return () => {
       clearTimeout(id);
@@ -326,6 +330,7 @@ const chooseType = (slug: string) => {
 
   /* park entrance tickets: full (12+), half (5 to 11), under 5 is free */
   const park = service === "safari" ? parkOf(type) : undefined;
+  const feePending = !!park && entrance && parkFee === undefined;
   const t3 = clampTickets(guests, tix);
   /* The three counts always add up to the guests.
      "-" moves one guest on:  adult -> half -> under 5 -> adult
@@ -936,11 +941,15 @@ const chooseType = (slug: string) => {
                           </p>
                         </div>
                         <span className="font-inter text-sm font-semibold text-[#2b1d10]">
-                          {entrance
-                            ? money(
-                                quote.lines.find((x) => x.key === "entrance")?.amount ?? 0,
-                              )
-                            : "Not included"}
+                          {!entrance
+                            ? "Not included"
+                            : feePending
+                              ? feeFailed
+                                ? "Price unavailable"
+                                : "Checking..."
+                              : money(
+                                  quote.lines.find((x) => x.key === "entrance")?.amount ?? 0,
+                                )}
                         </span>
                       </div>
 
@@ -980,7 +989,17 @@ const chooseType = (slug: string) => {
             </ul>
 
             <div className="mt-8 flex justify-end">
-              <button type="button" onClick={goReview} className={primaryBtn}>
+              {feeFailed && feePending && (
+                <p className="mr-4 self-center font-inter text-xs text-red-700">
+                  We could not load the entrance ticket price. Please try again, or message us on WhatsApp.
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={goReview}
+                disabled={feePending}
+                className={`${primaryBtn} disabled:opacity-50`}
+              >
                 Review booking
               </button>
             </div>
