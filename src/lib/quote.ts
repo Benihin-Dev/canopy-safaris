@@ -17,12 +17,7 @@ import {
   type Line,
   type ServiceKey,
 } from "@/data/booking";
-import {
-  JEEP_SEATS,
-  SERVICE_PER_JEEP,
-  VAT_RATE,
-  VEHICLE_PER_JEEP,
-} from "@/data/prices";
+import { JEEP_SEATS } from "@/data/prices";
 
 export type Selection = {
   service: ServiceKey;
@@ -57,14 +52,6 @@ export type Quote = {
   jeeps: number; // 6 guests per jeep
   entrance: boolean; // entrance ticket included (park safaris only)
   tickets: Tickets | null; // null when the safari has no entrance ticket
-  /* what is inside the entrance ticket price (shown in the booking card) */
-  entranceParts: {
-    tickets: number;
-    service: number;
-    vehicle: number;
-    vat: number;
-    total: number;
-  } | null;
   lines: QuoteLine[];
   total: number;
 };
@@ -93,6 +80,27 @@ export function clampTickets(
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/* seats needed: under-5s have no seat, so only full + half tickets count */
+export const seatsFor = (guests: number, t?: { full: number; half: number }) => {
+  const c = clampTickets(guests, t);
+  return Math.max(1, c.full + c.half);
+};
+
+/* split the paying guests into jeep groups of up to 6: 16 -> 6, 6, 4 */
+export function splitJeeps(t: { full: number; half: number }) {
+  const groups: { full: number; half: number }[] = [];
+  let full = t.full;
+  let half = t.half;
+  while (full + half > 0) {
+    const f = Math.min(JEEP_SEATS, full);
+    const h = Math.min(JEEP_SEATS - f, half);
+    groups.push({ full: f, half: h });
+    full -= f;
+    half -= h;
+  }
+  return groups.length ? groups : [{ full: 0, half: 0 }];
+}
+
 export function buildQuote(sel: Selection): Quote | null {
   if (!isService(sel.service) || !hasType(sel.service, sel.type)) return null;
 
@@ -103,7 +111,9 @@ export function buildQuote(sel: Selection): Quote | null {
   const periodWord = svc.periodLabel === "Nights" ? "night" : "day";
   const plural = (n: number) => (n === 1 ? "" : "s");
 
-  const jeeps = sel.service === "safari" ? jeepsFor(guests) : 1;
+  const parkSafari = sel.service === "safari" && !!parkOf(sel.type);
+  const seats = parkSafari ? seatsFor(guests, sel.tickets) : guests;
+  const jeeps = sel.service === "safari" ? jeepsFor(seats) : 1;
 
   const extraLines: QuoteLine[] = getLines(sel.service, sel.type, duration).map((l) => {
     const raw = Number(sel.extras?.[l.key] ?? 0);
@@ -154,25 +164,8 @@ export function buildQuote(sel: Selection): Quote | null {
   const park = sel.service === "safari" ? parkOf(sel.type) : undefined;
   const entrance = !!park && sel.entrance !== false;
   const tickets = park && entrance ? clampTickets(guests, sel.tickets) : null;
-  let entranceParts: Quote["entranceParts"] = null;
   const parkLines: QuoteLine[] = [];
   if (park) {
-    const ticketTotal = tickets
-      ? tickets.full * park.full + tickets.half * park.half
-      : 0;
-    const serviceTotal = jeeps * SERVICE_PER_JEEP;
-    const vehicleTotal = jeeps * VEHICLE_PER_JEEP;
-    const vatTotal = round2((ticketTotal + serviceTotal + vehicleTotal) * VAT_RATE);
-    const all = round2(ticketTotal + serviceTotal + vehicleTotal + vatTotal);
-    if (entrance) {
-      entranceParts = {
-        tickets: ticketTotal,
-        service: serviceTotal,
-        vehicle: vehicleTotal,
-        vat: vatTotal,
-        total: all,
-      };
-    }
     parkLines.push({
       key: "entrance",
       label: `Entrance ticket (${park.park})`,
@@ -182,7 +175,7 @@ export function buildQuote(sel: Selection): Quote | null {
       detail: tickets
         ? `${tickets.full} full, ${tickets.half} half, ${tickets.free} under 5 (free)`
         : "Not included",
-      amount: entrance ? (sel.parkFee ?? all) : 0,
+      amount: entrance ? (sel.parkFee ?? 0) : 0, // price comes from the Google Sheet only
     });
   }
 
@@ -202,7 +195,6 @@ export function buildQuote(sel: Selection): Quote | null {
     jeeps,
     entrance,
     tickets,
-    entranceParts,
     lines,
     total,
   };
