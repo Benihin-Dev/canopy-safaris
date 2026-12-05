@@ -102,11 +102,14 @@ export default function BookingFlow({
   const sp = useSearchParams();
   const s = sp.get("service");
   const t = sp.get("type");
+  const d = sp.get("date");
+  const paramDate = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "";
   return (
     <Flow
-      key={`${s ?? ""}|${t ?? ""}`}
+      key={`${s ?? ""}|${t ?? ""}|${paramDate}`}
       paramService={isService(s) ? s : null}
       paramType={t}
+      paramDate={paramDate}
       onServiceChange={onServiceChange}
     />
   );
@@ -115,10 +118,12 @@ export default function BookingFlow({
 function Flow({
   paramService,
   paramType,
+  paramDate,
   onServiceChange,
 }: {
   paramService: ServiceKey | null;
   paramType: string | null;
+  paramDate: string;
   onServiceChange?: (s: ServiceKey) => void;
 }) {
   const locked = !!paramService && hasType(paramService, paramType);
@@ -142,7 +147,7 @@ const [period, setPeriod] = useState(() =>
     passport: "",
     email: "",
     whatsapp: "",
-    date: "",
+    date: paramDate,
     hotel: "",
     note: "",
     website: "",
