@@ -124,7 +124,7 @@ export default function SliderForTestimonial() {
                   />
                 ))}
                 <span className="-ml-3 flex size-12 items-center justify-center rounded-full bg-[#f59e0b] font-bebas text-lg text-[#1a1410]">
-                  50K
+                  10K
                 </span>
               </div>
               <p className="font-bebas text-lg uppercase leading-tight text-white">
