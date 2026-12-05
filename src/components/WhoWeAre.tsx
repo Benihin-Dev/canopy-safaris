@@ -102,16 +102,22 @@ export default function WhoWeAre() {
                     </>
                   )}
                 </div>
-                {p.link && (
-                  <a
-                    href={PORTFOLIO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${poppins.className} who-tag`}
-                  >
-                    {PORTFOLIO_LABEL} <span aria-hidden="true">↗</span>
-                  </a>
-                )}
+{p.link && (
+  <>
+    {/* whole photo is the link */}
+    <a
+      href={PORTFOLIO_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={PORTFOLIO_LABEL}
+      className="absolute inset-0 z-10"
+    />
+    {/* tag is now just a label (no nested link) */}
+    <span className={`${poppins.className} who-tag`}>
+      {PORTFOLIO_LABEL} <span aria-hidden="true">↗</span>
+    </span>
+  </>
+)}
               </div>
             ))}
           </div>
