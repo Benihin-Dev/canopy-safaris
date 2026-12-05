@@ -387,11 +387,28 @@ const pickType = (slug: string) => {
   };
 
   /* "Use my location": fills the box with a Google Maps link and warns if the position is not exact */
-  const fillMyLocation = () => {
+  const fillMyLocation = async () => {
     if (!("geolocation" in navigator)) {
       setLocMsg({ kind: "err", text: "This browser cannot share location. Paste a map link instead." });
       return;
     }
+    if (!window.isSecureContext) {
+      setLocMsg({ kind: "err", text: "Location only works on a secure (https) page. Paste a map link instead." });
+      return;
+    }
+
+    const BLOCKED =
+      "Location is turned off or blocked. Turn on Location in your phone settings, allow it for this browser, then tap \"Use my location\" again. Or paste a map link.";
+
+    /* if the browser already knows it is blocked, say so straight away */
+    try {
+      const st = await navigator.permissions?.query({ name: "geolocation" as PermissionName });
+      if (st?.state === "denied") {
+        setLocMsg({ kind: "err", text: BLOCKED });
+        return;
+      }
+    } catch {}
+
     setLocMsg({ kind: "info", text: "Getting your location..." });
     navigator.geolocation.getCurrentPosition(
       (pos) => {
@@ -416,8 +433,10 @@ const pickType = (slug: string) => {
           kind: "err",
           text:
             err.code === 1
-              ? "Location access was blocked. Allow it in your browser, or paste a map link."
-              : "Could not get your location. Paste a map link instead.",
+              ? BLOCKED
+              : err.code === 2
+                ? "Your phone could not find its location. Turn on Location (GPS) in your phone settings and try again. Or paste a map link."
+                : "Getting your location took too long. Check that Location is on, then try again. Or paste a map link.",
         }),
       { enableHighAccuracy: true, timeout: 10000 },
     );
@@ -801,6 +820,12 @@ const pickType = (slug: string) => {
                           ? "Map link added. We will use it to find your pickup point."
                           : "Type the hotel name, or paste a link from Google Maps, Apple Maps or Petal Maps. \"Use my location\" works best on a phone."}
                     </p>
+                    {!/^https?:\/\//i.test(form.hotel.trim()) && (
+                      <p className="mt-1 font-inter text-xs text-[#7a6550]">
+                        Or tap <b>Open map</b>, find your hotel, tap <b>Share</b>, tap{" "}
+                        <b>Copy link</b>, then come back here and paste it in the box above.
+                      </p>
+                    )}
                   </Field>
                 </div>
               )}
