@@ -11,16 +11,16 @@ export default function ItinerarySwitch({ options }: { options: Option[] }) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <h2 className="font-bebas text-4xl uppercase tracking-wide text-[#2b1d10]">
-          Sample itinerary
-        </h2>
+<div className="flex flex-nowrap items-center justify-between gap-3">
+  <h2 className="font-bebas text-3xl uppercase tracking-wide text-[#2b1d10] sm:text-4xl">
+    Sample itinerary
+  </h2>
 
-        {n > 1 && (
-          <div
-            role="group"
-            aria-label="Safari length"
-            className="relative inline-grid rounded-full border border-[#c9a36a] bg-[#fffaf2]/90 p-[3px] shadow-[0_6px_16px_-8px_rgba(97,61,29,0.5)]"
+  {n > 1 && (
+    <div
+      role="group"
+      aria-label="Safari length"
+      className="relative ml-auto inline-grid shrink-0 rounded-full border border-[#c9a36a] bg-[#fffaf2]/90 p-[3px] shadow-[0_6px_16px_-8px_rgba(97,61,29,0.5)]"
             style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
           >
             <span
@@ -37,7 +37,7 @@ export default function ItinerarySwitch({ options }: { options: Option[] }) {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-pressed={index === i}
-                className={`font-inter relative z-10 min-w-[84px] rounded-full px-3.5 py-2 text-xs font-medium transition-colors duration-300 ${
+                className={`font-inter relative z-10 min-w-[68px] rounded-full px-3 py-2 text-xs font-medium sm:min-w-[84px] sm:px-3.5 transition-colors duration-300 ${
                   index === i ? "text-white" : "text-[#7a6550]"
                 }`}
               >
