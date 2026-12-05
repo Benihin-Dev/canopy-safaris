@@ -48,7 +48,7 @@ const kumanaFullDay: Step[] = [
   { time: "05:30 PM", title: "Exit Kumana National Park", text: "Conclude your wildlife exploration and exit the national park." },
   { time: "06:30 PM", title: "Return to Hotel", text: "Arrive back at your hotel after a memorable full-day safari experience." },
 ];
-
+/* HIDDEN FOR NOW (remove these comment marks to bring Wilpattu back)
 const wilpattuHalfDay: Step[] = [
   { time: "05:30 AM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
   { time: "06:00 AM", title: "Enter Wilpattu National Park (Hunuwilagama Entrance)", text: "Begin your safari adventure and explore the park's diverse landscapes and wildlife." },
@@ -66,7 +66,7 @@ const wilpattuFullDay: Step[] = [
   { time: "05:30 PM", title: "Exit Wilpattu National Park", text: "Conclude your wildlife exploration and exit the national park." },
   { time: "06:00 PM", title: "Return to Hotel", text: "Arrive back at your hotel after a memorable full-day safari experience." },
 ];
-
+*/
 const yalaHalfDay: Step[] = [
   { time: "05:30 AM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
   { time: "06:00 AM", title: "Enter Yala National Park", text: "Begin your safari adventure and explore the park's diverse landscapes and wildlife." },
@@ -221,6 +221,7 @@ export const packages: SafariPackage[] = [
       { time: "09:00 PM", title: "Optional Bonfire Dinner", text: "End your adventure with a relaxing bonfire dinner featuring traditional Tamil food. Enjoy authentic local dishes and discover flavours you may not have experienced before." },
     ],
   },
+ /* HIDDEN FOR NOW (remove these comment marks to bring Wilpattu back)
   {
     slug: "wilpattu-safari",
     badge: "National Park",
@@ -252,6 +253,7 @@ export const packages: SafariPackage[] = [
     itinerary: wilpattuHalfDay,
     fullItinerary: wilpattuFullDay,
   },
+    */
   {
     slug: "yala-safari",
     badge: "National Park",
