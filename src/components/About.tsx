@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -17,6 +17,10 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
 /* Put a cover picture for the video here, e.g. "/images/aboutImg.png".
    Leave it empty to show the dark brown frame only. */
 const POSTER = "";
+
+/* Wilpattu popup buttons */
+const PORTFOLIO_URL = "https://jastanric.vercel.app/";
+const WILPATTU_WHATSAPP = "94XXXXXXXXX"; // country code + number, no + and no spaces
 
 /* The video that plays inside the frame.*/
 const VIDEO_URL = "/images/about/AboutCover.mp4";
@@ -70,7 +74,7 @@ function getSource(raw: string): Source | null {
 const parks = [
   { n: "01", name: "Yala", slug: "yala-safari" },
   { n: "02", name: "Udawalawe", slug: "udawalawe-safari" },
-  { n: "03", name: "Wilpattu", slug: "wilpattu-safari" },
+  { n: "03", name: "Wilpattu", slug: "wilpattu-safari", popup: true },
 ];
 
 const css = `
@@ -150,6 +154,13 @@ function ArrowButton() {
 
 export default function About() {
   const [playing, setPlaying] = useState(true);
+    const [wilpattuOpen, setWilpattuOpen] = useState(false);
+  useEffect(() => {
+    if (!wilpattuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setWilpattuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [wilpattuOpen]);
   const source = getSource(VIDEO_URL);
 
   return (
@@ -389,8 +400,16 @@ export default function About() {
                 {parks.map((p) => (
                   <Link
                     key={p.name}
-                    href={`/packages/${p.slug}`}
-                    className="group ab-card relative flex items-center gap-3 overflow-hidden rounded-[18px] py-4 pl-5 pr-4"
+                    href={p.popup ? "#" : `/packages/${p.slug}`}
+                    onClick={
+                      p.popup
+                        ? (e) => {
+                            e.preventDefault();
+                            setWilpattuOpen(true);
+                          }
+                        : undefined
+                    }
+                    className="group ab-card relative ..." flex items-center gap-3 overflow-hidden rounded-[18px] py-4 pl-5 pr-4"
                     style={{
                       background: "linear-gradient(150deg, #4a3320, #2b1d10)",
                     }}
