@@ -1105,25 +1105,25 @@ const chooseType = (slug: string) => {
               </p>
             )}
 
-            <div className="mt-8 flex flex-wrap justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => setStep(2)}
-                disabled={status === "sending"}
-                className={ghostBtn}
-              >
-                <FaArrowLeft className="size-3" aria-hidden="true" />
-                Back
-              </button>
-              <button
-                type="button"
-                onClick={send}
-                disabled={status === "sending"}
-                className={primaryBtn}
-              >
-                {status === "sending" ? "Sending..." : "Send booking request"}
-              </button>
-            </div>
+<div className="mt-8 flex flex-nowrap items-center justify-between gap-2 sm:gap-3">
+  <button
+    type="button"
+    onClick={() => setStep(2)}
+    disabled={status === "sending"}
+    className={`${ghostBtn} gap-1.5! whitespace-nowrap px-4! py-2.5! text-xs! sm:gap-2! sm:px-6! sm:py-3! sm:text-sm!`}
+  >
+    <FaArrowLeft className="size-3" aria-hidden="true" />
+    Back
+  </button>
+  <button
+    type="button"
+    onClick={send}
+    disabled={status === "sending"}
+    className={`${primaryBtn} whitespace-nowrap px-4! py-2.5! text-xs! sm:px-7! sm:py-3! sm:text-sm!`}
+  >
+    {status === "sending" ? "Sending..." : "Send booking request"}
+  </button>
+</div>
           </div>
         </div>
       )}
