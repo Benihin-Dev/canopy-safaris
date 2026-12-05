@@ -198,7 +198,7 @@ export default function Footer() {
 
         {/* Copyright + popup links */}
         <div className="flex flex-col items-center justify-between gap-1 py-3 text-xs text-white/80 sm:flex-row">
-          <p>© {new Date().getFullYear()}, All Rights Reserved by Canopy Safaris</p>
+          <p>© {new Date().getFullYear()}, All Rights Reserved by The Canofy</p>
           <FooterLegalLinks />
         </div>
       </div>
