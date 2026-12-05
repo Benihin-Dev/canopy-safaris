@@ -22,9 +22,9 @@ export const FALLBACK_LKR_RATE = 335; // 1 USD = Rs 335
    pages. Use null to show "On request".
    --------------------------------------------------------------------- */
 export const SAFARI_FROM_USD: Record<string, number | null> = {
-  "kumana-safari": 120,
-  "night-safari": 95,
-  "adventure-safari": 150,
+  "kumana-safari": 55,
+  "night-safari": 40,
+  "adventure-safari": 40,
   "wilpattu-safari": null,   // if it is based on request use null
   "yala-safari": null,
   "udawalawe-safari": null,
@@ -100,7 +100,7 @@ export type SafariPrices = {
 export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- KUMANA ---------- */
   "kumana-safari": {
-    sharedJeep: 15,
+    sharedJeep: { full: 100, half: 55 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 15,
@@ -113,10 +113,10 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- YALA ---------- */
   "yala-safari": {
-    sharedJeep: 15,
+    sharedJeep: { full: 110, half: 60 },
     water: 0,
     hotelPickup: 0,
-    privateJeep: 15,
+    privateJeep: 20,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
@@ -126,10 +126,10 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- WILPATTU ---------- */
   "wilpattu-safari": {
-    sharedJeep: 15,
+    sharedJeep: { full: 110, half: 60 },
     water: 0,
     hotelPickup: 0,
-    privateJeep: 15,
+    privateJeep: 20,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
@@ -152,29 +152,29 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- NIGHT SAFARI (no half / full day: the "full" numbers are used) ---------- */
   "night-safari": {
-    sharedJeep: 15,
+    sharedJeep: 40,
     water: 0,
     hotelPickup: 0,
     privateJeep: 15,
-    naturalist: { full: 20, half: 15 },
+    naturalist: 15,
     breakfast: 5,
     lunch: 8,
     dinner: 10,
-    snack: { full: 3, half: 2 },
-    beverage: { full: 2, half: 1 },
+    snack: 2,
+    beverage: 1,
   },
   /* ---------- ADVENTURE SAFARI (no half / full day: the "full" numbers are used) ---------- */
   "adventure-safari": {
-    sharedJeep: 15,
+    sharedJeep: 40,
     water: 0,
     hotelPickup: 0,
     privateJeep: 15,
-    naturalist: { full: 20, half: 15 },
+    naturalist: 15,
     breakfast: 5,
     lunch: 8,
     dinner: 10,
-    snack: { full: 3, half: 2 },
-    beverage: { full: 2, half: 1 },
+    snack: 2,
+    beverage: 1,
   },
 };
 
