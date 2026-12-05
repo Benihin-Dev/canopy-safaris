@@ -154,17 +154,18 @@ function ArrowButton() {
 
 export default function About() {
   const [playing, setPlaying] = useState(true);
-    const [wilpattuOpen, setWilpattuOpen] = useState(false);
+  const [wilpattuOpen, setWilpattuOpen] = useState(false);
   useEffect(() => {
     if (!wilpattuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setWilpattuOpen(false);
+    const onKey = (e: KeyboardEvent) =>
+      e.key === "Escape" && setWilpattuOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [wilpattuOpen]);
   const source = getSource(VIDEO_URL);
 
   return (
-<section
+    <section
       id="about"
       className={`${poppins.className} relative w-full scroll-mt-20 overflow-hidden px-5 pb-24 pt-24 text-[#3d2c1b] sm:px-12`}
     >
@@ -279,11 +280,11 @@ export default function About() {
           </Link>
 
           {/* floating card: scooter (moves left and right) */}
-        <Link
-        href="/rentals"
-        className="ab-fl-b absolute right-0 top-12 z-20 flex items-center gap-3.5 rounded-[20px] bg-[#2b1d10] px-5 py-3.5 text-white"
-        style={{ boxShadow: "0 20px 40px -18px rgba(97,61,29,.6)" }}
-        >
+          <Link
+            href="/rentals"
+            className="ab-fl-b absolute right-0 top-12 z-20 flex items-center gap-3.5 rounded-[20px] bg-[#2b1d10] px-5 py-3.5 text-white"
+            style={{ boxShadow: "0 20px 40px -18px rgba(97,61,29,.6)" }}
+          >
             <span className="flex size-[46px] items-center justify-center rounded-full bg-[#a15f21]">
               <ScooterIcon />
             </span>
@@ -314,10 +315,12 @@ export default function About() {
             </span>{" "}
             &amp; Scooter
           </h2>
-          <p className={`${poppins.className} mt-6 max-w-[620px] text-justify text-base leading-[1.8] text-[#5b4733]`}>
-            Welcome to The Canofy, where nature, adventure and genuine hospitality come together. 
-            We offer memorable safari experiences in Kumana National Park and convenient scooter rentals, 
-            giving you the freedom to explore Sri Lanka's beautiful landscapes. 
+          <p
+            className={`${poppins.className} mt-6 max-w-[620px] text-justify text-base leading-[1.8] text-[#5b4733]`}
+          >
+            Welcome to The Canofy, where nature, adventure and genuine hospitality come together.
+            We offer memorable safari experiences in Kumana National Park and convenient scooter rentals,
+            giving you the freedom to explore Sri Lanka's beautiful landscapes.
             With experienced local guides and friendly service, we make every journey special.
           </p>
 
@@ -409,7 +412,7 @@ export default function About() {
                           }
                         : undefined
                     }
-                    className="group ab-card relative ..." flex items-center gap-3 overflow-hidden rounded-[18px] py-4 pl-5 pr-4"
+                    className="group ab-card relative flex items-center gap-3 overflow-hidden rounded-[18px] py-4 pl-5 pr-4"
                     style={{
                       background: "linear-gradient(150deg, #4a3320, #2b1d10)",
                     }}
@@ -430,27 +433,82 @@ export default function About() {
                         National Park
                       </span>
                     </span>
-                  <span className="absolute bottom-2.5 right-2.5 flex size-[34px] items-center justify-center rounded-full border border-white/45 text-white transition-[background-color,border-color,color] duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-hover:border-[#e77b2a] group-hover:bg-[#e77b2a] group-hover:text-[#2b1d10] group-focus-visible:border-[#e77b2a] group-focus-visible:bg-[#e77b2a] group-focus-visible:text-[#2b1d10] md:size-[22px]">
-                    <svg
-                      className="size-[17px] transition-transform duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-px group-hover:translate-x-px motion-reduce:transition-none md:size-[11px]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
+                    <span className="absolute bottom-2.5 right-2.5 flex size-[34px] items-center justify-center rounded-full border border-white/45 text-white transition-[background-color,border-color,color] duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none group-hover:border-[#e77b2a] group-hover:bg-[#e77b2a] group-hover:text-[#2b1d10] group-focus-visible:border-[#e77b2a] group-focus-visible:bg-[#e77b2a] group-focus-visible:text-[#2b1d10] md:size-[22px]">
+                      <svg
+                        className="size-[17px] transition-transform duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-px group-hover:translate-x-px motion-reduce:transition-none md:size-[11px]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
                       >
-                      <path d="M7 17L17 7M17 7H8M17 7V16" />
-                    </svg>
-                  </span>
-                </Link>
+                        <path d="M7 17L17 7M17 7H8M17 7V16" />
+                      </svg>
+                    </span>
+                  </Link>
                 ))}
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Wilpattu popup */}
+      {wilpattuOpen && (
+        <div
+          className="fixed inset-0 z-[100] grid place-items-center bg-black/60 p-5"
+          onClick={() => setWilpattuOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Wilpattu safari"
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-sm rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 text-center shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setWilpattuOpen(false)}
+              aria-label="Close"
+              className="absolute right-3 top-3 grid size-8 place-items-center rounded-full text-xl text-[#5b4733] transition hover:bg-[#f0eee5]"
+            >
+              ×
+            </button>
+            <h3
+              className={`${bebas.className} text-3xl uppercase tracking-wide text-[#2b1d10]`}
+            >
+              Wilpattu Safari
+            </h3>
+            <p
+              className={`${poppins.className} mt-2 text-sm leading-6 text-[#5b4733]`}
+            >
+              Wilpattu safaris are arranged on request. Get in touch with us directly.
+            </p>
+            <div className={`${poppins.className} mt-5 flex flex-col gap-3`}>
+              <a
+                href={PORTFOLIO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-[#c9a36a] py-3 text-sm font-semibold text-[#5b4733] transition hover:bg-[#f0eee5]"
+              >
+                My Portfolio
+              </a>
+              <a
+                href={`https://wa.me/${WILPATTU_WHATSAPP}?text=${encodeURIComponent(
+                  "Hi! I would like to enquire about a Wilpattu safari.",
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#a15f21] py-3 text-sm font-semibold text-white transition hover:bg-[#7d4a19]"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
