@@ -4,11 +4,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   FaArrowLeft,
+  FaCalendarCheck,
   FaCheck,
   FaClock,
   FaSun,
   FaTimes,
   FaUsers,
+  FaWhatsapp,
 } from "react-icons/fa";
 import { packages, getPackage } from "@/data/packages";
 import ItinerarySwitch from "@/components/ItinerarySwitch";
@@ -193,20 +195,22 @@ export default async function PackagePage({ params }: Props) {
 
             <Link
              href={`/book?service=safari&type=${pkg.slug}`}
-              className="font-inter mt-6 block rounded-full bg-[#a15f21] py-3.5 text-center text-sm font-semibold text-white transition hover:bg-[#7d4a19]"
-            >
-              Book this safari
-            </Link>
+className="font-inter mt-6 flex items-center justify-center gap-2 rounded-full bg-[#a15f21] py-3.5 text-center text-sm font-semibold text-white transition hover:bg-[#7d4a19]"
+>
+  <FaCalendarCheck aria-hidden="true" />
+  Book this safari
+</Link>
             <a
               href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
                 `Hi! I would like to enquire about the ${pkg.title}.`,
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-inter mt-3 block rounded-full border border-[#c9a36a] py-3.5 text-center text-sm font-semibold text-[#5b4733] transition hover:bg-[#f0eee5]"
-            >
-              WhatsApp inquiry
-            </a>
+className="font-inter mt-3 flex items-center justify-center gap-2 rounded-full border border-[#c9a36a] py-3.5 text-center text-sm font-semibold text-[#5b4733] transition hover:bg-[#f0eee5]"
+>
+  <FaWhatsapp className="text-[#25D366]" aria-hidden="true" />
+  WhatsApp inquiry
+</a>
             <Link
               href="/packages"
               className="font-inter mt-4 block text-center text-sm font-medium text-[#5b4733] underline decoration-[#c9a36a] underline-offset-4 transition hover:text-[#a15f21]"
