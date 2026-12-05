@@ -265,7 +265,7 @@ export default function About() {
           {/* floating card: jeep (moves up and down) */}
           <Link
             href="/packages"
-            className="ab-fl-a absolute bottom-[70px] left-2 z-20 flex items-center gap-3.5 rounded-[20px] border border-[#c9a36a] bg-[#fffaf2] px-5 py-3.5 sm:-left-7"
+            className="ab-fl-a absolute bottom-[10px] left-2 z-20 flex items-center gap-3.5 rounded-[20px] border border-[#c9a36a] bg-[#fffaf2] px-5 py-3.5 sm:-left-7"
             style={{ boxShadow: "0 20px 40px -18px rgba(97,61,29,.5)" }}
           >
             <span className="flex size-[46px] items-center justify-center rounded-full bg-[#a15f21] text-white">
@@ -282,7 +282,7 @@ export default function About() {
           {/* floating card: scooter (moves left and right) */}
           <Link
             href="/rentals"
-            className="ab-fl-b absolute right-0 top-12 z-20 flex items-center gap-3.5 rounded-[20px] bg-[#2b1d10] px-5 py-3.5 text-white"
+            className="ab-fl-b absolute right-0 top-2 z-20 flex items-center gap-3.5 rounded-[20px] bg-[#2b1d10] px-5 py-3.5 text-white"
             style={{ boxShadow: "0 20px 40px -18px rgba(97,61,29,.6)" }}
           >
             <span className="flex size-[46px] items-center justify-center rounded-full bg-[#a15f21]">
