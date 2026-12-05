@@ -190,7 +190,10 @@ export default function Hero() {
                     <span className="invisible">{WILD}</span>
                     <span className="absolute left-0 top-0 whitespace-nowrap">{wild}</span>
                   </span>
-                 <span className="mt-2.5 block h-[3px] w-[70px] rounded-sm bg-[#ff9a3c]" />
+                 <span
+                   className="mt-2.5 block h-[3px] w-[70px] origin-left rounded-sm bg-[#ff9a3c] transition-transform duration-100 ease-linear"
+                   style={{ transform: `scaleX(${wild.length / WILD.length})` }}
+                 />
                </h1>
 
 {/* desktop only: the existing typing heading */}
