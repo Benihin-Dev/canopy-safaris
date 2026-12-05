@@ -269,16 +269,7 @@ const [period, setPeriod] = useState(() =>
     setPickError("");
   };
 
-  const goDetails = () => {
-    if (!service || !type) {
-      setPickError("Choose a section and a type first.");
-      return;
-    }
-    setPickError("");
-    setStep(2);
-  };
-
-     const changePeriod = (d: number) => {
+  const changePeriod = (d: number) => {
   const next = Math.max(1, Math.min(MAX_PERIOD, period + d));
   setPeriod(next);
   if (service === "rental" && type && isScooter(type)) {
@@ -298,6 +289,12 @@ const chooseType = (slug: string) => {
         : Math.min(period, SCOOTER_SHORT_STAY_MAX_DAYS);
     setPeriod(days);
   }
+};
+
+/* tapping a package: remember it and go straight to the details step */
+const pickType = (slug: string) => {
+  chooseType(slug);
+  setStep(2);
 };
      
   const changeGuests = (d: number) => {
@@ -497,6 +494,61 @@ const chooseType = (slug: string) => {
   /* ------------------------------ views ----------------------------- */
   const stepNames = ["Choose", "Your details", "Review"];
 
+  /* the packages of the chosen section (shown under its card) */
+  const typePanel = svc ? (
+    <div className="mt-4 sm:mt-8">
+      <h3 className="font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
+        {svc.typeTitle}
+      </h3>
+      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {svc.types.map((t) => {
+          const on = type === t.slug;
+          return (
+            <button
+              key={t.slug}
+              type="button"
+              onClick={() => pickType(t.slug)}
+              aria-pressed={on}
+              className={`group relative cursor-pointer overflow-hidden rounded-2xl border bg-white text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] ${
+                on
+                  ? "border-2 border-[#a15f21]"
+                  : "border-[#d9c7a8] hover:border-[#a15f21]"
+              }`}
+            >
+              <div className="relative h-28 bg-[#e6d9bf]">
+                {t.img && (
+                  <Image
+                    src={t.img}
+                    alt=""
+                    fill
+                    sizes="(max-width:1024px) 50vw, 240px"
+                    style={{ "--fp": t.focus } as React.CSSProperties}
+                    className="object-cover transition-transform duration-500 group-hover:scale-105 lg:[object-position:var(--fp)]"
+                  />
+                )}
+                {on && (
+                  <span className="absolute right-2 top-2 grid size-6 place-items-center rounded-full bg-[#a15f21] text-white">
+                    <FaCheck className="size-3" aria-hidden="true" />
+                  </span>
+                )}
+              </div>
+              <div className="p-3">
+                <span className="block font-inter text-sm font-semibold text-[#2b1d10]">
+                  {t.label}
+                </span>
+                {t.tagline && (
+                  <span className="block font-inter text-xs text-[#7a6550]">
+                    {t.tagline}
+                  </span>
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  ) : null;
+
   if (status === "sent") {
     return (
       <div ref={topRef} className="scroll-mt-28">
@@ -540,8 +592,9 @@ const chooseType = (slug: string) => {
       </ol>
 
       {/* ------------------------- STEP 1: choose ------------------------- */}
-{step === 1 && (
-  <div className={`${card} step-switch`}>
+      {/* ------------------------- STEP 1: choose ------------------------- */}
+      {step === 1 && (
+        <div className={`${card} step-switch`}>
           <h2 className="font-bebas text-3xl uppercase tracking-wide text-[#2b1d10]">
             What would you like to book?
           </h2>
@@ -551,94 +604,41 @@ const chooseType = (slug: string) => {
               const Icon = ICONS[k];
               const on = service === k;
               return (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => pickService(k)}
-                  aria-pressed={on}
-                  className={`cursor-pointer rounded-2xl border bg-white p-5 text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] ${
-                    on
-                      ? "border-2 border-[#a15f21]"
-                      : "border-[#d9c7a8] hover:border-[#a15f21]"
-                  }`}
-                >
-                  <Icon className="size-6 text-[#a15f21]" aria-hidden="true" />
-                  <span className="mt-3 block font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
-                    {services[k].label}
-                  </span>
-                  <span className="block font-inter text-xs text-[#7a6550]">
-                    {services[k].tagline}
-                  </span>
-                </button>
+                <Fragment key={k}>
+                  <button
+                    type="button"
+                    onClick={() => pickService(k)}
+                    aria-pressed={on}
+                    className={`cursor-pointer rounded-2xl border bg-white p-5 text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] ${
+                      on
+                        ? "border-2 border-[#a15f21]"
+                        : "border-[#d9c7a8] hover:border-[#a15f21]"
+                    }`}
+                  >
+                    <Icon className="size-6 text-[#a15f21]" aria-hidden="true" />
+                    <span className="mt-3 block font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
+                      {services[k].label}
+                    </span>
+                    <span className="block font-inter text-xs text-[#7a6550]">
+                      {services[k].tagline}
+                    </span>
+                  </button>
+
+                  {/* phone: packages open right under the tapped card */}
+                  {on && <div className="sm:hidden">{typePanel}</div>}
+                </Fragment>
               );
             })}
           </div>
 
-          {svc && (
-            <div className="mt-8">
-              <h3 className="font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
-                {svc.typeTitle}
-              </h3>
-              <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                {svc.types.map((t) => {
-                  const on = type === t.slug;
-                  return (
-                    <button
-                      key={t.slug}
-                      type="button"
-                      onClick={() => chooseType(t.slug)}
-                      aria-pressed={on}
-                      className={`group relative cursor-pointer overflow-hidden rounded-2xl border bg-white text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] ${
-                        on
-                          ? "border-2 border-[#a15f21]"
-                          : "border-[#d9c7a8] hover:border-[#a15f21]"
-                      }`}
-                    >
-                      <div className="relative h-28 bg-[#e6d9bf]">
-                        {t.img && (
-                          <Image
-                            src={t.img}
-                            alt=""
-                            fill
-                            sizes="(max-width:1024px) 50vw, 240px"
-                            style={{ "--fp": t.focus } as React.CSSProperties}
-                            className="object-cover transition-transform duration-500 group-hover:scale-105 lg:[object-position:var(--fp)]"
-                          />
-                        )}
-                        {on && (
-                          <span className="absolute right-2 top-2 grid size-6 place-items-center rounded-full bg-[#a15f21] text-white">
-                            <FaCheck className="size-3" aria-hidden="true" />
-                          </span>
-                        )}
-                      </div>
-                      <div className="p-3">
-                        <span className="block font-inter text-sm font-semibold text-[#2b1d10]">
-                          {t.label}
-                        </span>
-                        {t.tagline && (
-                          <span className="block font-inter text-xs text-[#7a6550]">
-                            {t.tagline}
-                          </span>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          {/* tablet and desktop: packages below the row of cards */}
+          <div className="hidden sm:block">{typePanel}</div>
 
           {pickError && (
             <p role="alert" className="mt-4 font-inter text-sm text-[#b42318]">
               {pickError}
             </p>
           )}
-
-          <div className="mt-8 flex justify-end">
-            <button type="button" onClick={goDetails} className={primaryBtn}>
-              Continue
-            </button>
-          </div>
         </div>
       )}
 
