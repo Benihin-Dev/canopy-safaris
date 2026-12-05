@@ -48,7 +48,7 @@ export default function ItinerarySwitch({ options }: { options: Option[] }) {
         )}
       </div>
 
-      <ol className="mt-6 space-y-6 border-l border-[#c9a36a] pl-8">
+      <ol key={index} className="step-switch mt-6 space-y-6 border-l border-[#c9a36a] pl-8">
         {steps.map((s) => (
           <li key={`${s.time}-${s.title}`} className="relative">
             <span className="absolute -left-[39px] top-1 h-3 w-3 rounded-full bg-[#a15f21] ring-4 ring-[#f0eee5]" />
