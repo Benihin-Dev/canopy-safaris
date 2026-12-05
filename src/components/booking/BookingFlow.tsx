@@ -540,8 +540,8 @@ const chooseType = (slug: string) => {
       </ol>
 
       {/* ------------------------- STEP 1: choose ------------------------- */}
-      {step === 1 && (
-        <div className={card}>
+{step === 1 && (
+  <div className={`${card} step-switch`}>
           <h2 className="font-bebas text-3xl uppercase tracking-wide text-[#2b1d10]">
             What would you like to book?
           </h2>
@@ -643,8 +643,8 @@ const chooseType = (slug: string) => {
       )}
 
       {/* ------------------------ STEP 2: details ------------------------- */}
-      {step === 2 && svc && quote && (
-        <div className="grid items-start gap-8 lg:grid-cols-[1fr_380px]">
+{step === 2 && svc && quote && (
+  <div className="step-switch grid items-start gap-8 lg:grid-cols-[1fr_380px]">
           <div className={frame}>
             <SelectionBanner
               svc={svc}
@@ -1018,8 +1018,8 @@ const chooseType = (slug: string) => {
       )}
 
    {/* ------------------------- STEP 3: review ------------------------- */}
-      {step === 3 && svc && quote && (
-        <div className={frame}>
+{step === 3 && svc && quote && (
+  <div className={`${frame} step-switch`}>
           <SelectionBanner
             svc={svc}
             typeOpt={typeOpt}
