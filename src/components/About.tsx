@@ -20,7 +20,7 @@ const POSTER = "";
 
 /* Wilpattu popup buttons */
 const PORTFOLIO_URL = "https://jastanric.vercel.app/";
-const WILPATTU_WHATSAPP = "94XXXXXXXXX"; // country code + number, no + and no spaces
+const WILPATTU_WHATSAPP = "94754540123"; // country code + number, no + and no spaces
 
 /* The video that plays inside the frame.*/
 const VIDEO_URL = "/images/about/AboutCover.mp4";
