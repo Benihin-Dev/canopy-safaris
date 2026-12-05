@@ -12,6 +12,7 @@ import {
   FaRegCalendarAlt,
   FaRegCalendarCheck,
   FaArrowRight,
+  FaChevronDown,
 } from "react-icons/fa";
 import { packages } from "@/data/packages";
 import { FALLBACK_LKR_RATE } from "@/data/prices";
@@ -129,9 +130,18 @@ const css = `
 .sp-n2{font-size:clamp(1.4rem,5.5vw,2rem);color:#9a8b78;font-style:italic;text-transform:none;letter-spacing:0}
 .sp-meta p{font-size:.95rem;color:var(--sp-text)}
 .sp-meta p.sp-tag{margin:0;font-size:.95rem;color:#7a6550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp-meta p.sp-desc{margin:10px 0 0;font-size:.9rem;line-height:1.55;color:var(--sp-body);text-align:justify;height:calc(1.55em * 5);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-@media (min-width:640px){.sp-meta p.sp-desc{height:calc(1.55em * 3);-webkit-line-clamp:3}}
-.sp-facts{display:flex;gap:8px;margin:14px 0 0;padding:12px 0;list-style:none;border-top:1px solid rgba(201,163,106,.5);border-bottom:1px solid rgba(201,163,106,.5)}
+.sp-about{margin:10px 0 0}
+.sp-ab-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 0;background:none;border:0;border-top:1px solid rgba(201,163,106,.5);color:var(--sp-accent);font-size:.9rem;font-weight:500;text-align:left;cursor:pointer}
+.sp-ab-btn:focus-visible{outline:2px solid var(--sp-accent);outline-offset:2px}
+.sp-ab-btn svg{width:14px;height:14px;flex:none;transition:transform .3s ease}
+.sp-about[data-open="true"] .sp-ab-btn svg{transform:rotate(180deg)}
+.sp-ab-pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--sp-ease)}
+.sp-about[data-open="true"] .sp-ab-pn{grid-template-rows:1fr}
+.sp-ab-pn>div{overflow:hidden;min-height:0}
+.sp-meta .sp-ab-pn p{margin:0;padding:2px 0 12px;font-size:.9rem;line-height:1.55;color:var(--sp-body);text-align:justify;hyphens:auto}
+.sp-ab-ln{height:1px;background:rgba(201,163,106,.5)}
+.sp-card[data-pos="side"] .sp-ab-btn{pointer-events:none}
+.sp-facts{display:flex;gap:8px;margin:0;padding:12px 0;list-style:none;border-bottom:1px solid rgba(201,163,106,.5)}
 .sp-facts li{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:.82rem;font-weight:500;color:var(--sp-heading)}
 .sp-fl{display:flex;align-items:center;gap:5px;font-size:.62rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:#7a6550}
 .sp-fl svg{width:14px;height:14px;flex:none;color:var(--sp-accent)}
@@ -223,6 +233,8 @@ export default function SafariPackages() {
   const n = packages.length;
   const [current, setCurrent] = useState(1); // start on the 2nd card
   const [dragging, setDragging] = useState(false);
+  const [hoverIdx, setHoverIdx] = useState(-1); // card whose description is open because the mouse is on it
+  const [pinIdx, setPinIdx] = useState(-1); // card whose description was opened by a click or tap
   const prevOffset = useRef(new Array(n).fill(0));
   const hovering = useRef(false);
   const startX = useRef(0);
@@ -317,6 +329,12 @@ export default function SafariPackages() {
   const goTo = (i) => setCurrent(((i % n) + n) % n);
   const next = () => setCurrent((c) => (c + 1) % n);
   const prev = () => setCurrent((c) => (c - 1 + n) % n);
+
+  /* the description closes by itself when the carousel moves */
+  useEffect(() => {
+    setHoverIdx(-1);
+    setPinIdx(-1);
+  }, [current]);
 
   /* shortest signed distance from the centre card, e.g. -1, 0, 1 */
   const offsets = packages.map((_, i) => {
@@ -541,6 +559,7 @@ export default function SafariPackages() {
           const o = offsets[i];
           const abs = Math.abs(o);
           const pos = abs === 0 ? "center" : abs === 1 ? "side" : "far";
+          const open = hoverIdx === i || pinIdx === i;
 
           return (
             <article
@@ -585,7 +604,41 @@ export default function SafariPackages() {
                     </span>
                   </h3>
                   <p className="sp-tag font-inter">{p.tagline}</p>
-                  <p className="sp-desc font-inter">{p.desc}</p>
+                  <div
+                    className="sp-about"
+                    data-open={open}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse" && pos === "center") setHoverIdx(i);
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === "mouse") setHoverIdx(-1);
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className="sp-ab-btn font-inter"
+                      aria-expanded={open}
+                      aria-controls={`sp-about-${i}`}
+                      tabIndex={pos === "center" ? 0 : -1}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (pinIdx === i) {
+                          setPinIdx(-1);
+                          setHoverIdx(-1);
+                        } else setPinIdx(i);
+                      }}
+                    >
+                      About this safari
+                      <FaChevronDown aria-hidden="true" />
+                    </button>
+                    <div className="sp-ab-pn" id={`sp-about-${i}`} aria-hidden={!open}>
+                      <div>
+                        <p className="font-inter">{p.desc}</p>
+                      </div>
+                    </div>
+                    <div className="sp-ab-ln" />
+                  </div>
                   <ul className="sp-facts font-inter">
                     <li>
                       <span className="sp-fl">
