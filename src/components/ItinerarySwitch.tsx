@@ -11,8 +11,8 @@ export default function ItinerarySwitch({ options }: { options: Option[] }) {
 
   return (
     <div>
-<div className="flex flex-nowrap items-center justify-between gap-3">
-  <h2 className="font-bebas text-3xl uppercase tracking-wide text-[#2b1d10] sm:text-4xl">
+<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  <h2 className="font-bebas text-4xl uppercase tracking-wide text-[#2b1d10]">
     Sample itinerary
   </h2>
 
