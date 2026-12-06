@@ -186,7 +186,7 @@ export default async function PackagePage({ params }: Props) {
         <aside className="lg:sticky lg:top-8 lg:self-start">
           <div className="rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]">
             <p className="font-inter text-xs uppercase tracking-wider text-[#7a6550]">
-              Starting at
+              Starting
             </p>
             <p className="font-bebas text-5xl tracking-wide text-[#2b1d10]">
               {pkg.price}
