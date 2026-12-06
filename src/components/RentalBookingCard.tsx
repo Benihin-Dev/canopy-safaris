@@ -102,7 +102,7 @@ export default function RentalBookingCard({
           <>
             {price}{" "}
             <span className="font-inter text-xs normal-case tracking-normal text-[#7a6550]">
-              / {perTrip ? "trip" : "day"}
+              / {perTrip ? "tuk-tuk (up to 3 guests)" : "day"}
             </span>
           </>
         )}
