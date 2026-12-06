@@ -10,7 +10,7 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { packages } from "@/data/packages";
 
-export const metadata = { title: "Safari Packages — Canopy Safaris" };
+export const metadata = { title: "Safari Packages — The Canofy" };
 
 export default function PackagesPage() {
   return (
