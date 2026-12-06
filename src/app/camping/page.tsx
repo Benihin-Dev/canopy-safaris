@@ -21,7 +21,7 @@ const withBold = (text: string) =>
   );
 
 export const metadata: Metadata = {
-  title: `${camping.title} — Canopy Safaris`,
+  title: `${camping.title} — The Canofy`,
   description: camping.tagline,
 };
 
