@@ -400,6 +400,9 @@ export function getLines(
       let hint = line.hint;
       if (service === "rental" && line.key === "vehicle") {
         label = typeSlug.startsWith("scooter") ? "Scooter rental" : "Tuk-tuk rental";
+        hint = typeSlug.startsWith("scooter")
+          ? "Per day. 2 helmets and 24/7 support included."
+          : "Per day. 24/7 support included.";
         if (RENTAL_PRICES[typeSlug]?.unit === "trip") hint = "One price for the trip.";
         const r = rentals.find((x) => x.slug === typeSlug);
         if (r?.priceUsd) {
