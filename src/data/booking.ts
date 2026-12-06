@@ -251,6 +251,13 @@ export const services: Record<ServiceKey, Service> = {
         price: 0, // real price: RENTAL_PRICES[rental] in prices.ts
         mode: "group",
       },
+      {
+        key: "updown",
+        label: "Up and down",
+        hint: "Return trip too. The price is doubled.",
+        price: 0, // real price: RENTAL_PRICES[rental] in prices.ts
+        mode: "tuktuk",
+      },
     ],
   },
 
@@ -360,6 +367,7 @@ function priceFor(
     switch (key) {
       case "helmet": return p.helmet === undefined ? undefined : { price: p.helmet };
       case "delivery": return p.hotelDelivery === undefined ? undefined : { price: p.hotelDelivery };
+      case "updown": return p.usd == null ? undefined : { price: p.usd };
     }
   } else {
     const p = CAMPING_PRICES[slug];
@@ -389,7 +397,13 @@ export function getLines(
       if (service === "rental" && l.key !== "vehicle") {
         const r = RENTAL_PRICES[typeSlug];
         const has =
-          l.key === "cover" ? r?.damageCover : l.key === "helmet" ? r?.helmet : r?.hotelDelivery;
+          l.key === "cover"
+            ? r?.damageCover
+            : l.key === "helmet"
+              ? r?.helmet
+              : l.key === "updown"
+                ? typeSlug === "tuktuk-three" ? (r?.usd ?? undefined) : undefined
+                : r?.hotelDelivery;
         return has !== undefined; // only the extras written in prices.ts
       }
       if (service !== "safari") return true;
