@@ -2,7 +2,7 @@ import LegalBody from "@/components/LegalBody";
 import PageHero from "@/components/PageHero";
 import { terms } from "@/data/legal";
 
-export const metadata = { title: "Terms and Conditions — Canopy Safaris" };
+export const metadata = { title: "Terms and Conditions — The Canofy" };
 
 export default function Page() {
   return (
