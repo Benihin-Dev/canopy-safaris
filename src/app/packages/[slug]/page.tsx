@@ -198,7 +198,7 @@ export default async function PackagePage({ params }: Props) {
     <p className="font-bebas text-5xl tracking-wide text-[#2b1d10]">
       <CurrencyPrice price={pkg.price} />
     </p>
-    <p className="font-inter text-xs text-[#7a6550]">per person</p>
+    <p className="font-inter text-xs text-[#7a6550]">per couple</p>
 
             <Link
              href={`/book?service=safari&type=${pkg.slug}`}
