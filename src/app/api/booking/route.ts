@@ -9,11 +9,14 @@ import { NextResponse } from "next/server";
 import {
   MAX_GUESTS,
   MAX_PERIOD,
+  TRIP_MAX_GUESTS,
   hasType,
   isService,
   normalizeDuration,
   parkOf,
   services,
+  usesGuests,
+  usesPeriod,
 } from "@/data/booking";
 import { buildQuote, clampTickets } from "@/lib/quote";
 import { getParkFeeForGroup } from "@/lib/parkFee";
@@ -77,10 +80,11 @@ export async function POST(req: Request) {
   const svc = services[service];
   const guests = Math.floor(Number(body.guests));
   const period = Math.floor(Number(body.period));
-  if (svc.hasGuests && !(guests >= 1 && guests <= MAX_GUESTS)) {
-    return fail(`Guests must be between 1 and ${MAX_GUESTS}.`);
+  const guestCap = service === "rental" ? TRIP_MAX_GUESTS : MAX_GUESTS;
+  if (usesGuests(service, type) && !(guests >= 1 && guests <= guestCap)) {
+    return fail(`Guests must be between 1 and ${guestCap}.`);
   }
-  if (svc.periodLabel && !(period >= 1 && period <= MAX_PERIOD)) {
+  if (usesPeriod(service, type) && !(period >= 1 && period <= MAX_PERIOD)) {
     return fail(`${svc.periodLabel} must be between 1 and ${MAX_PERIOD}.`);
   }
 
@@ -147,9 +151,9 @@ export async function POST(req: Request) {
         slug: type,
         type: quote.typeLabel,
         date,
-        guests: svc.hasGuests ? quote.guests : "",
-        periodLabel: svc.periodLabel ?? "",
-        period: svc.periodLabel ? quote.period : "",
+        guests: usesGuests(service, type) ? quote.guests : "",
+        periodLabel: usesPeriod(service, type) ? (svc.periodLabel ?? "") : "",
+        period: usesPeriod(service, type) ? quote.period : "",
         name,
         email,
         whatsapp,
