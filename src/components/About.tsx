@@ -200,7 +200,7 @@ export default function About() {
                 {source.kind === "iframe" ? (
                   <iframe
                     src={source.src}
-                    title="Canopy Safaris video"
+                    title="The Canofy video"
                     className="absolute inset-0 size-full"
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     loading="lazy"
