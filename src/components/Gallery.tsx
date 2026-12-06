@@ -66,6 +66,7 @@ export default function Gallery() {
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const offset = useRef(0);
   const paused = useRef(false);
+  const drag = useRef({ active: false, x: 0 });
 
   /* scroll heading effect */
   const headRef = useRef<HTMLDivElement | null>(null);
@@ -200,12 +201,34 @@ export default function Gallery() {
       {/* curved, auto-scrolling panel (full width) */}
       <div
         ref={wrapRef}
-        className="relative w-full overflow-hidden"
-        style={{ perspective: `${PERSPECTIVE}px`, height: itemW * RATIO + 28 }}
+        className="relative w-full cursor-grab overflow-hidden active:cursor-grabbing"
+        style={{
+          perspective: `${PERSPECTIVE}px`,
+          height: itemW * RATIO + 28,
+          touchAction: "pan-y",
+        }}
         onMouseEnter={() => (paused.current = true)}
-        onMouseLeave={() => (paused.current = false)}
-        onTouchStart={() => (paused.current = true)}
-        onTouchEnd={() => (paused.current = false)}
+        onMouseLeave={() => {
+          if (!drag.current.active) paused.current = false;
+        }}
+        onPointerDown={(e) => {
+          drag.current = { active: true, x: e.clientX };
+          paused.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (!drag.current.active) return;
+          offset.current += e.clientX - drag.current.x;
+          drag.current.x = e.clientX;
+        }}
+        onPointerUp={() => {
+          drag.current.active = false;
+          paused.current = false;
+        }}
+        onPointerCancel={() => {
+          drag.current.active = false;
+          paused.current = false;
+        }}
       >
         {items.map((src, i) => (
           <div
