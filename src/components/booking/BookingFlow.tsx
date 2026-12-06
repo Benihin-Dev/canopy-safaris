@@ -23,12 +23,16 @@ import { FALLBACK_LKR_RATE } from "@/data/prices";
 import {
   MAX_GUESTS,
   MAX_PERIOD,
+  TRIP_MAX_GUESTS,
   PAYMENT_NOTE,
   getLines,
   hasDuration,
   hasType,
   isService,
   isScooter,
+  isTrip,
+  usesGuests,
+  usesPeriod,
   scooterTypeFor,
   SCOOTER_SHORT_STAY_MAX_DAYS,
   normalizeDuration,
@@ -214,6 +218,9 @@ const [period, setPeriod] = useState(() => {
   }, [step, status]);
 
   const svc = service ? services[service] : null;
+  const showGuests = !!service && usesGuests(service, type);
+  const showPeriod = !!service && usesPeriod(service, type);
+  const guestMax = service === "rental" ? TRIP_MAX_GUESTS : MAX_GUESTS;
   const typeOpt = svc?.types.find((t) => t.slug === type);
   const lines = useMemo(
     () => (service && type ? getLines(service, type, duration) : []),
@@ -310,7 +317,7 @@ const pickType = (slug: string) => {
 };
      
   const changeGuests = (d: number) => {
-    const next = Math.max(1, Math.min(MAX_GUESTS, guests + d));
+    const next = Math.max(1, Math.min(guestMax, guests + d));
     if (next === guests) return;
     /* extras set to "everyone" follow the new number; others stay, but never above it */
     setExtras((prev) => {
@@ -701,12 +708,12 @@ const pickType = (slug: string) => {
                 />
               </Field>
 
-              {svc.hasGuests && (
+              {showGuests && (
                 <Counter
                   label="Guests"
                   value={guests}
                   min={1}
-                  max={MAX_GUESTS}
+                  max={guestMax}
                   onChange={changeGuests}
                 />
               )}
@@ -726,9 +733,9 @@ const pickType = (slug: string) => {
                   </select>
                 </Field>
               )}
-              {svc.periodLabel && (
+              {showPeriod && svc && (
                 <Counter
-                  label={svc.periodLabel}
+                  label={svc.periodLabel ?? "Days"}
                   value={period}
                   min={1}
                   max={MAX_PERIOD}
@@ -786,7 +793,7 @@ const pickType = (slug: string) => {
                   className={input}
                 />
               </Field>
-              {service !== "rental" && (
+              {(service !== "rental" || isTrip(type)) && (
                 <div className="sm:col-span-2">
                   <Field label="Hotel or pickup place" htmlFor="b-hotel">
                     <div className="flex flex-wrap gap-2 sm:flex-nowrap">
@@ -1074,9 +1081,9 @@ const pickType = (slug: string) => {
               </h2>
               <dl className="mt-3 divide-y divide-[#d9c7a8]/70 border-y border-[#d9c7a8]/70 font-inter text-sm">
                 <Row k={svc.dateLabel} v={form.date} />
-                {svc.hasGuests && <Row k="Guests" v={String(guests)} />}
+                {showGuests && <Row k="Guests" v={String(guests)} />}
                 {timed && <Row k="Duration" v={durationLabel} />}
-                {svc.periodLabel && <Row k={svc.periodLabel} v={String(period)} />}
+                {showPeriod && svc && <Row k={svc.periodLabel ?? "Days"} v={String(period)} />}
                 <Row k="Name" v={form.name.trim()} />
                 {service === "rental" && (
                   <Row k="Passport" v={form.passport.trim()} />
@@ -1412,7 +1419,7 @@ function PriceSummary({
       </h2>
       <p className="font-inter text-xs text-[#7a6550]">
         {quote.typeLabel}
-        {svc.hasGuests && ` - ${quote.guests} guest${quote.guests === 1 ? "" : "s"}`}
+        {usesGuests(quote.service, quote.type) && ` - ${quote.guests} guest${quote.guests === 1 ? "" : "s"}`}
       </p>
 
       <ul className="mt-4 divide-y divide-[#d9c7a8]/70 border-y border-[#d9c7a8]/70">
