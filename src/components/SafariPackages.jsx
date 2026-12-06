@@ -237,6 +237,7 @@ export default function SafariPackages() {
   const [pinIdx, setPinIdx] = useState(-1); // card whose description was opened by a click or tap
   const prevOffset = useRef(new Array(n).fill(0));
   const hovering = useRef(false);
+  const holding = useRef(false); // finger / mouse button is held down ON a card
   const startX = useRef(0);
   const down = useRef(false);
   const moved = useRef(false);
@@ -370,7 +371,7 @@ export default function SafariPackages() {
   /* autoplay: stays HOLD_MS, then moves on, loops forever */
   useEffect(() => {
     const t = setInterval(() => {
-      if (!hovering.current && !document.hidden) next();
+      if (!hovering.current && !holding.current && !document.hidden) next();
     }, HOLD_MS);
     return () => clearInterval(t);
   }, [current]);
@@ -378,6 +379,7 @@ export default function SafariPackages() {
   /* swipe / drag release */
   useEffect(() => {
     const up = (e) => {
+      holding.current = false; // released: autoplay can run again
       if (!down.current) return;
       down.current = false;
       setDragging(false);
@@ -388,8 +390,17 @@ export default function SafariPackages() {
         setTimeout(() => (moved.current = false));
       }
     };
+    const cancel = () => {
+      holding.current = false;
+      down.current = false;
+      setDragging(false);
+    };
     window.addEventListener("pointerup", up);
-    return () => window.removeEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+    return () => {
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+    };
   }, []);
 
   return (
@@ -546,6 +557,8 @@ export default function SafariPackages() {
           down.current = true;
           moved.current = false;
           startX.current = e.clientX;
+          // holding a card = pause autoplay; holding empty space around it does not
+          holding.current = !!e.target.closest?.(".sp-card");
           setDragging(true);
         }}
         onPointerEnter={(e) => {
