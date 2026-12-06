@@ -76,6 +76,7 @@ const GLASS: React.CSSProperties = {
 
 export default function NavBar() {
   const [atTop, setAtTop] = useState(true); // at the very top of the page
+  const [snap, setSnap] = useState(false); // true = switch look instantly (bar hidden)
   const [activeId, setActiveId] = useState(""); // home section in view
   const [open, setOpen] = useState(false);
   const [mobilePkg, setMobilePkg] = useState(false);
@@ -93,19 +94,21 @@ export default function NavBar() {
   const touchInMenu = useRef(false);
   const pathname = usePathname();
 
-  const fullHeight = () => (headerRef.current?.offsetHeight ?? 0) + 12;
+  const fullHeight = () => (headerRef.current?.offsetHeight ?? 0) + 60;
 
-  /* draw the bar `cur` px up. It also fades out a little as it leaves. */
+  /* draw the bar `cur` px up. */
   const draw = () => {
     const el = headerRef.current;
     if (!el) return;
     const full = fullHeight();
     const p = Math.min(1, cur.current / full); // 0 shown ... 1 hidden
-    el.style.transform = `translate3d(0, ${-cur.current}px, 0)`;
-    el.style.opacity = String(1 - p * p); // fades late, so the slide leads
-    el.style.pointerEvents = p >= 0.98 ? "none" : "";
+el.style.transform = `translate3d(0, ${-cur.current}px, 0)`;
+el.style.pointerEvents = p >= 0.98 ? "none" : "";
     /* fully hidden: switch to the pill look now, while nobody can see it */
-    if (p >= 0.98 && window.scrollY >= 24) setAtTop(false);
+    if (p >= 0.98 && window.scrollY >= 24) {
+      setSnap(true);
+      setAtTop(false);
+    }
   };
 
   /* every frame the bar glides a fraction of the way to its target.
@@ -125,6 +128,7 @@ export default function NavBar() {
 
   const moveTo = (t: number) => {
     target.current = Math.max(0, Math.min(fullHeight(), t));
+    if (target.current < fullHeight()) setSnap(false); // bar coming back: animations on again
     if (!raf.current) raf.current = requestAnimationFrame(tick);
   };
 
@@ -135,6 +139,24 @@ export default function NavBar() {
     let frame = 0;
     let idle: ReturnType<typeof setTimeout> | undefined;
 
+let lastSpy = 0;
+const spy = () => {
+  let current = "";
+  if (window.location.pathname === "/") {
+    let best = -Infinity;
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const top = el.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.4 && top > best) {
+        best = top;
+        current = id;
+      }
+    }
+  }
+  setActiveId(current);
+};
+    
     const update = () => {
       frame = 0;
       const y = Math.max(0, window.scrollY);
@@ -166,24 +188,16 @@ export default function NavBar() {
       idle = setTimeout(() => {
         const hide = dir > 0 && target.current > fullHeight() * 0.35;
         moveTo(hide && !openRef.current ? fullHeight() : 0);
-        if (!hide && window.scrollY >= 24) setAtTop(false); // bar stays visible: use the pill look
-      }, 120);
+if (!hide && window.scrollY >= 24) setAtTop(false); // bar stays visible: use the pill look
+spy();
+}, 120);
 
-      /* which home section is in view (for the active link) */
-      let current = "";
-      if (window.location.pathname === "/") {
-        let best = -Infinity;
-        for (const id of SECTION_IDS) {
-          const el = document.getElementById(id);
-          if (!el) continue;
-          const top = el.getBoundingClientRect().top;
-          if (top <= window.innerHeight * 0.4 && top > best) {
-            best = top;
-            current = id;
-          }
-        }
-      }
-      setActiveId(current);
+/* active link: at most every 120ms while scrolling (it reads layout) */
+const now = performance.now();
+if (now - lastSpy > 120) {
+  lastSpy = now;
+  spy();
+}
     };
 
     /* one update per screen frame */
@@ -339,8 +353,9 @@ export default function NavBar() {
     }`;
 
   return (
-    <header
-      ref={headerRef}
+<header
+  ref={headerRef}
+  data-snap={snap}
       onFocusCapture={() => moveTo(0)}
       className={`fixed inset-x-0 top-0 z-50 font-poppins transition-[padding,color] duration-500 will-change-transform ${
         atTop ? "px-0 pt-0 text-white" : "px-4 pt-3 text-[#3d2c1b]"
