@@ -14,6 +14,11 @@ import {
 } from "react-icons/fa";
 import { packages, getPackage } from "@/data/packages";
 import ItinerarySwitch from "@/components/ItinerarySwitch";
+import {
+  CurrencyPrice,
+  CurrencyProvider,
+  CurrencySwitch,
+} from "@/components/Currency";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -183,15 +188,17 @@ export default async function PackagePage({ params }: Props) {
         </div>
 
         {/* sticky booking card */}
-        <aside className="lg:sticky lg:top-8 lg:self-start">
-          <div className="rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]">
-            <p className="font-inter text-xs uppercase tracking-wider text-[#7a6550]">
-              Starting
-            </p>
-            <p className="font-bebas text-5xl tracking-wide text-[#2b1d10]">
-              {pkg.price}
-            </p>
-            <p className="font-inter text-xs text-[#7a6550]">per person</p>
+<aside className="lg:sticky lg:top-8 lg:self-start">
+  <CurrencyProvider>
+  <div className="relative rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]">
+    <CurrencySwitch corner />
+    <p className="font-inter text-xs uppercase tracking-wider text-[#7a6550]">
+      Starting
+    </p>
+    <p className="font-bebas text-5xl tracking-wide text-[#2b1d10]">
+      <CurrencyPrice price={pkg.price} />
+    </p>
+    <p className="font-inter text-xs text-[#7a6550]">per person</p>
 
             <Link
              href={`/book?service=safari&type=${pkg.slug}`}
@@ -217,8 +224,9 @@ className="font-inter mt-3 flex items-center justify-center gap-2 rounded-full b
             >
               Compare packages
             </Link>
-          </div>
-        </aside>
+  </div>
+  </CurrencyProvider>
+</aside>
       </section>
 
       {/* other packages */}
