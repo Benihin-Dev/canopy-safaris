@@ -47,7 +47,7 @@ export const terms: LegalDoc = {
   sections: [
     {
       title: "Booking requests",
-      body: "Sending the booking form is a request, not a confirmed booking. We check availability, email you a PDF with every cost listed, and your booking is confirmed when you reply to us by email or WhatsApp.",
+      body: "Sending the booking form is a request. We email you a PDF booking receipt with the booking details. Payment can be made before arrival or upon arrival.",
     },
     {
       title: "Prices and payment",
