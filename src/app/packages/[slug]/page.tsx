@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = getPackage(slug);
   if (!pkg) return {};
   return {
-    title: `${pkg.title} — Canopy Safaris`,
+    title: `${pkg.title} — The Canofy`,
     description: pkg.tagline,
   };
 }
