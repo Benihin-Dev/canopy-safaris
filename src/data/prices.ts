@@ -59,7 +59,7 @@ export const PARK_FEES: Record<string, { park: string }> = {
    In the booking card these three are listed under the ticket counters.
    --------------------------------------------------------------------- */
 export const JEEP_SEATS = 6;
-export const MAX_GUESTS = 60; // most guests one booking can have (24 = 4 jeeps)
+export const MAX_GUESTS = 60; // most guests one booking can have (60 = 10 jeeps)
 
 /* =====================================================================
    SAFARI PRICES - ONE BLOCK PER SAFARI (booking form, USD)
