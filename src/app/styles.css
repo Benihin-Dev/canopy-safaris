@@ -465,3 +465,7 @@ body {
     animation: none;
   }
 }
+header[data-snap="true"],
+header[data-snap="true"] * {
+  transition: none !important;
+}
