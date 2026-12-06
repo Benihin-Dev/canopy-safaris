@@ -37,8 +37,18 @@ const formatPrice = (price, currency, rate) => {
   const usd = usdNumber(price);
   if (currency === "usd" || !usd) return price; // "On request" stays as it is
   const lkr = Math.round((usd * rate) / 100) * 100; // nearest 100 rupees
-  const prefix = String(price).split("$")[0]; // keeps the word "From "
-  return `${prefix}≈ Rs ${lkr.toLocaleString("en-US")}`;
+  const prefix = String(price).split("$")[0].trim(); // "From"
+  return (
+    <>
+      {prefix && (
+        <>
+          {prefix}
+          <br />
+        </>
+      )}
+      {`≈ Rs ${lkr.toLocaleString("en-US")}`}
+    </>
+  );
 };
 
 /* the 4 sides of the rolling box */
@@ -120,7 +130,7 @@ const css = `
 .sp-media{position:relative;width:100%;aspect-ratio:16/10}
 .sp-img{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#e6d9bf}
 .sp-img::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.12),transparent 45%,rgba(43,29,16,.12));pointer-events:none}
-.sp-price{white-space:nowrap;position:absolute;right:14px;bottom:-16px;z-index:2;background:var(--sp-accent);color:#fff;font-size:.9rem;font-weight:500;border-radius:999px;padding:7px 16px;border:3px solid var(--sp-card-bg)}
+.sp-price{white-space:nowrap;position:absolute;right:14px;bottom:-16px;z-index:2;background:var(--sp-accent);color:#fff;font-size:.9rem;font-weight:500;line-height:1.25;text-align:center;border-radius:20px;padding:7px 16px;border:3px solid var(--sp-card-bg)}
 .sp-badge{position:absolute;top:12px;left:12px;z-index:1;padding:6px 12px;border-radius:999px;background:#2b1d10;color:#fff;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 
 .sp-body{display:flex;flex-direction:column;gap:18px;padding:28px 8px 6px;transition:opacity var(--sp-dur) var(--sp-ease)}
