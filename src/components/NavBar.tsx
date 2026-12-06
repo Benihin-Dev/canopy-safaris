@@ -104,6 +104,8 @@ export default function NavBar() {
     el.style.transform = `translate3d(0, ${-cur.current}px, 0)`;
     el.style.opacity = String(1 - p * p); // fades late, so the slide leads
     el.style.pointerEvents = p >= 0.98 ? "none" : "";
+    /* fully hidden: switch to the pill look now, while nobody can see it */
+    if (p >= 0.98 && window.scrollY >= 24) setAtTop(false);
   };
 
   /* every frame the bar glides a fraction of the way to its target.
@@ -129,6 +131,7 @@ export default function NavBar() {
   useEffect(() => {
     let lastY = window.scrollY;
     let dir = 0;
+    let first = true; // first update after the page loads
     let frame = 0;
     let idle: ReturnType<typeof setTimeout> | undefined;
 
@@ -137,8 +140,11 @@ export default function NavBar() {
       const y = Math.max(0, window.scrollY);
       const diff = y - lastY;
       lastY = y;
-      setAtTop(y < 24);
       if (diff !== 0) dir = diff > 0 ? 1 : -1;
+      /* flat look at the top, pill look on scroll up (or on first load mid-page).
+         Scrolling down from the top keeps the flat look, so nothing morphs. */
+      if (y < 24 || dir < 0 || first) setAtTop(y < 24);
+      first = false;
       if (Math.abs(diff) > 4) {
         setPhoneOpen(false); // any real scroll closes the popups
         if (openRef.current && !touchInMenu.current) {
@@ -160,6 +166,7 @@ export default function NavBar() {
       idle = setTimeout(() => {
         const hide = dir > 0 && target.current > fullHeight() * 0.35;
         moveTo(hide && !openRef.current ? fullHeight() : 0);
+        if (!hide && window.scrollY >= 24) setAtTop(false); // bar stays visible: use the pill look
       }, 120);
 
       /* which home section is in view (for the active link) */
