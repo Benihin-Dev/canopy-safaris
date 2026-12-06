@@ -21,7 +21,7 @@ export type ServiceKey = "safari" | "rental" | "camping";
    group       = one flat price
    day         = price x number of days (rental)
    jeep        = price x number of jeeps (6 guests per jeep) */
-export type Mode = "person" | "personNight" | "group" | "day" | "jeep";
+export type Mode = "person" | "personNight" | "group" | "day" | "jeep" | "tuktuk";
 
 export type Duration = "half" | "full" | "h3" | "h6";
 
@@ -125,7 +125,7 @@ export const services: Record<ServiceKey, Service> = {
       {
         key: "shared",
         label: "Shared jeep",
-        hint: SHARED_JEEP_UNIT === "jeep" ? "Per jeep." : "Per guest.",
+        hint: SHARED_JEEP_UNIT === "jeep" ? "Per jeep for 1 to 2 guests. Each extra guest costs more." : "Per guest.",
         price: 0, // real price: SAFARI_PRICES[safari].sharedJeep in prices.ts
         mode: SHARED_JEEP_UNIT === "jeep" ? "jeep" : "person",
         required: true,
@@ -318,6 +318,20 @@ export const services: Record<ServiceKey, Service> = {
 export const parkOf = (slug: string | null | undefined) =>
   slug ? PARK_FEES[slug] : undefined;
 
+/* the two tuk-tuk trips: guests (not days), one tuk-tuk carries 3, pickup place needed */
+export const TRIP_SLUGS = ["tuktuk-two", "tuktuk-three"];
+export const TRIP_MAX_GUESTS = 30;
+export const TUKTUK_SEATS = 3;
+export const isTrip = (type: string | null | undefined) =>
+  !!type && TRIP_SLUGS.includes(type);
+export const tuktuksFor = (guests: number) =>
+  Math.max(1, Math.ceil(guests / TUKTUK_SEATS));
+/* does this service + type use a Guests counter / a Days counter? */
+export const usesGuests = (service: ServiceKey, type: string | null | undefined) =>
+  services[service].hasGuests || (service === "rental" && isTrip(type));
+export const usesPeriod = (service: ServiceKey, type: string | null | undefined) =>
+  !!services[service].periodLabel && !(service === "rental" && isTrip(type));
+
 /* The price of ONE line for ONE safari / rental / stay, from prices.ts.
    half = the Half day price (only some lines have one). */
 function priceFor(
@@ -403,11 +417,15 @@ export function getLines(
         hint = typeSlug.startsWith("scooter")
           ? "Per day. 2 helmets and 24/7 support included."
           : "Per day. 24/7 support included.";
-        if (RENTAL_PRICES[typeSlug]?.unit === "trip") hint = "One price for the trip.";
+        if (RENTAL_PRICES[typeSlug]?.unit === "trip")
+          hint =
+            typeSlug === "tuktuk-three"
+              ? "Per tuk-tuk, one way. One tuk-tuk carries 3 guests."
+              : "Per tuk-tuk, up and down. One tuk-tuk carries 3 guests.";
         const r = rentals.find((x) => x.slug === typeSlug);
         if (r?.priceUsd) {
           price = r.priceUsd; // fixed dollars from prices.ts
-          if (r.priceUnit === "trip") mode = "group"; // one flat price, not per day
+          if (r.priceUnit === "trip") mode = "tuktuk"; // per tuk-tuk, not per day
         }
       }
       return { ...line, label, hint, price, mode };
