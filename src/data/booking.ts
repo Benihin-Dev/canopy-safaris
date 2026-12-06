@@ -225,7 +225,7 @@ export const services: Record<ServiceKey, Service> = {
       {
         key: "vehicle",
         label: "Vehicle rental",
-        hint: "Per day. Insurance, 2 helmets and 24/7 support included.",
+        hint: "Per day. 24/7 support included.",
         price: 0, // the real price comes from prices.ts through rentals.ts
         mode: "day",
         required: true,
