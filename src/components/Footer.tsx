@@ -161,11 +161,11 @@ export default function Footer() {
 
           {/* : centered, white, no text */}
           <div className="order-first flex items-center justify-center border-b border-white/30 pb-4 sm:order-0 sm:border-x sm:border-b-0 sm:pb-0">
-            <Link href="/" aria-label="Canopy Safaris home">
+            <Link href="/" aria-label="The Canofy home">
               <Image
                 className="size-28 object-contain brightness-0 invert sm:size-52"
                 src="/images/logo.png"
-                alt="Canopy Safaris logo"
+                alt="The Canofy logo"
                 width={250}
                 height={250}
               />
