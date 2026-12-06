@@ -3,7 +3,7 @@ import Reveal from "@/components/Reveal";
 import GalleryExplorer from "@/components/GalleryExplorer";
 import { getGalleryItems } from "@/lib/galleryScan";
 
-export const metadata = { title: "Gallery — Canopy Safaris" };
+export const metadata = { title: "Gallery — The Canofy" };
 
 export default function GalleryPage() {
   const items = getGalleryItems();
