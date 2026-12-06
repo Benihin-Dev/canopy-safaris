@@ -67,7 +67,7 @@ export const terms: LegalDoc = {
     },
     {
       title: "Using this website",
-      body: "The photos, text and design on this site belong to Canopy Safaris. Please do not copy them without asking us first.",
+      body: "The photos, text and design on this site belong to The Canofy. Please do not copy them without asking us first.",
     },
     {
       title: "Contact",
