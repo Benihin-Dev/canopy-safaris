@@ -60,6 +60,7 @@ export const PARK_FEES: Record<string, { park: string }> = {
    --------------------------------------------------------------------- */
 export const JEEP_SEATS = 6;
 export const MAX_GUESTS = 60; // most guests one booking can have (24 = 4 jeeps)
+export const JEEP_BASE_GUESTS = 2; // guests covered by the base jeep price (1 or 2 guests)
 
 /* =====================================================================
    SAFARI PRICES - ONE BLOCK PER SAFARI (booking form, USD)
@@ -85,6 +86,7 @@ export const SHARED_JEEP_UNIT: "guest" | "jeep" = "jeep"; // "guest" = x guests,
 
 export type SafariPrices = {
   sharedJeep: number | { half?: number; h3?: number; h6?: number; full: number };
+  extraGuest: { half?: number; h3?: number; h6?: number; full: number }; // USD per guest above 2 in a jeep. A missing duration uses "full"
   water: number;
   hotelPickup: number;
   privateJeep: number;
@@ -100,6 +102,7 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- KUMANA ---------- */
   "kumana-safari": {
     sharedJeep: { full: 100, half: 55 },
+    extraGuest: { half: 10, full: 20 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 15,
@@ -112,6 +115,7 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- YALA ---------- */
   "yala-safari": {
     sharedJeep: { full: 110, half: 60 },
+    extraGuest: { half: 10, full: 20 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 20,
@@ -124,6 +128,7 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- WILPATTU ---------- */
   "wilpattu-safari": {
     sharedJeep: { full: 110, half: 60 },
+    extraGuest: { half: 10, full: 20 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 20,
@@ -136,6 +141,7 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- UDAWALAWE ---------- */
   "udawalawe-safari": {
     sharedJeep: { h3: 28, h6: 50, full: 70 },
+    extraGuest: { h3: 10, h6: 15, full: 20 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 15,
@@ -148,10 +154,11 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- NIGHT SAFARI (no half / full day: the "full" numbers are used) ---------- */
   "night-safari": {
     sharedJeep: 40,
+    extraGuest: { full: 20 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 20,
-    naturalist: { full: 15, half: 15 },
+    naturalist: { full: 20, half: 20 },
     dinner: 10,
     snack: { full: 2, half: 2 },
     beverage: { full: 1, half: 1 },
@@ -159,6 +166,7 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- ADVENTURE SAFARI (no half / full day: the "full" numbers are used) ---------- */
   "adventure-safari": {
     sharedJeep: 40,
+    extraGuest: { full: 20 },
     water: 0,
     hotelPickup: 0,
     privateJeep: 20,
