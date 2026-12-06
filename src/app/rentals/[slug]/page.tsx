@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = getRental(slug);
   if (!r) return {};
   return {
-    title: `${r.title} — Canopy Rentals`,
+    title: `${r.title} — The Canofy`,
     description: r.sub,
   };
 }
