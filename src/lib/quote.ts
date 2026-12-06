@@ -17,7 +17,7 @@ import {
   type Line,
   type ServiceKey,
 } from "@/data/booking";
-import { JEEP_SEATS } from "@/data/prices";
+import { JEEP_SEATS, JEEP_BASE_GUESTS, SAFARI_PRICES } from "@/data/prices";
 
 export type Selection = {
   service: ServiceKey;
@@ -67,6 +67,17 @@ const clamp = (n: number, min: number, max: number) =>
 /* 6 guests per jeep: 1-6 = 1 jeep, 7-12 = 2, 13-18 = 3 ... */
 export const jeepsFor = (guests: number) =>
   Math.max(1, Math.ceil(guests / JEEP_SEATS));
+
+/* guests in each jeep, filled to 6 first: 8 -> [6, 2], 13 -> [6, 6, 1] */
+export const jeepLoads = (seats: number) => {
+  const loads: number[] = [];
+  let left = Math.max(1, seats);
+  while (left > 0) {
+    loads.push(Math.min(JEEP_SEATS, left));
+    left -= JEEP_SEATS;
+  }
+  return loads;
+};
 
 /* full + half never go above the guests; everyone left is under 5 (free) */
 export function clampTickets(
@@ -135,8 +146,20 @@ export function buildQuote(sel: Selection): Quote | null {
       amount = l.price * qty * period;
       detail = `${who} x ${period} ${periodWord}${plural(period)} x ${money(l.price)}`;
     } else if (l.mode === "jeep") {
-      amount = l.price * jeeps;
-      detail = `${jeeps} jeep${plural(jeeps)} x ${money(l.price)}`;
+      const ex = l.key === "shared" ? SAFARI_PRICES[sel.type]?.extraGuest : undefined;
+      const perExtra = ex ? (ex[duration] ?? ex.full) : 0;
+      const loads = jeepLoads(seats);
+      const extraGuests = loads.reduce(
+        (s, n) => s + Math.max(0, n - JEEP_BASE_GUESTS),
+        0,
+      );
+      if (perExtra > 0 && extraGuests > 0) {
+        amount = l.price * jeeps + perExtra * extraGuests;
+        detail = `${jeeps} x ${money(l.price)} jeep${plural(jeeps)} (${loads.join(" + ")} guests) + ${extraGuests} extra guest${plural(extraGuests)} x ${money(perExtra)} each`;
+      } else {
+        amount = l.price * jeeps;
+        detail = `${jeeps} jeep${plural(jeeps)} x ${money(l.price)}`;
+      }
     } else if (l.mode === "day") {
       amount = l.price * period;
       detail = `${period} ${periodWord}${plural(period)} x ${money(l.price)}`;
