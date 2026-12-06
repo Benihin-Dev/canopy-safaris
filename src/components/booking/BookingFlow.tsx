@@ -104,12 +104,18 @@ export default function BookingFlow({
   const t = sp.get("type");
   const d = sp.get("date");
   const paramDate = d && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "";
+  const dn = Number(sp.get("days"));
+  const paramDays = Number.isInteger(dn) && dn >= 1 && dn <= MAX_PERIOD ? dn : 0;
+  const gn = Number(sp.get("guests"));
+  const paramGuests = Number.isInteger(gn) && gn >= 1 && gn <= MAX_GUESTS ? gn : 0;
   return (
     <Flow
-      key={`${s ?? ""}|${t ?? ""}|${paramDate}`}
+      key={`${s ?? ""}|${t ?? ""}|${paramDate}|${paramDays}|${paramGuests}`}
       paramService={isService(s) ? s : null}
       paramType={t}
       paramDate={paramDate}
+      paramDays={paramDays}
+      paramGuests={paramGuests}
       onServiceChange={onServiceChange}
     />
   );
@@ -119,11 +125,15 @@ function Flow({
   paramService,
   paramType,
   paramDate,
+  paramDays,
+  paramGuests,
   onServiceChange,
 }: {
   paramService: ServiceKey | null;
   paramType: string | null;
   paramDate: string;
+  paramDays: number;
+  paramGuests: number;
   onServiceChange?: (s: ServiceKey) => void;
 }) {
   const locked = !!paramService && hasType(paramService, paramType);
@@ -136,10 +146,12 @@ function Flow({
       return services[paramService].types[0].slug;
     return null;
   });
-  const [guests, setGuests] = useState(2);
-const [period, setPeriod] = useState(() =>
-  locked && paramType === "scooter-two" ? SCOOTER_SHORT_STAY_MAX_DAYS + 1 : 1,
-);
+  const [guests, setGuests] = useState(paramGuests || 2);
+const [period, setPeriod] = useState(() => {
+  if (!locked) return 1;
+  if (paramService === "rental" && paramDays) return paramDays;
+  return paramType === "scooter-two" ? SCOOTER_SHORT_STAY_MAX_DAYS + 1 : 1;
+});
   const [extras, setExtras] = useState<Record<string, number>>({});
   const [duration, setDuration] = useState<Duration>("half");
   const [form, setForm] = useState<Form>({
@@ -160,7 +172,7 @@ const [period, setPeriod] = useState(() =>
   const [rate, setRate] = useState(FALLBACK_LKR_RATE); // used only if the live rate fails
   const [liveRate, setLiveRate] = useState(false);
   const [entrance, setEntrance] = useState(true); // park entrance ticket ticked by default
-  const [tix, setTix] = useState({ full: 2, half: 0 }); // the rest are under 5 (free)
+  const [tix, setTix] = useState({ full: paramGuests || 2, half: 0 }); // the rest are under 5 (free)
   const [locMsg, setLocMsg] = useState<LocMsg | null>(null);
   const [parkFee, setParkFee] = useState<number | undefined>();
   const [feeFailed, setFeeFailed] = useState(false);
