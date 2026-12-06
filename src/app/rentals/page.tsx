@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { rentals } from "@/data/rentals";
 
-export const metadata = { title: "Scooter Rentals — Canopy Safaris" };
+export const metadata = { title: "Scooter Rentals — The Canofy" };
 
 export default function RentalsPage() {
   return (
