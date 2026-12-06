@@ -11,7 +11,13 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Playfair_Display, DM_Sans, Cinzel } from "next/font/google";
-import { MAX_GUESTS, services, type ServiceKey } from "@/data/booking";
+import {
+  MAX_GUESTS,
+  MAX_PERIOD,
+  SCOOTER_SHORT_STAY_MAX_DAYS,
+  services,
+  type ServiceKey,
+} from "@/data/booking";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -33,6 +39,10 @@ const cinzel = Cinzel({
 });
 
 const TABS: ServiceKey[] = ["safari", "rental", "camping"];
+
+/* rentals charged per guest (one tuk-tuk seats 3); every other rental is per day */
+const TRIP_SLUGS = ["tuktuk-two", "tuktuk-three"];
+const TRIP_MAX_GUESTS = 30;
 
 /* the phrases that type, wait, erase and rotate */
 const PHRASES = [
@@ -121,6 +131,13 @@ export default function Hero() {
   const [date, setDate] = useState("");
   const [guests, setGuests] = useState(2);
 
+  const [days, setDays] = useState(1);
+  const isTrip = tab === "rental" && TRIP_SLUGS.includes(type);
+  const showDays = tab === "rental" && !isTrip; // scooter, daily tuk-tuk
+  const showGuests = service.hasGuests || isTrip; // safari, camping, the two trips
+  const maxGuests = isTrip ? TRIP_MAX_GUESTS : MAX_GUESTS;
+  const guestsShown = Math.min(guests, maxGuests);
+   
   /* today (local) = earliest date a guest can pick */
   const today = useMemo(() => {
     const d = new Date();
@@ -140,9 +157,17 @@ export default function Hero() {
   };
 
   const goBook = () => {
-    const q = new URLSearchParams({ service: tab, type });
+    // scooters: more than 3 days is the Long Stay rental
+    const bookType =
+      showDays && type.startsWith("scooter")
+        ? days > SCOOTER_SHORT_STAY_MAX_DAYS
+          ? "scooter-two"
+          : "scooter-one"
+        : type;
+    const q = new URLSearchParams({ service: tab, type: bookType });
     if (date) q.set("date", date);
-    if (service.hasGuests) q.set("guests", String(guests));
+    if (showGuests) q.set("guests", String(guestsShown));
+    if (showDays) q.set("days", String(days));
     router.push(`/book?${q.toString()}`);
   };
 
@@ -249,13 +274,9 @@ export default function Hero() {
 
             {/* ---------- booking bar ---------- */}
             <div
-              className={`${dmSans.className} mt-4 grid w-full max-w-175 grid-cols-2 gap-1.5 rounded-[22px] border border-[#f1c46b] bg-[#fffdf6] p-2.5 text-left text-[#2b1d10] shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)] ${
-                service.hasGuests
-                  ? "md:grid-cols-[1.3fr_1fr_1fr_auto]"
-                  : "md:grid-cols-[1.3fr_1fr_auto]"
-              }`}
+               className={`${dmSans.className} mt-4 grid w-full max-w-175 grid-cols-2 gap-1.5 rounded-[22px] border border-[#f1c46b] bg-[#fffdf6] p-2.5 text-left text-[#2b1d10] shadow-[0_30px_60px_-20px_rgba(0,0,0,.8)] md:grid-cols-[1.3fr_1fr_1fr_auto]`}
             >
-              <div className="col-span-2 rounded-[14px] px-3.5 py-2 hover:bg-[#f6e6c8] md:col-span-1">
+              <div className="col-span-2 min-w-0 rounded-[14px] px-3.5 py-2 hover:bg-[#f6e6c8] md:col-span-1">
                 <label htmlFor="hero-type" className={label}>
                   Experience
                 </label>
@@ -263,7 +284,7 @@ export default function Hero() {
                   id="hero-type"
                   value={type}
                   onChange={(e) => setType(e.target.value)}
-                  className={field}
+                  className={`${field} truncate`}
                 >
                   {service.types.map((t) => (
                     <option key={t.slug} value={t.slug}>
@@ -273,11 +294,7 @@ export default function Hero() {
                 </select>
               </div>
 
-              <div
-                className={`rounded-[14px] px-3.5 py-2 hover:bg-[#f6e6c8] ${
-                  service.hasGuests ? "" : "col-span-2 md:col-span-1"
-                }`}
-              >
+             <div className="rounded-[14px] px-3.5 py-2 hover:bg-[#f6e6c8]">
                 <label htmlFor="hero-date" className={label}>
                   {service.dateLabel}
                 </label>
@@ -305,24 +322,44 @@ export default function Hero() {
                 </div>
               </div>
 
-              {service.hasGuests && (
+              {showGuests && (
                 <div className="rounded-[14px] px-3.5 py-2 hover:bg-[#f6e6c8]">
                   <label htmlFor="hero-guests" className={label}>
                     Guests
                   </label>
                   <select
                     id="hero-guests"
-                    value={guests}
+                    value={guestsShown}
                     onChange={(e) => setGuests(Number(e.target.value))}
                     className={field}
                   >
-                    {Array.from({ length: MAX_GUESTS }, (_, i) => i + 1).map(
+                    {Array.from({ length: maxGuests }, (_, i) => i + 1).map(
                       (n) => (
                         <option key={n} value={n}>
                           {n} {n === 1 ? "guest" : "guests"}
                         </option>
                       ),
                     )}
+                  </select>
+                </div>
+              )}
+
+              {showDays && (
+                <div className="rounded-[14px] px-3.5 py-2 hover:bg-[#f6e6c8]">
+                  <label htmlFor="hero-days" className={label}>
+                    Days
+                  </label>
+                  <select
+                    id="hero-days"
+                    value={days}
+                    onChange={(e) => setDays(Number(e.target.value))}
+                    className={field}
+                  >
+                    {Array.from({ length: MAX_PERIOD }, (_, i) => i + 1).map((n) => (
+                      <option key={n} value={n}>
+                        {n} {n === 1 ? "day" : "days"}
+                      </option>
+                    ))}
                   </select>
                 </div>
               )}
