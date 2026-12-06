@@ -957,15 +957,17 @@ const pickType = (slug: string) => {
                           className="mt-1 size-4 cursor-pointer accent-[#a15f21]"
                         />
                         <div className="min-w-0 flex-1">
-                          <label
-                            htmlFor="x-entrance"
-                            className="cursor-pointer font-inter text-sm font-semibold text-[#2b1d10]"
-                          >
-                            Entrance ticket ({park.park})
-                            <span className="ml-2 rounded-md bg-[#f0eee5] px-2 py-0.5 font-inter text-[11px] font-medium text-[#7a6550]">
-                              Ticked by default
-                            </span>
-                          </label>
+<label
+  htmlFor="x-entrance"
+  className="cursor-pointer font-inter text-sm font-semibold text-[#2b1d10]"
+>
+  Entrance ticket ({park.park})
+  {entrance && (
+    <span className="ml-2 rounded-md bg-[#f0eee5] px-2 py-0.5 font-inter text-[11px] font-medium text-[#7a6550]">
+      Ticked by default
+    </span>
+  )}
+</label>
                           <p className="font-inter text-xs text-[#7a6550]">
                             Untick if you already have your own tickets.
                           </p>
@@ -1107,8 +1109,8 @@ const pickType = (slug: string) => {
                 {liveRate ? "" : " (estimated rate)"}
               </p>
               <p className="mt-4 font-inter text-[11px] leading-4 text-[#9a8a77]">
-                Every cost is listed above. There are no other charges. Rupee price is
-                approximate.
+                Every cost is listed above. There are no other charges.
+                LKR prices may vary with exchange rates.
               </p>
             </div>
           </div>
@@ -1422,8 +1424,8 @@ function PriceSummary({
         {live ? "" : " (estimated rate)"}
       </p>
       <p className="mt-4 font-inter text-[11px] leading-4 text-[#9a8a77]">
-        Every cost is listed above. There are no other charges. Rupee price is
-        approximate.
+        Every cost is listed above. There are no other charges.
+        LKR prices may vary with exchange rates.
       </p>
     </div>
   );
