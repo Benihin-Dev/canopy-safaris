@@ -7,7 +7,7 @@ import ReviewMarquee from "@/components/ReviewMarquee";
 import GuestbookWall from "@/components/GuestbookWall";
 import { reviews } from "@/data/reviews";
 
-export const metadata = { title: "Guestbook — Canopy Safaris" };
+export const metadata = { title: "Guestbook — The Canofy" };
 
 export default function GuestbookPage() {
   const total = reviews.length;
