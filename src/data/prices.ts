@@ -59,7 +59,7 @@ export const PARK_FEES: Record<string, { park: string }> = {
    In the booking card these three are listed under the ticket counters.
    --------------------------------------------------------------------- */
 export const JEEP_SEATS = 6;
-export const MAX_GUESTS = 60; // most guests one booking can have (60 = 10 jeeps)
+export const MAX_GUESTS = 60; // most guests one booking can have (24 = 4 jeeps)
 
 /* =====================================================================
    SAFARI PRICES - ONE BLOCK PER SAFARI (booking form, USD)
@@ -73,14 +73,13 @@ export const MAX_GUESTS = 60; // most guests one booking can have (60 = 10 jeeps
    hotelPickup  always included, one price for the group
    privateJeep  optional, per jeep (6 seats), NO VAT, added ON TOP of sharedJeep
    naturalist   optional, one price for the group. half = Half day
-   breakfast    optional, per guest (day safaris)
+   breakfast    optional, per guest (day safaris only; leave out if not offered)
    lunch        optional, per guest (Full day safaris only)
    dinner       optional, per guest (Night + Adventure safari only)
    snack        optional, per guest. half = Half day
    beverage     optional, per guest. half = Half day
    A number that does not apply to a safari (e.g. dinner for Kumana) is
    simply never shown, so you can leave it as it is.
-   ALL NUMBERS BELOW ARE PLACEHOLDERS (sharedJeep 15): CHANGE THEM.
    ===================================================================== */
 export const SHARED_JEEP_UNIT: "guest" | "jeep" = "jeep"; // "guest" = x guests, "jeep" = x jeeps
 
@@ -90,9 +89,9 @@ export type SafariPrices = {
   hotelPickup: number;
   privateJeep: number;
   naturalist: { full: number; half: number };
-  breakfast: number;
-  lunch: number;
-  dinner: number;
+  breakfast?: number; // only safaris that offer it
+  lunch?: number;
+  dinner?: number;
   snack: { full: number; half: number };
   beverage: { full: number; half: number };
 };
@@ -152,10 +151,10 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
     water: 0,
     hotelPickup: 0,
     privateJeep: 20,
-    naturalist: 15,
+    naturalist: { full: 15, half: 15 },
     dinner: 10,
-    snack: 2,
-    beverage: 1,
+    snack: { full: 2, half: 2 },
+    beverage: { full: 1, half: 1 },
   },
   /* ---------- ADVENTURE SAFARI (no half / full day: the "full" numbers are used) ---------- */
   "adventure-safari": {
@@ -163,10 +162,10 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
     water: 0,
     hotelPickup: 0,
     privateJeep: 20,
-    naturalist: 15,
+    naturalist: { full: 15, half: 15 },
     dinner: 10,
-    snack: 2,
-    beverage: 1,
+    snack: { full: 2, half: 2 },
+    beverage: { full: 1, half: 1 },
   },
 };
 
