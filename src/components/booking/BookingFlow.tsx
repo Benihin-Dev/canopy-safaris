@@ -577,8 +577,8 @@ const pickType = (slug: string) => {
             Request sent
           </h2>
           <p className="mt-3 font-inter text-sm leading-6 text-[#5b4733]">
-            Thank you, {form.name.trim()}. We will check your booking and email
-            a PDF with every cost listed to {form.email.trim()}.
+            Thank you, {form.name.trim()}. We will email a PDF booking receipt
+               to {form.email.trim()}.
           </p>
           <p className="mt-4 font-inter text-xs text-[#7a6550]">
             Your reference: <b className="text-[#2b1d10]">{ref}</b>
@@ -1119,12 +1119,21 @@ const pickType = (slug: string) => {
             <h3 className="font-bebas text-2xl uppercase tracking-wide text-[#2b1d10]">
               What happens next
             </h3>
-            <ol className="mt-2 list-decimal space-y-1 pl-5 font-inter text-sm text-[#5b4733]">
-              <li>We receive your request and check availability.</li>
-              <li>We email you a PDF with every cost listed.</li>
-              <li>You confirm by reply or on WhatsApp.</li>
-            </ol>
-            <p className="mt-3 font-inter text-xs text-[#7a6550]">{PAYMENT_NOTE}</p>
+<ol className="mt-2 list-decimal space-y-1 pl-5 font-inter text-sm text-[#5b4733]">
+  {service === "safari" ? (
+    <>
+      <li>We receive your booking request.</li>
+      <li>We email you a PDF booking receipt with a breakdown of all costs.</li>
+      <li>You can pay before arrival or upon arrival.</li>
+    </>
+  ) : (
+    <>
+      <li>We receive your booking request and check availability.</li>
+      <li>We email you a PDF booking receipt with all booking details.</li>
+      <li>You can pay before arrival or upon arrival.</li>
+    </>
+  )}
+</ol>
 
             {status === "error" && (
               <p role="alert" className="mt-5 font-inter text-sm text-[#b42318]">
