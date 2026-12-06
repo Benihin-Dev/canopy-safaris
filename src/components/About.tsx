@@ -16,7 +16,7 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"] });
 
 /* Put a cover picture for the video here, e.g. "/images/aboutImg.png".
    Leave it empty to show the dark brown frame only. */
-const POSTER = "";
+const POSTER = "/images/about/aboutcover.jpg";
 
 /* Wilpattu popup buttons */
 const PORTFOLIO_URL = "https://jastanric.vercel.app/";
