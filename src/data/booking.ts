@@ -334,9 +334,9 @@ function priceFor(
       case "pickup": return { price: p.hotelPickup };
       case "jeep": return { price: p.privateJeep };
       case "guide": return { price: p.naturalist.full, half: p.naturalist.half };
-      case "breakfast": return { price: p.breakfast };
-      case "lunch": return { price: p.lunch };
-      case "dinner": return { price: p.dinner };
+      case "breakfast": return { price: p.breakfast ?? 0 };
+      case "lunch": return { price: p.lunch ?? 0 };
+      case "dinner": return { price: p.dinner ?? 0 };
       case "snack": return { price: p.snack.full, half: p.snack.half };
       case "beverage": return { price: p.beverage.full, half: p.beverage.half };
     }
@@ -352,8 +352,8 @@ function priceFor(
     if (!p) return undefined;
     switch (key) {
       case "tent": return { price: p.tent };
-      case "dinner": return { price: p.dinner };
-      case "breakfast": return { price: p.breakfast };
+      case "dinner": return { price: p.dinner ?? 0 };
+      case "breakfast": return { price: p.breakfast ?? 0 };
       case "walk": return { price: p.birdwatchWalk };
       case "transport": return { price: p.transport };
     }
