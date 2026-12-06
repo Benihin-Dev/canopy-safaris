@@ -72,8 +72,18 @@ export function CurrencyPrice({
   const usd = Number(price.replace(/[^0-9.]/g, ""));
   if (currency === "usd" || !usd) return <>{text}</>; // "On request" stays as it is
   const lkr = Math.round((usd * rate) / 100) * 100; // nearest 100 rupees
-  const prefix = dropFrom ? "" : price.split("$")[0]; // keeps the word "From "
-  return <>{`${prefix}≈ Rs ${lkr.toLocaleString("en-US")}`}</>;
+  const prefix = dropFrom ? "" : price.split("$")[0].trim(); // "From"
+  return (
+    <>
+      {prefix && (
+        <>
+          {prefix}
+          <br />
+        </>
+      )}
+      {`≈ Rs ${lkr.toLocaleString("en-US")}`}
+    </>
+  );
 }
 
 /* the USD / LKR pill.
