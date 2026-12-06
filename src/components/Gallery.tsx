@@ -207,9 +207,11 @@ export default function Gallery() {
           height: itemW * RATIO + 28,
           touchAction: "pan-y",
         }}
-        onMouseEnter={() => (paused.current = true)}
-        onMouseLeave={() => {
-          if (!drag.current.active) paused.current = false;
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") paused.current = true;
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse" && !drag.current.active) paused.current = false;
         }}
         onPointerDown={(e) => {
           drag.current = { active: true, x: e.clientX };
