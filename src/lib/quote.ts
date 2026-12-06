@@ -1,11 +1,15 @@
 /* The price maths lives here ONCE. The booking form uses it to show the live
    price, and the server (api/booking) uses it again before saving, so a guest
    can never change a price from the browser. */
-
 import {
   MAX_GUESTS,
   MAX_PERIOD,
+  TRIP_MAX_GUESTS,
   getLines,
+  isTrip,
+  tuktuksFor,
+  usesGuests,
+  usesPeriod,
   hasDuration,
   hasType,
   isService,
@@ -117,8 +121,10 @@ export function buildQuote(sel: Selection): Quote | null {
 
   const svc = services[sel.service];
   const duration = normalizeDuration(sel.type, sel.duration);
-  const guests = svc.hasGuests ? clamp(sel.guests, 1, MAX_GUESTS) : 1;
-  const period = svc.periodLabel ? clamp(sel.period, 1, MAX_PERIOD) : 1;
+  const guestCap = sel.service === "rental" ? TRIP_MAX_GUESTS : MAX_GUESTS;
+  const guests = usesGuests(sel.service, sel.type) ? clamp(sel.guests, 1, guestCap) : 1;
+  const period = usesPeriod(sel.service, sel.type) ? clamp(sel.period, 1, MAX_PERIOD) : 1;
+  const tuktuks = sel.service === "rental" && isTrip(sel.type) ? tuktuksFor(guests) : 1;
   const periodWord = svc.periodLabel === "Nights" ? "night" : "day";
   const plural = (n: number) => (n === 1 ? "" : "s");
 
@@ -160,6 +166,9 @@ export function buildQuote(sel: Selection): Quote | null {
         amount = l.price * jeeps;
         detail = `${jeeps} jeep${plural(jeeps)} x ${money(l.price)}`;
       }
+    } else if (l.mode === "tuktuk") {
+      amount = l.price * tuktuks;
+      detail = `${tuktuks} tuk-tuk${plural(tuktuks)} x ${money(l.price)}`;
     } else if (l.mode === "day") {
       amount = l.price * period;
       detail = `${period} ${periodWord}${plural(period)} x ${money(l.price)}`;
