@@ -255,7 +255,7 @@ export default function RentalBookingCard({
           onRequest ? "hidden" : ""
         }`}
       >
-        Rupee price is approximate{live ? "" : " (estimated rate)"}.{" "}
+        LKR prices may vary with exchange rates{live ? "" : " (estimated rate)"}.{" "}
         <a
           href="https://www.exchangerate-api.com"
           target="_blank"
