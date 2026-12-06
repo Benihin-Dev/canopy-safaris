@@ -173,7 +173,7 @@ export const packages: SafariPackage[] = [
     notes: [
       "The bonfire dinner is optional, is not included in the package price, and can be arranged upon request according to your preferences.",
       "In accordance with applicable government regulations, night safari activities take place in the surrounding buffer zone rather than inside Kumana National Park.",
-      "Upon request, we can also arrange a hike at Kudumbigala Mountain, a visit to Uhana Murugan Kovil, or a visit to Muhudu Maha Viharaya Temple.",
+      "Upon request, we can also arrange a hike at Kudumbigala Mountain, a visit to Okanda Murugan Temple, or a visit to Muhudu Maha Viharaya Temple.",
     ],
     itinerary: [
       { time: "05:00 PM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
@@ -210,7 +210,7 @@ export const packages: SafariPackage[] = [
     notes: [
       "The bonfire dinner is optional and not included in the package. It can be arranged upon request according to your preferences.",
       "As per government regulations, night safari activities take place in the surrounding buffer zone rather than inside Kumana National Park.",
-      "Upon request, we can arrange a sunset visit to Elephant Rock, a visit to Uhana Murugan Kovil, or a visit to Muhudu Maha Viharaya Temple.",
+      "Upon request, we can arrange a sunset visit to Elephant Rock, a visit to Okanda Murugan Temple, or a visit to Muhudu Maha Viharaya Temple.",
     ],
     itinerary: [
       { time: "04:00 PM", title: "Hotel Pickup", text: "Pickup from your hotel or preferred meeting point." },
