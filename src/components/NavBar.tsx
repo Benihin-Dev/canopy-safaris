@@ -49,7 +49,7 @@ const SECTION_IDS = [
                      0 = normal, negative = move left, positive = move right. */
 const LOGO = "/images/logo.png";
 const LOGO_WHITE: string | null = null;
-const LOGO_ALT = "Canopy Safaris";
+const LOGO_ALT = "The Canofy";
 
 const LOGO_HEIGHT_PHONE = 52;
 const LOGO_HEIGHT_DESKTOP = 64;
@@ -375,7 +375,7 @@ export default function NavBar() {
                 "--logo-h-desktop": `${LOGO_HEIGHT_DESKTOP}px`,
               } as React.CSSProperties
             }
-            aria-label="Canopy Safaris home"
+            aria-label="The Canofy home"
           >
             <span className="grid h-[var(--logo-h-phone)] sm:h-[var(--logo-h-desktop)]">
               {/* normal logo (after scrolling). Without a separate white file it is turned white at the top. */}
