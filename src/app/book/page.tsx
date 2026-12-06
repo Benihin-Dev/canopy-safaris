@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import BookingPageContent from "@/components/booking/BookingPageContent";
 
-export const metadata = { title: "Book — Canopy Safaris" };
+export const metadata = { title: "Book — The Canofy" };
 
 export default function BookPage() {
   return (
