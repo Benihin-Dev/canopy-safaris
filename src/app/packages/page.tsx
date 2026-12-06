@@ -9,6 +9,11 @@ import {
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { packages } from "@/data/packages";
+import {
+  CurrencyPrice,
+  CurrencyProvider,
+  CurrencySwitch,
+} from "@/components/Currency";
 
 export const metadata = { title: "Safari Packages — The Canofy" };
 
@@ -22,8 +27,12 @@ export default function PackagesPage() {
         img="/images/safari/safarihero.jpg"
       />
 
+      <CurrencyProvider>
       <section className="bg-[#f0eee5] py-20">
         <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 md:px-12">
+          <div className="-mb-4">
+            <CurrencySwitch />
+          </div>
           {packages.map((p, i) => {
             const meta = [
               { Icon: IoTimeOutline, label: "Duration", value: p.duration },
@@ -103,8 +112,8 @@ export default function PackagesPage() {
                     {/* Footer */}
                     <div className="mt-7 flex items-center justify-between gap-4">
                       <span className="font-bebas text-3xl tracking-wide text-[#a15f21]">
-                        {p.price}
-                      </span>
+                     <CurrencyPrice price={p.price} />
+                    </span>
                       <Link
                         href={`/packages/${p.slug}`}
                         className="inline-flex items-center gap-3 rounded-full bg-[#a15f21] py-2 pl-6 pr-2 font-inter text-sm font-semibold text-white transition-colors hover:bg-[#7d4a19] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21]"
@@ -122,6 +131,8 @@ export default function PackagesPage() {
           })}
         </div>
       </section>
+      </CurrencyProvider>
     </>
   );
 }
+
