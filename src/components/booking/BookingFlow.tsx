@@ -112,14 +112,16 @@ export default function BookingFlow({
   const paramDays = Number.isInteger(dn) && dn >= 1 && dn <= MAX_PERIOD ? dn : 0;
   const gn = Number(sp.get("guests"));
   const paramGuests = Number.isInteger(gn) && gn >= 1 && gn <= MAX_GUESTS ? gn : 0;
+  const paramUpDown = sp.get("updown") === "1";
   return (
     <Flow
-      key={`${s ?? ""}|${t ?? ""}|${paramDate}|${paramDays}|${paramGuests}`}
+      key={`${s ?? ""}|${t ?? ""}|${paramDate}|${paramDays}|${paramGuests}|${paramUpDown ? 1 : 0}`}
       paramService={isService(s) ? s : null}
       paramType={t}
       paramDate={paramDate}
       paramDays={paramDays}
       paramGuests={paramGuests}
+      paramUpDown={paramUpDown}
       onServiceChange={onServiceChange}
     />
   );
@@ -131,6 +133,7 @@ function Flow({
   paramDate,
   paramDays,
   paramGuests,
+  paramUpDown,
   onServiceChange,
 }: {
   paramService: ServiceKey | null;
@@ -138,6 +141,7 @@ function Flow({
   paramDate: string;
   paramDays: number;
   paramGuests: number;
+  paramUpDown: boolean;
   onServiceChange?: (s: ServiceKey) => void;
 }) {
   const locked = !!paramService && hasType(paramService, paramType);
@@ -156,7 +160,11 @@ const [period, setPeriod] = useState(() => {
   if (paramService === "rental" && paramDays) return paramDays;
   return paramType === "scooter-two" ? SCOOTER_SHORT_STAY_MAX_DAYS + 1 : 1;
 });
-  const [extras, setExtras] = useState<Record<string, number>>({});
+  const [extras, setExtras] = useState<Record<string, number>>(() =>
+    paramUpDown && paramService === "rental" && paramType === "tuktuk-three"
+      ? { updown: 1 }
+      : {},
+  );
   const [duration, setDuration] = useState<Duration>("half");
   const [form, setForm] = useState<Form>({
     name: "",
@@ -220,6 +228,7 @@ const [period, setPeriod] = useState(() => {
   const svc = service ? services[service] : null;
   const showGuests = !!service && usesGuests(service, type);
   const showPeriod = !!service && usesPeriod(service, type);
+  const needsPassport = service === "rental" && !isTrip(type);
   const guestMax = service === "rental" ? TRIP_MAX_GUESTS : MAX_GUESTS;
   const typeOpt = svc?.types.find((t) => t.slug === type);
   const lines = useMemo(
@@ -466,7 +475,7 @@ const pickType = (slug: string) => {
     if (!form.date) e.date = "Choose a date";
     else if (form.date < today) e.date = "Choose today or a later date";
     if (!form.name.trim()) e.name = "Enter your name";
-    if (service === "rental" && form.passport.trim().length < 5)
+    if (needsPassport && form.passport.trim().length < 5)
       e.passport = "Enter your passport number";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       e.email = "Enter a valid email";
@@ -511,6 +520,7 @@ const pickType = (slug: string) => {
           entrance,
           tickets: tix,
           ...form,
+          passport: needsPassport ? form.passport.trim() : "",
           name: form.name.trim(),
           email: form.email.trim(),
         }),
@@ -754,7 +764,7 @@ const pickType = (slug: string) => {
                   className={input}
                 />
               </Field>
-              {service === "rental" && (
+              {needsPassport && (
                 <Field
                   label="Passport number"
                   error={errors.passport}
@@ -793,7 +803,7 @@ const pickType = (slug: string) => {
                   className={input}
                 />
               </Field>
-              {(service !== "rental" || isTrip(type)) && (
+              {(service === "safari" || (service === "rental" && isTrip(type))) && (
                 <div className="sm:col-span-2">
                   <Field label="Hotel or pickup place" htmlFor="b-hotel">
                     <div className="flex flex-wrap gap-2 sm:flex-nowrap">
@@ -1085,7 +1095,7 @@ const pickType = (slug: string) => {
                 {timed && <Row k="Duration" v={durationLabel} />}
                 {showPeriod && svc && <Row k={svc.periodLabel ?? "Days"} v={String(period)} />}
                 <Row k="Name" v={form.name.trim()} />
-                {service === "rental" && (
+                {needsPassport && (
                   <Row k="Passport" v={form.passport.trim()} />
                 )}
                 <Row k="Email" v={form.email.trim()} />
