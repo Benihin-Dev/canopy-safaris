@@ -7,11 +7,13 @@
 
 import { NextResponse } from "next/server";
 import {
+  scooterTypeFor,
   MAX_GUESTS,
   MAX_PERIOD,
   TRIP_MAX_GUESTS,
   hasType,
   isService,
+  isTrip,
   normalizeDuration,
   parkOf,
   services,
@@ -50,7 +52,11 @@ export async function POST(req: Request) {
   if (text(body.website, 100)) return NextResponse.json({ ok: true, ref: "CS-0000" });
 
   const service = text(body.service, 20);
-  const type = text(body.type, 60);
+  const rawType = text(body.type, 60);
+  const type =
+    service === "rental"
+      ? scooterTypeFor(rawType, Math.max(1, Math.floor(Number(body.period)) || 1))
+      : rawType;
   if (!isService(service) || !hasType(service, type)) {
     return fail("Choose what you would like to book.");
   }
@@ -59,10 +65,11 @@ export async function POST(req: Request) {
   const email = text(body.email, 120);
   const whatsapp = text(body.whatsapp, 30);
   const date = text(body.date, 10);
-  const passport = text(body.passport, 30);
+  const needsPassport = service === "rental" && !isTrip(type);
+  const passport = needsPassport ? text(body.passport, 30) : "";
 
   if (!name) return fail("Enter your name.");
-  if (service === "rental" && passport.length < 5) {
+  if (needsPassport && passport.length < 5) {
     return fail("Enter your passport number.");
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Enter a valid email.");
@@ -157,7 +164,7 @@ export async function POST(req: Request) {
         name,
         email,
         whatsapp,
-        passport: service === "rental" ? passport : "",
+        passport,
         hotel: text(body.hotel, 500),
         note: text(body.note, 600),
         lines: quote.lines,
