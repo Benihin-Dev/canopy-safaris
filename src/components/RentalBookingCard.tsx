@@ -225,7 +225,7 @@ export default function RentalBookingCard({
 
       {!onRequest && (
         <Link
-          href={`/book?service=rental&type=${slug}`}
+          href={`/book?service=rental&type=${slug}${hasUpDown && upDown ? "&updown=1" : ""}`}
           className="font-inter mt-5 block rounded-full bg-[#a15f21] py-3.5 text-center text-sm font-semibold text-white transition hover:bg-[#7d4a19]"
         >
           Book this rental
