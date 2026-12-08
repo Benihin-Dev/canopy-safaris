@@ -145,7 +145,7 @@ const css = `
 .sp-ab-btn:focus-visible{outline:2px solid var(--sp-accent);outline-offset:2px}
 .sp-ab-btn svg{width:14px;height:14px;flex:none;transition:transform .3s ease}
 .sp-about[data-open="true"] .sp-ab-btn svg{transform:rotate(180deg)}
-.sp-ab-pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s ease-in-out}
+.sp-ab-pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease-in-out}
 .sp-about[data-open="true"] .sp-ab-pn{grid-template-rows:1fr}
 .sp-ab-pn>div{overflow:hidden;min-height:0}
 .sp-meta .sp-ab-pn p{margin:0;padding:2px 0 12px;font-size:.9rem;line-height:1.55;color:var(--sp-body);text-align:justify;hyphens:auto}
