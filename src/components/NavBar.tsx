@@ -63,7 +63,7 @@ const LOGO_SHIFT_X_DESKTOP = 0;
 const PHONE_DISPLAY = "+94 75 454 0123";
 const PHONE_DIGITS = "94754540123";
 const WHATSAPP_MESSAGE = "Hi, I'd like to ask about a safari.";
-const WHATSAPP_HREF = `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+const WHATSAPP_HREF = `https://wa.me/94779549474?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const CALL_HREF = `tel:+${PHONE_DIGITS}`;
 
 /* glossy cream glass look, used when the bar floats */
