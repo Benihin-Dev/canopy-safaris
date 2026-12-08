@@ -27,7 +27,7 @@ const merienda = Merienda({ subsets: ["latin"], weight: "700" });
 
 /* "Book now" opens WhatsApp. Put your WhatsApp number here:
    country code + number, no + and no spaces */
-const WHATSAPP = "94754540123";
+const WHATSAPP = "94779549474";
 const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
 /* ----- currency (same as the Rental section) ----- */
