@@ -36,9 +36,9 @@ function GetYourGuideIcon({ className }: { className?: string }) {
 }
 
 /* ---- EDIT THESE ---- */
-const PHONE = "+94 754540123";
-const PHONE_LINK = "tel:+94754540123";
-const EMAIL = "jastanric@outlook.com";
+const PHONE = "+94 77 954 9474";
+const PHONE_LINK = "tel:+94779549474";
+const EMAIL = "thecanofy@gmail.com";
 const ADDRESS = ["Kumana", "Sri Lanka"]; // one string per line. Put your real address here.
 
 /* Replace every link with your real page.*/
@@ -132,13 +132,19 @@ export default function Footer() {
           {/* Contact us */}
           <div className="flex flex-col justify-center gap-3 sm:pr-6">
             <h3 className="text-base">Contact us</h3>
-            <a
-              href={PHONE_LINK}
-              className="flex items-center gap-2 transition hover:text-[#e77b2a]"
-            >
-              <MdOutlinePhoneInTalk className="size-5 shrink-0 text-[#e77b2a]" />
-              <span>{PHONE}</span>
-            </a>
+            <details>
+              <summary className="flex cursor-pointer list-none items-center gap-2 transition hover:text-[#e77b2a]">
+                <MdOutlinePhoneInTalk className="size-5 shrink-0 text-[#e77b2a]" />
+                <span>{PHONE}</span>
+              </summary>
+              <div className="mt-2 flex gap-4 pl-7">
+                <a href="https://wa.me/94779549474" target="_blank" rel="noopener noreferrer" className="py-1 underline">
+                  WhatsApp
+                </a>
+                <a href={PHONE_LINK} className="py-1 underline">Call</a>
+                <a href="sms:+94779549474" className="py-1 underline">Text</a>
+              </div>
+            </details>
             <a
               href={`mailto:${EMAIL}`}
               className="flex items-center gap-2 transition hover:text-[#e77b2a]"
