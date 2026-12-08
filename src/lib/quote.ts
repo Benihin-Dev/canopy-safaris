@@ -151,6 +151,13 @@ export function buildQuote(sel: Selection): Quote | null {
     } else if (l.mode === "personNight") {
       amount = l.price * qty * period;
       detail = `${who} x ${period} ${periodWord}${plural(period)} x ${money(l.price)}`;
+    } else if (l.mode === "guestMin") {
+      const billed = Math.max(JEEP_BASE_GUESTS, seats); // minimum 2 guests
+      amount = l.price * billed;
+      detail =
+        seats < JEEP_BASE_GUESTS
+          ? `2 guests (minimum) x ${money(l.price)}`
+          : `${billed} guests x ${money(l.price)}`;
     } else if (l.mode === "jeep") {
       const ex = l.key === "shared" ? SAFARI_PRICES[sel.type]?.extraGuest : undefined;
       const perExtra = ex ? (ex[duration] ?? ex.full) : 0;
