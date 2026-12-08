@@ -13,6 +13,7 @@ import {
 } from "react-icons/fa";
 import { rentals, getRental } from "@/data/rentals";
 import RentalBookingCard from "@/components/RentalBookingCard";
+import { CurrencyPrice, CurrencyProvider } from "@/components/Currency";
 
 /* ONE hero picture shared by every rental page */
 const RENTAL_HERO = "/images/rental/rentalhero.jpg";
@@ -52,6 +53,7 @@ export default async function RentalPage({ params }: Props) {
   const others = rentals.filter((r) => r.slug !== rental.slug);
 
   return (
+    <CurrencyProvider>
     <main className="bg-[#f0eee5] text-[#3d2c1b]">
       {/* hero */}
       <section className="relative h-[70vh] min-h-[460px] w-full overflow-hidden bg-[#6a5238]">
@@ -229,9 +231,11 @@ export default async function RentalPage({ params }: Props) {
                     {r.title}
                   </h3>
                   <p className="font-inter text-sm text-[#5b4733]">
-                  {r.price
-                      ? `From ${r.price} / ${r.priceUnit ?? "day"}`
-                      : "Price on request"}
+                  {r.price ? (
+                    <>From <CurrencyPrice price={r.price} oneLine /> / {r.priceUnit ?? "day"}</>
+                  ) : (
+                    "Price on request"
+                  )}
                   </p>
                 </div>
               </Link>
@@ -240,5 +244,6 @@ export default async function RentalPage({ params }: Props) {
         </section>
       )}
     </main>
+   </CurrencyProvider>
   );
 }
