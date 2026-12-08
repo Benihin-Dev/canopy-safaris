@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaCheck, FaClock, FaSun, FaTimes, FaUsers } from "react-icons/fa";
 import { camping } from "@/data/camping";
 import ItinerarySwitch from "@/components/ItinerarySwitch";
+import { CurrencyPrice, CurrencyProvider, CurrencySwitch } from "@/components/Currency";
 
 /* WhatsApp number: country code + number, no + and no spaces */
 const WHATSAPP = "94779549474";
@@ -152,12 +153,14 @@ export default function CampingPage() {
 
         {/* sticky booking card */}
         <aside className="lg:sticky lg:top-8 lg:self-start">
-          <div className="rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]">
+          <CurrencyProvider>
+          <div className="relative rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]">
+            <CurrencySwitch corner />
             <p className="font-inter text-xs uppercase tracking-wider text-[#7a6550]">
               Starting at
             </p>
             <p className="font-bebas text-5xl tracking-wide text-[#2b1d10]">
-              {camping.price}
+              <CurrencyPrice price={camping.price} />
             </p>
             <p className="font-inter text-xs text-[#7a6550]">
               per person, per night
@@ -186,6 +189,7 @@ export default function CampingPage() {
               Compare packages
             </Link>
           </div>
+         </CurrencyProvider>
         </aside>
       </section>
     </main>
