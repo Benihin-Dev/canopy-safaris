@@ -63,9 +63,11 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 export function CurrencyPrice({
   price,
   dropFrom = false,
+  oneLine = false,
 }: {
   price: string;
   dropFrom?: boolean;
+  oneLine?: boolean;
 }) {
   const { currency, rate } = useContext(CurrencyContext);
   const text = dropFrom ? price.replace(/^From\s+/i, "") : price;
@@ -78,10 +80,10 @@ export function CurrencyPrice({
       {prefix && (
         <>
           {prefix}
-          <br />
+          {oneLine ? " " : <br />}
         </>
       )}
-      {`≈ Rs ${lkr.toLocaleString("en-US")}`}
+      <span className="whitespace-nowrap">{`≈ Rs ${lkr.toLocaleString("en-US")}`}</span>
     </>
   );
 }
