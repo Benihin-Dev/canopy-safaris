@@ -24,6 +24,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 /* WhatsApp number: country code + number, no + and no spaces */
 const WHATSAPP = "94779549474";
+const WILPATTU_WHATSAPP = "94754540123";
 
 /* ONE hero picture shared by every safari package page */
 const SAFARI_HERO = "/images/safari/safarihero.jpg";
