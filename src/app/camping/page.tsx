@@ -6,7 +6,7 @@ import { camping } from "@/data/camping";
 import ItinerarySwitch from "@/components/ItinerarySwitch";
 
 /* WhatsApp number: country code + number, no + and no spaces */
-const WHATSAPP = "94754540123";
+const WHATSAPP = "94779549474";
 
 /* words wrapped in **double stars** become highlighted */
 const withBold = (text: string) =>
