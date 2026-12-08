@@ -392,7 +392,14 @@ const pickType = (slug: string) => {
   };
 
   const toggleExtra = (key: string, qtyLine: boolean) =>
-    setExtras((p) => ({ ...p, [key]: p[key] ? 0 : qtyLine ? guests : 1 }));
+    setExtras((p) => {
+      const out = { ...p, [key]: p[key] ? 0 : qtyLine ? guests : 1 };
+      const plans = ["fullboard", "halfboard", "beddinner"];
+      if (plans.includes(key) && out[key]) {
+        for (const other of plans) if (other !== key) out[other] = 0;
+      }
+      return out;
+    });
 
   const changeQty = (key: string, d: number) =>
     setExtras((p) => ({
@@ -805,7 +812,7 @@ const pickType = (slug: string) => {
                   className={input}
                 />
               </Field>
-              {(service === "safari" || (service === "rental" && isTrip(type))) && (
+              {(service === "safari" || service === "camping" || (service === "rental" && isTrip(type))) && (
                 <div className="sm:col-span-2">
                   <Field label="Hotel or pickup place" htmlFor="b-hotel">
                     <div className="flex flex-wrap gap-2 sm:flex-nowrap">
