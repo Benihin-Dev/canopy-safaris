@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FALLBACK_LKR_RATE } from "@/data/prices";
+import { CurrencyPrice, CurrencySwitch } from "@/components/Currency";
 import { FaRegCalendarCheck, FaWhatsapp } from "react-icons/fa";
 
 /* WhatsApp number: country code + number, no + or spaces */
@@ -92,7 +93,8 @@ export default function RentalBookingCard({
   const href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
   return (
-    <div className="rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]">
+    <div className="relative rounded-3xl border border-[#c9a36a] bg-[#fffaf2] p-6 shadow-[0_30px_60px_-30px_rgba(97,61,29,.55)]">
+      {!onRequest && <CurrencySwitch corner />}
       <p className="font-inter text-xs uppercase tracking-wider text-[#7a6550]">
         Price
       </p>
@@ -101,7 +103,7 @@ export default function RentalBookingCard({
           "On request"
         ) : (
           <>
-            {price}{" "}
+            <CurrencyPrice price={price} />{" "}
             <span className="font-inter text-xs normal-case tracking-normal text-[#7a6550]">
               / {perTrip ? "tuk-tuk (up to 3 guests)" : "day"}
             </span>
@@ -145,7 +147,7 @@ export default function RentalBookingCard({
                 >
                   {o.label}
                   <span className="block text-xs font-normal opacity-90">
-                    ${o.amt}
+                    <CurrencyPrice price={`$${o.amt}`} />
                   </span>
                 </button>
               ))}
