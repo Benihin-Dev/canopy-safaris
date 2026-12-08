@@ -57,9 +57,9 @@ const SOCIALS = [
 const navLinks = [
   { label: "Home", href: "/#home" },
   { label: "About us", href: "/#about" },
-  { label: "Safari", href: "/#packages" },
-  { label: "Rental", href: "/#rentals" },
-  { label: "Gallery", href: "/#gallery" },
+  { label: "Safari", href: "/packages" },
+  { label: "Rental", href: "/rentals" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Reviews", href: "/#guestbook" },
   { label: "Book Now", href: "/book" },
 ];
