@@ -160,11 +160,13 @@ const [period, setPeriod] = useState(() => {
   if (paramService === "rental" && paramDays) return paramDays;
   return paramType === "scooter-two" ? SCOOTER_SHORT_STAY_MAX_DAYS + 1 : 1;
 });
-  const [extras, setExtras] = useState<Record<string, number>>(() =>
-    paramUpDown && paramService === "rental" && paramType === "tuktuk-three"
-      ? { updown: 1 }
-      : {},
-  );
+  const [extras, setExtras] = useState<Record<string, number>>(() => {
+    const start: Record<string, number> = {};
+    if (paramUpDown && paramService === "rental" && paramType === "tuktuk-three") {
+      start.updown = 1;
+    }
+    return start;
+  });
   const [duration, setDuration] = useState<Duration>("half");
   const [form, setForm] = useState<Form>({
     name: "",
