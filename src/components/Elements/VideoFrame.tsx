@@ -14,7 +14,7 @@ type Source = { kind: "iframe" | "video"; src: string };
 function parseSource(raw: string): Source | null {
   let u: URL;
   try {
-    u = new URL(raw, "/images/about/AboutCover.mp4"); // lets local paths like /images/a.mp4 work
+    u = new URL(raw, "https://example.invalid"); // lets local paths like /images/a.mp4 work
   } catch {
     return null;
   }
