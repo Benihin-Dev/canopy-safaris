@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import { rentals } from "@/data/rentals";
+import { CurrencyPrice, CurrencyProvider, CurrencySwitch } from "@/components/Currency";
 
 export const metadata = { title: "Scooter Rentals — The Canofy" };
 
@@ -16,7 +17,11 @@ export default function RentalsPage() {
         img="/images/rental/rentalhero.jpg"
       />
 
+      <CurrencyProvider>
       <section className="bg-[#f0eee5] py-20">
+        <div className="mx-auto mb-8 max-w-6xl px-6 md:px-12">
+          <CurrencySwitch />
+        </div>
         <div className="mx-auto grid max-w-6xl gap-8 px-6 sm:grid-cols-2 md:px-12 lg:grid-cols-3">
           {rentals.map((r, i) => (
             <Reveal key={r.slug} delay={(i % 3) * 120}>
@@ -49,7 +54,7 @@ export default function RentalsPage() {
                     <span className="font-inter text-sm text-[#5b4733]">
                                             {r.price ? (
                         <>
-                          <b className="text-xl text-[#a15f21]">{r.price}</b> /{" "}
+                          <b className="text-xl text-[#a15f21]"><CurrencyPrice price={r.price} oneLine /></b> /{" "}
                           {r.priceUnit ?? "day"}
                         </>
                       ) : (
@@ -68,6 +73,7 @@ export default function RentalsPage() {
           ))}
         </div>
       </section>
+     </CurrencyProvider>
     </>
   );
 }
