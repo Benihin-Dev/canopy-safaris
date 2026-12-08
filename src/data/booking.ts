@@ -290,32 +290,41 @@ export const services: Record<ServiceKey, Service> = {
         required: true,
       },
       {
-        key: "dinner",
-        label: "Campfire dinner",
-        hint: "Per guest, per night. Choose how many.",
-        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
+        key: "fullboard",
+        label: "Full board",
+        hint: "Lunch, dinner and breakfast. Per guest, per night.",
+        price: 0,
         mode: "personNight",
       },
       {
-        key: "breakfast",
-        label: "Breakfast",
-        hint: "Per guest, per night. Choose how many.",
-        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
+        key: "halfboard",
+        label: "Half board",
+        hint: "Dinner and breakfast. Per guest, per night.",
+        price: 0,
+        mode: "personNight",
+      },
+      {
+        key: "beddinner",
+        label: "Bed and dinner",
+        hint: "Dinner only. Per guest, per night.",
+        price: 0,
         mode: "personNight",
       },
       {
         key: "walk",
         label: "Sunrise birdwatching walk",
-        hint: "Per guest. Choose how many.",
-        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
+        hint: "Free for all guests.",
+        price: 0,
         mode: "person",
+        required: true,
       },
       {
         key: "transport",
         label: "Transport to camp",
-        hint: "One time.",
-        price: 0, // real price: CAMPING_PRICES[stay] in prices.ts
+        hint: "Free.",
+        price: 0,
         mode: "group",
+        required: true,
       },
     ],
   },
@@ -374,8 +383,9 @@ function priceFor(
     if (!p) return undefined;
     switch (key) {
       case "tent": return { price: p.tent };
-      case "dinner": return { price: p.dinner ?? 0 };
-      case "breakfast": return { price: p.breakfast ?? 0 };
+      case "fullboard": return { price: p.lunch + p.dinner + p.breakfast };
+      case "halfboard": return { price: p.dinner + p.breakfast };
+      case "beddinner": return { price: p.dinner };
       case "walk": return { price: p.birdwatchWalk };
       case "transport": return { price: p.transport };
     }
