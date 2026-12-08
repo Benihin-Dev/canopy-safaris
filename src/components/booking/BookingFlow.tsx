@@ -812,7 +812,7 @@ const pickType = (slug: string) => {
                   className={input}
                 />
               </Field>
-              {(service === "safari" || service === "camping" || (service === "rental" && isTrip(type))) && (
+              {(service === "safari" || (service === "rental" && isTrip(type))) && (
                 <div className="sm:col-span-2">
                   <Field label="Hotel or pickup place" htmlFor="b-hotel">
                     <div className="flex flex-wrap gap-2 sm:flex-nowrap">
