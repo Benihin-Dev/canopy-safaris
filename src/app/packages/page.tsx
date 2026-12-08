@@ -112,7 +112,7 @@ export default function PackagesPage() {
                     {/* Footer */}
                     <div className="mt-7 flex items-center justify-between gap-4">
                       <span className="font-bebas text-3xl tracking-wide text-[#a15f21]">
-                     <CurrencyPrice price={p.price} />
+                     <CurrencyPrice price={p.price} oneLine />
                     </span>
                       <Link
                         href={`/packages/${p.slug}`}
