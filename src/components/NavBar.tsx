@@ -17,9 +17,9 @@ const aboutLinks = [
 const navLinks = [
   { name: "Home", link: "/#home" },
   { name: "About us", children: aboutLinks },
-  { name: "Safari", link: "/#packages" },
-  { name: "Rental", link: "/#rentals" },
-  { name: "Gallery", link: "/#gallery" },
+  { name: "Safari", link: "/packages" },
+  { name: "Rental", link: "/rentals" },
+  { name: "Gallery", link: "/gallery" },
   { name: "Contact us", link: "/#contact" },
 ];
 
