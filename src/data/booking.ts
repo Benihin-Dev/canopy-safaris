@@ -21,7 +21,7 @@ export type ServiceKey = "safari" | "rental" | "camping";
    group       = one flat price
    day         = price x number of days (rental)
    jeep        = price x number of jeeps (6 guests per jeep) */
-export type Mode = "person" | "personNight" | "group" | "day" | "jeep" | "tuktuk";
+export type Mode = "person" | "personNight" | "group" | "day" | "jeep" | "tuktuk" | "guestMin";
 
 export type Duration = "half" | "full" | "h3" | "h6";
 
@@ -362,7 +362,7 @@ function priceFor(
       case "shared": return { price: typeof p.sharedJeep === "number" ? p.sharedJeep : p.sharedJeep.full };
       case "water": return { price: p.water };
       case "pickup": return { price: p.hotelPickup };
-      case "jeep": return { price: p.privateJeep };
+      case "jeep": return { price: typeof p.privateJeep === "number" ? p.privateJeep : p.privateJeep.full };
       case "guide": return { price: p.naturalist.full, half: p.naturalist.half };
       case "breakfast": return { price: p.breakfast ?? 0 };
       case "lunch": return { price: p.lunch ?? 0 };
@@ -429,6 +429,10 @@ export function getLines(
         const s = SAFARI_PRICES[typeSlug]?.sharedJeep;
         if (s && typeof s !== "number") price = s[duration] ?? s.full;
       }
+      if (service === "safari" && line.key === "jeep") {
+        const pj = SAFARI_PRICES[typeSlug]?.privateJeep;
+        if (pj && typeof pj !== "number") price = pj[duration] ?? pj.full;
+      }
       const half = o ? o.half : line.halfPrice;
       if (timed && duration !== "full" && half !== undefined) {
         price = half;
@@ -450,6 +454,17 @@ export function getLines(
         if (r?.priceUsd) {
           price = r.priceUsd; // fixed dollars from prices.ts
           if (r.priceUnit === "trip") mode = "tuktuk"; // per tuk-tuk, not per day
+        }
+      }
+      if (service === "safari") {
+        const sp = SAFARI_PRICES[typeSlug];
+        if (line.key === "shared" && sp?.sharedPer === "guest") {
+          mode = "guestMin";
+          hint = "Per guest. Minimum 2 guests.";
+        }
+        if (line.key === "jeep" && sp?.privateOnce) {
+          mode = "group";
+          hint = "Your own jeep, no other guests. One price for the whole group.";
         }
       }
       return { ...line, label, hint, price, mode };
