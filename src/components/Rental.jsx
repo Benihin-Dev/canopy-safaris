@@ -18,7 +18,7 @@ const libertinus = Libertinus_Serif({ subsets: ["latin"], weight: "600" });
 const bebas = Bebas_Neue({ subsets: ["latin"], weight: "400" });
 
 /* WhatsApp number: country code + number, no + or spaces */
-const WHATSAPP = "94754540123";
+const WHATSAPP = "94779549474";
 const wa = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
 /* ----- currency ----- */
