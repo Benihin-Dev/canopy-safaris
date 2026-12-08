@@ -29,12 +29,12 @@ export const camping: Camping = {
   bestTime: "March to April",
   price: `$${CAMPING_PRICES["tent-stay"].tent}`, // from prices.ts
   overview:
-    "Spend a night **under the stars** in a comfortable tent. Your tent is set up with beds and bedding, dinner is shared by the campfire, and a safari takes you into Kumana National Park. A simple, comfortable way to feel the park at its quietest.",
+    "Spend a night **under the stars** in a comfortable tent. Your tent is set up with beds and bedding, dinner can be enjoyed by the campfire with a meal plan, and a safari takes you into Kumana National Park. A simple, comfortable way to feel the park at its quietest.",
   highlights: [
     "Night safari (Kumana)",
     "Adventure (Arugambay)",
     "Tent with beds and bedding",
-    "Campfire dinner",
+    "Campfire dinner (with meal plan)",
     "Sunrise birdwatching walk",
     "Away from the crowds",
   ],
@@ -43,17 +43,20 @@ export const camping: Camping = {
     "Drinking water",
     "Local camp host and guide",
     "Tent stay with beds and bedding",
+    "Transport to camp",
+    "Sunrise birdwatching walk",
   ],
   excluded: [
     "Personal expenses",
-    "Transport to camp (optional extra)",
+    "Meals (choose a meal plan when booking)",
   ],
   schedule: [
-    { time: "05:00 PM", title: "Arrive at camp", text: "Meet your host, settle into your tent and relax." },
+    { time: "01:00 PM", title: "Check-in", text: "Meet your host, settle into your tent and relax." },
+    { time: "01:30 PM", title: "Lunch", text: "Served for Full board guests." },
     { time: "06:00 PM", title: "Sunset at the camp", text: "Enjoy the evening light and the first sounds of the night." },
     { time: "07:30 PM", title: "Campfire dinner", text: "Share dinner by the fire under the stars." },
     { time: "09:30 PM", title: "Rest", text: "Fall asleep to the sounds of the wild." },
     { time: "05:30 AM", title: "Sunrise safari", text: "Wake up to birdsong and walk with a guide to see the birds." },
-    { time: "11:30 AM", title: "Check-out", text: "Have breakfast, pack up and head back." },
+    { time: "11:30 AM", title: "Check-out", text: "Breakfast for Full and Half board guests, then pack up and head back." },
   ],
 };
