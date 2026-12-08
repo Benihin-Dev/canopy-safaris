@@ -86,10 +86,12 @@ export const SHARED_JEEP_UNIT: "guest" | "jeep" = "jeep"; // "guest" = x guests,
 
 export type SafariPrices = {
   sharedJeep: number | { half?: number; h3?: number; h6?: number; full: number };
-  extraGuest: { half?: number; h3?: number; h6?: number; full: number }; // USD per guest above 2 in a jeep. A missing duration uses "full"
+  sharedPer?: "guest";   // "guest" = sharedJeep is per guest, minimum 2 guests
+  extraGuest: { half?: number; h3?: number; h6?: number; full: number };
   water: number;
   hotelPickup: number;
-  privateJeep: number;
+  privateJeep: number | { half?: number; h3?: number; h6?: number; full: number };
+  privateOnce?: boolean; // true = private price is charged once for the whole group
   naturalist: { full: number; half: number };
   breakfast?: number; // only safaris that offer it
   lunch?: number;
@@ -140,11 +142,13 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- UDAWALAWE ---------- */
   "udawalawe-safari": {
-    sharedJeep: { h3: 28, h6: 50, full: 70 },
-    extraGuest: { h3: 10, h6: 15, full: 20 },
+    sharedJeep: { h3: 15, h6: 25, full: 35 }, // USD per guest, minimum 2 guests
+    sharedPer: "guest",
+    extraGuest: { full: 0 },                  // not used for Udawalawe any more
     water: 0,
     hotelPickup: 0,
-    privateJeep: 15,
+    privateJeep: { h3: 30, h6: 40, full: 50 }, // added on top, once for the whole group
+    privateOnce: true,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
