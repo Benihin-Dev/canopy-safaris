@@ -209,7 +209,7 @@ className="font-inter mt-6 flex items-center justify-center gap-2 rounded-full b
   Book this safari
 </Link>
             <a
-              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+              href={`https://wa.me/${pkg.slug === "wilpattu-safari" ? WILPATTU_WHATSAPP : WHATSAPP}?text=${encodeURIComponent(
                 `Hi! I would like to enquire about the ${pkg.title}.`,
               )}`}
               target="_blank"
