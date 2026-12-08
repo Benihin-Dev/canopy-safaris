@@ -10,6 +10,14 @@ import WhoWeAre from "@/components/WhoWeAre";
 import SafariPackages from "@/components/SafariPackages";
 import ScrollBanner from "@/components/ScrollBanner";
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Kumana Safari from Arugam Bay & Whisky Point | The Canofy",
+  description:
+    "Private & shared Kumana National Park jeep safaris with direct hotel pickup from Arugam Bay and Whisky Point. Book dawn & full-day wildlife tours with The Canofy.",
+  alternates: { canonical: "/" },
+};
 
 /* ONE background for About + Safari Packages, wave-shaped at the top */
 const WAVE_PATH =
