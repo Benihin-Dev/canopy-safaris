@@ -119,12 +119,12 @@ const css = `
   grid-area:1/1;justify-self:center;width:var(--sp-w);
   background:var(--sp-card-bg);border:1px solid var(--sp-card-border);
   border-radius:28px;padding:18px;color:var(--sp-text);
-  box-shadow:0 30px 60px -20px rgba(97,61,29,.55);
-  transition:transform var(--sp-dur) var(--sp-ease),opacity var(--sp-dur) var(--sp-ease),filter var(--sp-dur) var(--sp-ease);
-  will-change:transform,opacity,filter;backface-visibility:hidden;
+  box-shadow:0 14px 28px -12px rgba(97,61,29,.5);
+  transition:transform var(--sp-dur) var(--sp-ease),opacity var(--sp-dur) var(--sp-ease);
+  will-change:transform,opacity;backface-visibility:hidden;
 }
 .sp-card[data-pos="center"]{z-index:3;filter:brightness(1)}
-.sp-card[data-pos="side"]{z-index:2;filter:brightness(.9) saturate(.85);cursor:pointer;box-shadow:0 30px 60px -20px rgba(97,61,29,.45)}
+.sp-card[data-pos="side"]{z-index:2;cursor:pointer;box-shadow:0 12px 24px -12px rgba(97,61,29,.45)}
 .sp-card[data-pos="far"]{z-index:1;opacity:0;pointer-events:none}
 
 .sp-media{position:relative;width:100%;aspect-ratio:16/10}
@@ -145,7 +145,7 @@ const css = `
 .sp-ab-btn:focus-visible{outline:2px solid var(--sp-accent);outline-offset:2px}
 .sp-ab-btn svg{width:14px;height:14px;flex:none;transition:transform .3s ease}
 .sp-about[data-open="true"] .sp-ab-btn svg{transform:rotate(180deg)}
-.sp-ab-pn{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--sp-ease)}
+.sp-ab-pn{display:grid;grid-template-rows:0fr}
 .sp-about[data-open="true"] .sp-ab-pn{grid-template-rows:1fr}
 .sp-ab-pn>div{overflow:hidden;min-height:0}
 .sp-meta .sp-ab-pn p{margin:0;padding:2px 0 12px;font-size:.9rem;line-height:1.55;color:var(--sp-body);text-align:justify;hyphens:auto}
