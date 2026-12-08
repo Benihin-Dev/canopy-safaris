@@ -1,8 +1,9 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";import Link from "next/link";
-import VideoFrame from "@/components/Elements/VideoFrame";import {
+import Link from "next/link";
+import VideoFrame from "@/components/Elements/VideoFrame";
+import {
   Bebas_Neue,
   Dancing_Script,
   Libertinus_Serif,
