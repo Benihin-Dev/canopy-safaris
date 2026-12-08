@@ -6,7 +6,7 @@ import { FALLBACK_LKR_RATE } from "@/data/prices";
 import { FaRegCalendarCheck, FaWhatsapp } from "react-icons/fa";
 
 /* WhatsApp number: country code + number, no + or spaces */
-const WHATSAPP = "94754540123";
+const WHATSAPP = "94779549474";
 const MAX_DAYS = 30;
 
 /* scooter: 3 days or less = Short Stay, 4 days or more = Long Stay */
