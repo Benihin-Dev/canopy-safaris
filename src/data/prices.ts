@@ -157,23 +157,27 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- NIGHT SAFARI (no half / full day: the "full" numbers are used) ---------- */
   "night-safari": {
-    sharedJeep: 40,
-    extraGuest: { full: 20 },
+    sharedJeep: 20,          // USD per guest, minimum 2 guests
+    sharedPer: "guest",
+    extraGuest: { full: 20 },  // not used any more
     water: 0,
     hotelPickup: 0,
-    privateJeep: 20,
+    privateJeep: 20,         // added on top, once for the whole group
+    privateOnce: true,
     naturalist: { full: 20, half: 20 },
     dinner: 10,
     snack: { full: 2, half: 2 },
     beverage: { full: 1, half: 1 },
   },
   /* ---------- ADVENTURE SAFARI (no half / full day: the "full" numbers are used) ---------- */
-  "adventure-safari": {
-    sharedJeep: 40,
-    extraGuest: { full: 20 },
+ "adventure-safari": {
+    sharedJeep: 20,          // USD per guest, minimum 2 guests
+    sharedPer: "guest",
+    extraGuest: { full: 20 },  // not used any more
     water: 0,
     hotelPickup: 0,
-    privateJeep: 20,
+    privateJeep: 20,         // added on top, once for the whole group
+    privateOnce: true,
     naturalist: { full: 15, half: 15 },
     dinner: 10,
     snack: { full: 2, half: 2 },
