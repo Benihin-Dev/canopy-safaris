@@ -466,4 +466,4 @@ export const hasType = (service: ServiceKey, slug: string | null | undefined) =>
 
 /* shown on the PDF and the success screen */
 export const PAYMENT_NOTE =
-  "Payment details are confirmed by our team when we reply to your booking."; // Need to changes this
+  "Payment details are confirmed by our team when we reply to your booking."; // Need to changes
