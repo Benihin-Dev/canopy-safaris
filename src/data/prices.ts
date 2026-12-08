@@ -231,6 +231,7 @@ export type CampingPrice = {
 
 export const CAMPING_PRICES: Record<string, CampingPrice> = {
   /* ---------- TENT STAY (Kumana) ---------- */
+  "tent-stay": {
     tent: 250,
     lunch: 8,
     dinner: 10,
