@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import {
+import Link from "next/link";import Link from "next/link";
+import VideoFrame from "@/components/Elements/VideoFrame";import {
   Bebas_Neue,
   Dancing_Script,
   Libertinus_Serif,
@@ -154,6 +154,7 @@ function ArrowButton() {
 
 export default function About() {
   const [playing, setPlaying] = useState(true);
+  const [fullOpen, setFullOpen] = useState(false); // full-screen video popup
   const [wilpattuOpen, setWilpattuOpen] = useState(false);
   useEffect(() => {
     if (!wilpattuOpen) return;
@@ -170,6 +171,13 @@ export default function About() {
       className={`${poppins.className} relative w-full scroll-mt-20 overflow-hidden px-5 pb-24 pt-24 text-[#3d2c1b] sm:px-12`}
     >
       <style>{css}</style>
+
+      <VideoFrame
+        open={fullOpen}
+        onClose={() => setFullOpen(false)}
+        url={VIDEO_URL}
+        title="The Canofy video"
+      />
 
       <div className="mx-auto grid max-w-[1280px] items-stretch gap-16 lg:grid-cols-2 lg:gap-[72px]">
         {/* Left: video frame (height follows the content on the right) */}
@@ -218,22 +226,13 @@ export default function About() {
                 )}
                 <button
                   type="button"
-                  onClick={() => setPlaying(false)}
-                  aria-label="Close video"
-                  className="absolute left-4 top-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80"
+                  onClick={() => setFullOpen(true)}
+                  aria-label="Play video full screen"
+                  className="absolute inset-0 z-10 cursor-pointer"
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 6l12 12M18 6L6 18" />
-                  </svg>
+                  <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3.5 py-2 text-xs font-medium text-white">
+                    Watch full screen
+                  </span>
                 </button>
               </>
             ) : (
