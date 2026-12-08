@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FALLBACK_LKR_RATE } from "@/data/prices";
+import { FaRegCalendarCheck, FaWhatsapp } from "react-icons/fa";
 
 /* WhatsApp number: country code + number, no + or spaces */
 const WHATSAPP = "94754540123";
@@ -226,8 +227,9 @@ export default function RentalBookingCard({
       {!onRequest && (
         <Link
           href={`/book?service=rental&type=${slug}${hasUpDown && upDown ? "&updown=1" : ""}`}
-          className="font-inter mt-5 block rounded-full bg-[#a15f21] py-3.5 text-center text-sm font-semibold text-white transition hover:bg-[#7d4a19]"
+          className="font-inter mt-5 flex items-center justify-center gap-2 rounded-full bg-[#a15f21] py-3.5 text-sm font-semibold text-white transition hover:bg-[#7d4a19]"
         >
+          <FaRegCalendarCheck aria-hidden="true" className="size-4" />
           Book this rental
         </Link>
       )}
@@ -235,12 +237,13 @@ export default function RentalBookingCard({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`font-inter block rounded-full py-3.5 text-center text-sm font-semibold transition ${
+        className={`font-inter flex items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold transition ${
           onRequest
             ? "mt-5 bg-[#a15f21] text-white hover:bg-[#7d4a19]"
             : "mt-3 border border-[#c9a36a] text-[#5b4733] hover:bg-[#f0eee5]"
         }`}
       >
+        <FaWhatsapp aria-hidden="true" className="size-5" />
         WhatsApp inquiry
       </a>
       <Link
