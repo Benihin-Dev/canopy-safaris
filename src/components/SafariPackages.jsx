@@ -42,8 +42,7 @@ const formatPrice = (price, currency, rate) => {
     <>
       {prefix && (
         <>
-          {prefix}
-          <br />
+          {prefix}{" "}
         </>
       )}
       {`≈ Rs ${lkr.toLocaleString("en-US")}`}
