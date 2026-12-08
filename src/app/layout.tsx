@@ -35,6 +35,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.thecanofy.com"),
   title: "The Canofy — Exclusive Adventures in the Wild",
   description:
     "An exclusive luxury safari experience across Sri Lanka's most iconic parks. Seamless comfort, calm, and curated adventure.",
