@@ -222,6 +222,7 @@ export const RENTAL_PRICES: Record<string, RentalPrice> = {
    ===================================================================== */
 export type CampingPrice = {
   tent: number;
+  lunch: number;
   dinner: number;
   breakfast: number;
   birdwatchWalk: number;
@@ -230,11 +231,11 @@ export type CampingPrice = {
 
 export const CAMPING_PRICES: Record<string, CampingPrice> = {
   /* ---------- TENT STAY (Kumana) ---------- */
-  "tent-stay": {
     tent: 250,
+    lunch: 8,
     dinner: 10,
     breakfast: 5,
-    birdwatchWalk: 8,
-    transport: 12,
+    birdwatchWalk: 0,
+    transport: 0,
   },
 };
