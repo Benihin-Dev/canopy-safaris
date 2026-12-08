@@ -190,7 +190,7 @@ export function buildQuote(sel: Selection): Quote | null {
       label: l.label,
       included,
       required: !!l.required,
-      qty: included ? qty : 0,
+      qty: included ? (l.mode === "guestMin" ? Math.max(JEEP_BASE_GUESTS, seats) : qty) : 0,
       detail: included ? detail : "Not included",
       amount: included ? amount : 0,
     };
