@@ -103,11 +103,13 @@ export type SafariPrices = {
 export const SAFARI_PRICES: Record<string, SafariPrices> = {
   /* ---------- KUMANA ---------- */
   "kumana-safari": {
-    sharedJeep: { full: 100, half: 55 },
-    extraGuest: { half: 10, full: 20 },
+    sharedJeep: { half: 30, full: 50 },   // USD per guest, minimum 2 guests
+    sharedPer: "guest",
+    extraGuest: { half: 10, full: 20 },   // not used any more
     water: 0,
     hotelPickup: 0,
-    privateJeep: 15,
+    privateJeep: { half: 20, full: 40 },  // added on top, once for the whole group
+    privateOnce: true,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
@@ -116,11 +118,13 @@ export const SAFARI_PRICES: Record<string, SafariPrices> = {
   },
   /* ---------- YALA ---------- */
   "yala-safari": {
-    sharedJeep: { full: 110, half: 60 },
-    extraGuest: { half: 10, full: 20 },
+    sharedJeep: { half: 30, full: 50 },   // USD per guest, minimum 2 guests
+    sharedPer: "guest",
+    extraGuest: { half: 10, full: 20 },   // not used any more
     water: 0,
     hotelPickup: 0,
-    privateJeep: 20,
+    privateJeep: { half: 20, full: 40 },  // added on top, once for the whole group
+    privateOnce: true,
     naturalist: { full: 20, half: 15 },
     breakfast: 5,
     lunch: 8,
