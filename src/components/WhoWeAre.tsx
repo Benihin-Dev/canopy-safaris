@@ -26,6 +26,7 @@ const photos = [
     z: 0, // sits at the very back, behind nadun
     float: "8.5s",
     delay: "-1s",
+    name: "Kumana",
     label: "Jeep",
   },
   {
@@ -39,6 +40,7 @@ const photos = [
     z: 1,
     float: "7s",
     delay: "0s",
+    name: "Nadun",
     label: "Naturalist",
   },
   {
@@ -52,6 +54,7 @@ const photos = [
     z: 2,
     float: "8s",
     delay: "-2s",
+    name: "Edward",
     label: "Driver",
   },
   {
@@ -66,7 +69,8 @@ const photos = [
     float: "9s",
     delay: "-4s",
     link: true, // the portfolio tag sits on this photo
-    label: "Naturalist", // small word shown on the photo
+    name: "Jastan",
+    label: "Naturalist", // designation shown under the name
   },
 ];
 
@@ -113,7 +117,12 @@ export default function WhoWeAre() {
                   {p.label && (
                     <>
                       <span aria-hidden="true" className="who-label-fade" />
-                      <span className="who-label">{p.label}</span>
+                      <span className="who-label">
+                        <span className="who-text">
+                          <span className="who-name">{p.name}</span>
+                          <span className="who-role">{p.label}</span>
+                        </span>
+                      </span>
                     </>
                   )}
                 </div>
