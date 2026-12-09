@@ -493,3 +493,10 @@ header[data-snap="true"],
 header[data-snap="true"] * {
   transition: none !important;
 }
+/* two-line package titles, phones only */
+@media (max-width:767px){
+  .pt{--pt-fit:min(var(--pt),calc((100vw - var(--pt-gap)) / 7.6))}
+  .pt-main,.pt-place{display:block;white-space:nowrap;letter-spacing:.025em}
+  .pt-main{font-size:var(--pt-fit)}
+  .pt-place{font-size:calc(var(--pt-fit) * .7)}
+}
