@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PackageTitle from "@/components/PackageTitle";
 import {
   FaArrowLeft,
   FaCalendarCheck,
@@ -89,9 +90,9 @@ export default async function PackagePage({ params }: Props) {
           <span className="font-inter inline-block rounded-full bg-[#2b1d10] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[.1em] text-white">
             {pkg.badge}
           </span>
-          <h1 className="font-bebas mt-4 text-6xl uppercase leading-none tracking-wide text-white md:text-8xl">
-            {pkg.title}
-          </h1>
+<h1 className="font-bebas mt-4 text-6xl uppercase leading-none tracking-wide text-white md:text-8xl">
+  <PackageTitle title={pkg.title} size={40} gap={3} />
+</h1>
           <p className="font-caveat mt-2 text-2xl text-[#f3d9b1] md:text-3xl">
             {pkg.tagline}
           </p>
