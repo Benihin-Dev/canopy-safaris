@@ -147,7 +147,7 @@ export const packages: SafariPackage[] = [
   {
     slug: "night-safari",
     badge: "After Dark",
-    title: "Night Safari",
+    title: "Night Safari - Kumana",
     tagline: "Wilderness After Dark",
     desc: "Enjoy sunset views at Elephant Rock, followed by a night safari in the Kumana buffer zone and an optional traditional bonfire dinner under the stars.",
     img: "/images/safari/night.jpg",
@@ -186,7 +186,7 @@ export const packages: SafariPackage[] = [
   {
     slug: "adventure-safari",
     badge: "Outdoor Adventure",
-    title: "Adventure Safari",
+    title: "Adventure Safari - Kumana",
     tagline: "Beyond Jeep Track",
     desc: "Unforgettable hike at Kudumbigala Mountain, surfing at Peanut Farm and an exciting night safari in the Kumana buffer zone filled with adventure and wildlife.",
     img: "/images/safari/adventure.jpg",
