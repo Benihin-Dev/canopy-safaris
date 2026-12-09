@@ -7,6 +7,7 @@ import {
   IoTimeOutline,
 } from "react-icons/io5";
 import PageHero from "@/components/PageHero";
+import PackageTitle from "@/components/PackageTitle";
 import Reveal from "@/components/Reveal";
 import { packages } from "@/data/packages";
 import {
@@ -75,9 +76,9 @@ export default function PackagesPage() {
                     <span className="font-caveat text-xl text-[#a15f21]">
                       {p.tagline}
                     </span>
-                    <h3 className="font-bebas text-5xl uppercase leading-none tracking-wide text-[#2b1d10] md:text-6xl">
-                      {p.title}
-                    </h3>
+<h3 className="font-bebas text-5xl uppercase leading-none tracking-wide text-[#2b1d10] md:text-6xl">
+  <PackageTitle title={p.title} size={40} gap={6.6} />
+</h3>
                     <p className="mt-4 text-justify font-inter text-sm leading-6 text-[#3d2c1b] sm:line-clamp-3">
                       {p.desc}
                     </p>
