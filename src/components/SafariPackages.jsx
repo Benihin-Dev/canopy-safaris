@@ -135,8 +135,8 @@ const css = `
 .sp-body{display:flex;flex-direction:column;gap:18px;padding:28px 8px 6px;transition:opacity var(--sp-dur) var(--sp-ease)}
 .sp-card[data-pos="side"] .sp-body{opacity:.45}
 .sp-meta h3.sp-name{font-family:var(--font-bebas),sans-serif;display:flex;align-items:baseline;gap:.35em;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-transform:uppercase;line-height:1.05;font-weight:400;letter-spacing:.03em}
-.sp-n1{font-size:clamp(2rem,8vw,2.8rem);color:#1a1410;-webkit-text-stroke:.6px #1a1410}
-.sp-n2{font-size:clamp(1.4rem,5.5vw,2rem);color:#9a8b78;font-style:italic;text-transform:none;letter-spacing:0}
+.sp-n1{font-size:calc(clamp(2rem,8vw,2.8rem) * var(--fit,1));color:#1a1410;-webkit-text-stroke:.6px #1a1410}
+.sp-n2{font-size:calc(clamp(1.4rem,5.5vw,2rem) * var(--fit,1));color:#9a8b78;font-style:italic;text-transform:none;letter-spacing:0}
 .sp-meta p{font-size:.95rem;color:var(--sp-text)}
 .sp-meta p.sp-tag{margin:0;font-size:.95rem;color:#7a6550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp-about{margin:10px 0 0}
