@@ -322,6 +322,30 @@ body {
 }
 .who-label::before{
   content:"";display:block;width:3px;height:18px;background:#D9822B;border-radius:2px;
+  transition:height .35s ease;
+}
+.who-text{display:flex;flex-direction:column;gap:5px}
+.who-name{
+  max-height:0;opacity:0;overflow:hidden;transform:translateY(6px);
+  transition:max-height .35s ease,opacity .3s ease,transform .35s ease;
+  color:#fff;font-size:17px;letter-spacing:.18em;
+  -webkit-text-stroke:.5px #fff; /* extra boldness for Bebas */
+}
+.who-role{
+  color:#b8b3ad;font-size:13px;letter-spacing:.22em; /* gray, lighter than the name */
+}
+/* hover (or keyboard focus): the orange line grows, the name appears above the role */
+.who-frame:hover .who-label::before,
+.who-frame:focus-within .who-label::before{height:40px}
+.who-frame:hover .who-name,
+.who-frame:focus-within .who-name{max-height:22px;opacity:1;transform:none}
+/* phones and tablets have no hover: always show the name and the tall line */
+@media (hover:none){
+  .who-label::before{height:40px}
+  .who-name{max-height:22px;opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .who-name,.who-label::before{transition:none}
 }
 /* portfolio tag: small animations */
 .who-tag{
