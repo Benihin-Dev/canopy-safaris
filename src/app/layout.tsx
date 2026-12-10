@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/images/og.jpeg"] },
   icons: {
-    icon: [{ url: "/image/thecanofy.png", type: "image/png", sizes: "512x512" }],
-    shortcut: "/image/thecanofy.png",
-    apple: "/image/thecanofy.png",
+    icon: [{ url: "/images/thecanofy.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/images/thecanofy.png",
+    apple: "/images/thecanofy.png",
   },
 };
 
