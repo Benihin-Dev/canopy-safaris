@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     url: "/",
     title: "Kumana Safari from Arugam Bay | The Canofy",
     description: "Private & shared Kumana National Park jeep safaris with hotel pickup.",
-    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "The Canofy Kumana safari" }],
+    images: [{ url: "/images/og.jpeg", width: 1200, height: 630, alt: "The Canofy Kumana safari" }],
   },
-  twitter: { card: "summary_large_image", images: ["/images/og.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/images/og.jpeg"] },
 };
 
 export default function RootLayout({
