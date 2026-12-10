@@ -1,9 +1,7 @@
 import About from "@/components/About";
 // import FAQ from "@/components/FAQ";
-import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
-import NavBar from "@/components/NavBar";
 import Rental from "@/components/Rental";
 import Testimonial from "@/components/Testimonial";
 import WhoWeAre from "@/components/WhoWeAre";
