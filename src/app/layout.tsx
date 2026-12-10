@@ -36,9 +36,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.thecanofy.com"),
-  title: "The Canofy — Exclusive Adventures in the Wild",
+  title: "Kumana Safari from Arugam Bay | The Canofy",
   description:
-    "An exclusive luxury safari experience across Sri Lanka's most iconic parks. Seamless comfort, calm, and curated adventure.",
+    "Kumana National Park jeep safaris from Arugam Bay & Whisky Point with hotel pickup. Also Yala, Udawalawe & Wilpattu safaris. Book private or shared tours.",
   openGraph: {
     type: "website",
     siteName: "The Canofy",
@@ -64,6 +64,18 @@ export default function RootLayout({
   className={`${poppins.variable} ${caveat.variable} ${bebas.variable} ${inter.variable} h-full antialiased`}
 >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "The Canofy",
+              alternateName: ["Canofy", "The Canofy Kumana Safari"],
+              url: "https://www.thecanofy.com/",
+            }),
+          }}
+        />
         <NavBar />
         <main className="w-full flex-1">{children}</main>
         <Footer />
