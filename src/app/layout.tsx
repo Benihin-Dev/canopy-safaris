@@ -48,6 +48,11 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og.jpeg", width: 1200, height: 630, alt: "The Canofy Kumana safari" }],
   },
   twitter: { card: "summary_large_image", images: ["/images/og.jpeg"] },
+  icons: {
+    icon: [{ url: "/image/thecanofy.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/image/thecanofy.png",
+    apple: "/image/thecanofy.png",
+  },
 };
 
 export default function RootLayout({
