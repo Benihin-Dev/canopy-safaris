@@ -590,7 +590,11 @@ const pickType = (slug: string) => {
                 )}
               </div>
               <div className="p-3">
-                <span className="block font-inter text-sm font-semibold text-[#2b1d10]">
+                <span
+                  className={`block font-inter text-sm font-semibold leading-5 text-[#2b1d10] ${
+                    service === "safari" ? "min-h-[2.5rem] sm:min-h-0" : ""
+                  }`}
+                >
                   {t.label}
                 </span>
                 {t.tagline && (
