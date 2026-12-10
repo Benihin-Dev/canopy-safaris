@@ -190,6 +190,8 @@ export const packages: SafariPackage[] = [
     tagline: "Beyond Jeep Track",
     desc: "Unforgettable hike at Kudumbigala Mountain, surfing at Peanut Farm and an exciting night safari in the Kumana buffer zone filled with adventure and wildlife.",
     img: "/images/safari/adventure.jpg",
+    bookFocus: "30% 75%",
+    detailsFocus: "30% 75%",
     highlights: ["Scenic Hiking", "Ocean Surfing", "Night Exploration"],
     duration: "5 Hours",
     groupSize: "1 – 6 guests",
