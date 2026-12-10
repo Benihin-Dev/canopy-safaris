@@ -566,7 +566,7 @@ const pickType = (slug: string) => {
               type="button"
               onClick={() => pickType(t.slug)}
               aria-pressed={on}
-              className={`group relative cursor-pointer overflow-hidden rounded-2xl border bg-white text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] ${
+              className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-white text-left transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a15f21] ${
                 on
                   ? "border-2 border-[#a15f21]"
                   : "border-[#d9c7a8] hover:border-[#a15f21]"
