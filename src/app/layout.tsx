@@ -39,6 +39,15 @@ export const metadata: Metadata = {
   title: "The Canofy — Exclusive Adventures in the Wild",
   description:
     "An exclusive luxury safari experience across Sri Lanka's most iconic parks. Seamless comfort, calm, and curated adventure.",
+  openGraph: {
+    type: "website",
+    siteName: "The Canofy",
+    url: "/",
+    title: "Kumana Safari from Arugam Bay | The Canofy",
+    description: "Private & shared Kumana National Park jeep safaris with hotel pickup.",
+    images: [{ url: "/image/og.jpg", width: 1200, height: 630, alt: "The Canofy Kumana safari" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/image/og.jpg"] },
 };
 
 export default function RootLayout({
