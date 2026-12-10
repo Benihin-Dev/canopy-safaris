@@ -580,7 +580,7 @@ const pickType = (slug: string) => {
                     fill
                     sizes="(max-width:1024px) 50vw, 240px"
                     style={{ "--fp": t.focus } as React.CSSProperties}
-                    className="object-cover transition-transform duration-500 group-hover:scale-105 lg:[object-position:var(--fp)]"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105 [object-position:var(--fp)]"
                   />
                 )}
                 {on && (
