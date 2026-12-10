@@ -13,9 +13,9 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Kumana Safari from Arugam Bay & Whisky Point | The Canofy",
+  title: "Kumana Safari from Arugam Bay | The Canofy",
   description:
-    "Private & shared Kumana National Park jeep safaris with direct hotel pickup from Arugam Bay and Whisky Point. Book dawn & full-day wildlife tours with The Canofy.",
+    "Kumana National Park jeep safaris from Arugam Bay & Whisky Point with hotel pickup. Also Yala, Udawalawe & Wilpattu safaris. Book private or shared tours.",
   alternates: { canonical: "/" },
 };
 
