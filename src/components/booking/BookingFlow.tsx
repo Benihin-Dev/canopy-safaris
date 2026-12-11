@@ -1081,7 +1081,28 @@ const pickType = (slug: string) => {
           </div>
 
           <aside className="lg:sticky lg:top-28">
-            <PriceSummary quote={quote} rate={rate} live={liveRate} />
+            <PriceSummary
+              quote={quote}
+              rate={rate}
+              live={liveRate}
+              footer={
+                <div className="mt-4 lg:hidden">
+                  {feeFailed && feePending && (
+                    <p className="mb-3 font-inter text-xs text-red-700">
+                      We could not load the entrance ticket price. Please try again, or message us on WhatsApp.
+                    </p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={goReview}
+                    disabled={feePending}
+                    className={`${primaryBtn} w-full disabled:opacity-50`}
+                  >
+                    Review booking
+                  </button>
+                </div>
+              }
+            />
           </aside>
         </div>
       )}
