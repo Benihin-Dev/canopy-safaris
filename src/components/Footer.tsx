@@ -43,13 +43,13 @@ const ADDRESS = ["Kumana", "Sri Lanka"]; // one string per line. Put your real a
 
 /* Replace every link with your real page.*/
 const SOCIALS = [
-  { label: "Instagram", href: "https://www.instagram.com/", Icon: FaInstagram },
-  { label: "Facebook", href: "https://www.facebook.com/", Icon: FaFacebookF },
-  { label: "WhatsApp Channel", href: "https://whatsapp.com/channel/YOUR_CHANNEL_ID", Icon: FaWhatsapp },
-  { label: "X", href: "https://x.com/", Icon: FaXTwitter },
-  { label: "Threads", href: "https://www.threads.net/", Icon: FaThreads },
-  { label: "TikTok", href: "https://www.tiktok.com/", Icon: FaTiktok },
-  { label: "YouTube", href: "https://www.youtube.com/", Icon: FaYoutube },
+  { label: "Instagram", href: "https://www.instagram.com/the_canofy/", Icon: FaInstagram },
+  { label: "Facebook", href: "https://www.facebook.com/share/1APXA9b8cL/", Icon: FaFacebookF },
+  { label: "WhatsApp Channel", href: "https://whatsapp.com/channel/0029Vb8Ui719mrGlCeEiwj43", Icon: FaWhatsapp },
+  { label: "X", href: "https://x.com/TheCanofy", Icon: FaXTwitter },
+  { label: "Threads", href: "https://www.threads.com/@the_canofy", Icon: FaThreads },
+  { label: "TikTok", href: "https://www.tiktok.com/@thecanofy", Icon: FaTiktok },
+  { label: "YouTube", href: "https://www.youtube.com/@thecanofy", Icon: FaYoutube },
   { label: "TripAdvisor", href: "https://www.tripadvisor.com/", Icon: FaTripadvisor },
 ];
 
