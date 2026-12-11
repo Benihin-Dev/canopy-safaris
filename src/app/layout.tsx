@@ -73,6 +73,14 @@ export default function RootLayout({
               name: "The Canofy",
               alternateName: ["Canofy", "The Canofy Kumana Safari"],
               url: "https://www.thecanofy.com/",
+              sameAs: [
+                "https://www.instagram.com/the_canofy/",
+                "https://www.facebook.com/share/1APXA9b8cL/",
+                "https://x.com/TheCanofy",
+                "https://www.threads.com/@the_canofy",
+                "https://www.tiktok.com/@thecanofy",
+                "https://www.youtube.com/@thecanofy",
+              ],
             }),
           }}
         />
