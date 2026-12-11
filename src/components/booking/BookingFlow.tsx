@@ -1062,7 +1062,7 @@ const pickType = (slug: string) => {
               })}
             </ul>
 
-            <div className="mt-8 flex justify-end">
+           <div className="mt-8 hidden justify-end lg:flex">
               {feeFailed && feePending && (
                 <p className="mr-4 self-center font-inter text-xs text-red-700">
                   We could not load the entrance ticket price. Please try again, or message us on WhatsApp.
@@ -1428,10 +1428,12 @@ function PriceSummary({
   quote,
   rate,
   live,
+  footer,
 }: {
   quote: Quote;
   rate: number;
   live: boolean;
+  footer?: React.ReactNode;
 }) {
   const lkr = Math.round((quote.total * rate) / 100) * 100;
   const svc = services[quote.service];
@@ -1478,6 +1480,7 @@ function PriceSummary({
         Every cost is listed above. There are no other charges.
         LKR prices may vary with exchange rates.
       </p>
+      {footer}
     </div>
   );
 }
