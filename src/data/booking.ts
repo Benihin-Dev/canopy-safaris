@@ -133,7 +133,7 @@ export const services: Record<ServiceKey, Service> = {
       {
         key: "water",
         label: "Bottled water",
-        hint: "Per guest.",
+        hint: "Included in your package.",
         price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "person",
         required: true,
@@ -141,7 +141,7 @@ export const services: Record<ServiceKey, Service> = {
       {
         key: "pickup",
         label: "Hotel pickup",
-        hint: "One price for the group.",
+        hint: "Included in your package.",
         price: 0, // real price: SAFARI_PRICES[safari] in prices.ts
         mode: "group",
         required: true,
