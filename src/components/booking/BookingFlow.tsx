@@ -1011,7 +1011,7 @@ const pickType = (slug: string) => {
   )}
 </label>
                           <p className="font-inter text-xs text-[#7a6550]">
-                            Untick if you already have your own tickets.
+                           Untick if you are going to buy the tickets yourself.
                           </p>
                         </div>
                         <span className="font-inter text-sm font-semibold text-[#2b1d10]">
