@@ -464,7 +464,7 @@ export function getLines(
         }
         if (line.key === "jeep" && sp?.privateOnce) {
           mode = "group";
-          hint = "Your own jeep, no other guests. One price for the whole group.";
+          hint = "Your own jeep, no other guests.";
         }
       }
       return { ...line, label, hint, price, mode };
